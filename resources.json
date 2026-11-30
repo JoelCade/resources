@@ -33,6 +33,10 @@
     {
       "slug": "calculators",
       "label": "Calculators"
+    },
+    {
+      "slug": "automation",
+      "label": "Automation &amp; Process Mining"
     }
   ],
   "formats": [
@@ -530,6 +534,37 @@
             "Power Apps",
             "Governance",
             "Preview",
+            "Printable"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "automation",
+      "label": "Automation &amp; Process Mining",
+      "blurb": "Finding where processes slow down, and what to automate about it.",
+      "resources": [
+        {
+          "title": "Process Mining in Power Automate &mdash; Step-by-Step Guide",
+          "href": "process-mining-power-automate.html",
+          "external": false,
+          "formats": [
+            "guide",
+            "checklist",
+            "printable"
+          ],
+          "topics": [
+            "automation"
+          ],
+          "desc": "Eleven steps from prerequisites and licensing to a measured result: pick the right first process, prepare the event log, connect data (CSV, Power Query, ADLS Gen2, Fabric OneLake), read the map and KPIs, go deeper with the desktop app and Copilot, then add task mining and Work IQ to see the desktop work and people behind the slow step.",
+          "source": null,
+          "tags": [
+            "Power Automate",
+            "Process mining",
+            "Task mining",
+            "Work IQ",
+            "Copilot",
+            "Fabric",
             "Printable"
           ]
         }
