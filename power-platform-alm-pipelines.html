@@ -299,19 +299,19 @@ footer.foot a:hover { text-decoration: underline; }
   <header class="masthead">
     <p class="eyebrow">Microsoft Power Platform · Enablement Reference</p>
     <h1>Power Platform ALM, Pipelines &amp; Your Wider DevOps Strategy</h1>
-    <p class="sub">The ins and outs of application lifecycle management on Power Platform — solutions, environments, pipelines, Dataverse Git integration — and exactly where GitHub and Azure DevOps fit alongside them. Prepared as an enablement reference &middot; Updated August 2026.</p>
+    <p class="sub">The ins and outs of application lifecycle management on Power Platform &mdash; solutions, environments, pipelines, Dataverse Git integration &mdash; and exactly where GitHub and Azure DevOps fit alongside them. Prepared as an enablement reference &middot; Re-verified November 2026.</p>
   </header>
 
   <div class="callout">
-    <strong>The one thing to remember:</strong> ALM on Power Platform isn't a single product — it's four moving parts working together: <strong>solutions</strong> (the unit of change), <strong>environments</strong> (the stages), <strong>source control</strong> (the source of truth), and a <strong>promotion mechanism</strong> (how change moves). <em>Pipelines in Power Platform</em> are the promotion mechanism; <em>GitHub / Azure DevOps</em> are the source of truth and the build system. The mature answer is almost never "one or the other" — it's pipelines for deployment, Git for source control and gates, and pipelines extensibility as the seam between them.
+    <strong>The one thing to remember:</strong> ALM on Power Platform isn't a single product &mdash; it's four moving parts working together: <strong>solutions</strong> (the unit of change), <strong>environments</strong> (the stages), <strong>source control</strong> (the source of truth), and a <strong>promotion mechanism</strong> (how change moves). <em>Pipelines in Power Platform</em> are the promotion mechanism; <em>GitHub / Azure DevOps</em> are the source of truth and the build system. The mature answer is almost never "one or the other" &mdash; it's pipelines for deployment, Git for source control and gates, and pipelines extensibility as the seam between them.
   </div>
 
-  <h2>1. The mental model — four moving parts</h2>
+  <h2>1. The mental model &mdash; four moving parts</h2>
   <div class="grid2">
     <div class="card">
       <span class="pill">Unit of change</span>
       <h3>Solutions</h3>
-      <p>The container that carries your customizations — apps, flows, tables, agents, connectors, PCF controls, plug-ins. Everything downstream of dev moves as a <strong>managed</strong> solution.</p>
+      <p>The container that carries your customizations &mdash; apps, flows, tables, agents, connectors, PCF controls, plug-ins. Everything downstream of dev moves as a <strong>managed</strong> solution.</p>
     </div>
     <div class="card">
       <span class="pill">Stages</span>
@@ -321,7 +321,7 @@ footer.foot a:hover { text-decoration: underline; }
     <div class="card">
       <span class="pill">Source of truth</span>
       <h3>Source control</h3>
-      <p>Git — via native Dataverse Git integration, or via <code>pac</code> CLI export/unpack in a build workflow. Branches, PRs, history, and rollback live here.</p>
+      <p>Git &mdash; via native Dataverse Git integration, or via <code>pac</code> CLI export/unpack in a build workflow. Branches, PRs, history, and rollback live here.</p>
     </div>
     <div class="card">
       <span class="pill">Movement</span>
@@ -331,12 +331,12 @@ footer.foot a:hover { text-decoration: underline; }
   </div>
   <p>If any one of these is missing, you feel it immediately: no solutions means untracked drift; no environment separation means editing in production; no source control means the maker's environment <em>is</em> your backup; no promotion mechanism means someone is hand-carrying zip files.</p>
 
-  <h2>2. Solutions — the fundamentals people skip</h2>
+  <h2>2. Solutions &mdash; the fundamentals people skip</h2>
   <table>
     <thead><tr><th>Concept</th><th>What it means in practice</th></tr></thead>
     <tbody>
       <tr><td><strong>Unmanaged</strong></td><td>The editable, in-development form. Lives only in development environments. This is what you commit to source control.</td></tr>
-      <tr><td><strong>Managed</strong></td><td>The built, locked artifact you deploy to test/UAT/production. Not editable in place — which is exactly the point. Uninstalling removes its components cleanly.</td></tr>
+      <tr><td><strong>Managed</strong></td><td>The built, locked artifact you deploy to test/UAT/production. Not editable in place &mdash; which is exactly the point. Uninstalling removes its components cleanly.</td></tr>
       <tr><td><strong>Publisher &amp; prefix</strong></td><td>Chosen once, effectively forever. Set a real publisher with a meaningful prefix (not <code>new_</code>) before you create your first table or column.</td></tr>
       <tr><td><strong>Layering</strong></td><td>Multiple managed solutions can touch the same component; the resulting behavior is resolved by layer order. In the target environment you can inspect layers and diff between them.</td></tr>
       <tr><td><strong>Connection references</strong></td><td>Decouple a flow from a specific connection so each environment binds its own. Non-negotiable for clean promotion.</td></tr>
@@ -348,14 +348,14 @@ footer.foot a:hover { text-decoration: underline; }
     <strong>Anti-pattern:</strong> the single giant "Company Solution" that everything lands in. It grows into a slow, all-or-nothing deployment with cross-team blast radius. Split by product/domain, keep shared components in a dedicated base solution, and be deliberate about dependencies between them.
   </div>
 
-  <h2>3. Pipelines in Power Platform — what they actually are</h2>
-  <p>Pipelines bring CI/CD into the product itself. An admin configures a pipeline once; from then on a maker deploys their solution from inside their development environment in a few clicks — no exports, no zip files, no knowledge of ALM tooling required. Developers can drive the same pipelines from the <code>pac pipeline</code> command group.</p>
+  <h2>3. Pipelines in Power Platform &mdash; what they actually are</h2>
+  <p>Pipelines bring CI/CD into the product itself. An admin configures a pipeline once; from then on a maker deploys their solution from inside their development environment in a few clicks &mdash; no exports, no zip files, no knowledge of ALM tooling required. Developers can drive the same pipelines from the <code>pac pipeline</code> command group.</p>
 
   <h3>The architecture</h3>
   <ul>
-    <li><strong>A pipelines host</strong> — a Dataverse environment that stores pipeline configuration, run history, and every exported solution artifact. It should be a production environment, but it does <em>not</em> need to be a managed environment.</li>
-    <li><strong>Environment records</strong> — each environment is registered against the host and classified as <em>Development</em> or <em>Target</em>. An environment can only belong to <strong>one</strong> host.</li>
-    <li><strong>Stages</strong> — the ordered hops (e.g. Dev → QA → UAT → Prod). Solutions traverse them sequentially; skipping isn't possible.</li>
+    <li><strong>A pipelines host</strong> &mdash; a Dataverse environment that stores pipeline configuration, run history, and every exported solution artifact. It should be a production environment, but it does <em>not</em> need to be a managed environment.</li>
+    <li><strong>Environment records</strong> &mdash; each environment is registered against the host and classified as <em>Development</em> or <em>Target</em>. An environment can only belong to <strong>one</strong> host.</li>
+    <li><strong>Stages</strong> &mdash; the ordered hops (e.g. Dev → QA → UAT → Prod). Solutions traverse them sequentially; skipping isn't possible.</li>
   </ul>
 
   <h3>Platform host vs. custom host</h3>
@@ -365,7 +365,7 @@ footer.foot a:hover { text-decoration: underline; }
       <h3>Platform host (personal pipelines)</h3>
       <p>Provisioned automatically the first time anyone in the tenant opens the Pipelines page. Great for getting a maker off manual export/import today.</p>
       <ul>
-        <li>Max three environments — one dev, two targets.</li>
+        <li>Max three environments &mdash; one dev, two targets.</li>
         <li>Can't be shared with other users.</li>
         <li><strong>Can't be extended</strong> (no approvals, no delegated deployment).</li>
       </ul>
@@ -377,7 +377,7 @@ footer.foot a:hover { text-decoration: underline; }
       <ul>
         <li>Unlimited stages and environments.</li>
         <li>Shareable across teams.</li>
-        <li>Fully extensible — approvals, delegated deployments, custom gates.</li>
+        <li>Fully extensible &mdash; approvals, delegated deployments, custom gates.</li>
       </ul>
     </div>
   </div>
@@ -385,13 +385,13 @@ footer.foot a:hover { text-decoration: underline; }
     <strong>Watch this trap:</strong> an environment can only be associated with one host. If makers create personal pipelines on the platform host first, those environment records must be deleted from the platform host before the environments can join your governed custom host. Set a <em>default pipelines host</em> early if you want to steer everyone to the governed path from day one.
   </div>
 
-  <h3>What pipelines deploy — and what they don't</h3>
+  <h3>What pipelines deploy &mdash; and what they don't</h3>
   <table>
     <thead><tr><th></th><th>Behavior</th></tr></thead>
     <tbody>
-      <tr><td><strong>Deploys</strong></td><td>The solution plus target-environment configuration: connections, connection references, and environment variables — validated up front, before the deployment starts.</td></tr>
+      <tr><td><strong>Deploys</strong></td><td>The solution plus target-environment configuration: connections, connection references, and environment variables &mdash; validated up front, before the deployment starts.</td></tr>
       <tr><td><strong>Backups</strong></td><td>Both managed and unmanaged artifacts are exported and retained in the host for every deployment.</td></tr>
-      <tr><td><strong>Tamper-proofing</strong></td><td>The solution is exported once, when the maker hits Deploy. The <em>same</em> artifact is promoted through every subsequent stage — nothing can bypass QA or an approval gate.</td></tr>
+      <tr><td><strong>Tamper-proofing</strong></td><td>The solution is exported once, when the maker hits Deploy. The <em>same</em> artifact is promoted through every subsequent stage &mdash; nothing can bypass QA or an approval gate.</td></tr>
       <tr><td><strong>Import behavior</strong></td><td>Defaults to <em>Upgrade</em> without <em>Overwrite customizations</em>. Not currently configurable per deployment.</td></tr>
       <tr><td><strong>Rollback</strong></td><td>Redeploying a previous solution version is supported when the pipeline setting is enabled; otherwise only higher versions can go out.</td></tr>
       <tr><td><strong>Not supported</strong></td><td>Cross-tenant deployment · unmanaged deployment to non-dev · multiple solutions in one deployment · Power BI dashboards/datasets (preview) · Dataverse table data.</td></tr>
@@ -402,82 +402,83 @@ footer.foot a:hover { text-decoration: underline; }
   <table>
     <thead><tr><th>Environment purpose</th><th>Typical type</th><th>Standalone premium license required?</th></tr></thead>
     <tbody>
-      <tr><td>Pipelines host</td><td>Production</td><td>No — the host doesn't need to be a managed environment</td></tr>
-      <tr><td>Development</td><td>Developer</td><td>No — dev environments needn't be managed</td></tr>
+      <tr><td>Pipelines host</td><td>Production</td><td>No &mdash; the host doesn't need to be a managed environment</td></tr>
+      <tr><td>Development</td><td>Developer</td><td>No &mdash; dev environments needn't be managed</td></tr>
       <tr><td>QA</td><td>Developer</td><td>No</td></tr>
-      <tr><td>Production (target)</td><td>Production</td><td><strong>Yes</strong> — all non-dev pipeline environments must be managed environments, and managed environments require premium licenses</td></tr>
+      <tr><td>Production (target)</td><td>Production</td><td><strong>Yes</strong> &mdash; all non-dev pipeline environments must be managed environments, and managed environments require premium licenses</td></tr>
     </tbody>
   </table>
   <div class="callout">
-    <strong>Plan for this:</strong> Microsoft has begun automatically enabling Managed Environments on pipeline <em>target</em> environments that aren't already managed (announced via Message center, starting February 2026). Review your targets and enable deliberately rather than being surprised — you can also switch on automatic conversion per host in the admin center under <strong>Deployments &gt; Settings</strong>.
+    <strong>Plan for this:</strong> pipeline <em>target</em> environments have always been required to be managed environments, and Microsoft began enforcing that requirement in October 2026. The first deployment to an unmanaged target starts a 30-day grace period; after that, a maker or admin can acknowledge a one-time 30-day extension, and then deployments to that target are blocked until a tenant admin enables Managed Environments (apps already deployed keep running). Review affected targets in the admin center under <strong>Deployment</strong> &gt; <em>Environments to convert</em> and enable deliberately rather than being surprised. You can also switch on automatic conversion per host under <strong>Deployment &gt; Settings</strong>, but check license coverage first.
   </div>
 
   <h3>Roles</h3>
   <ul>
-    <li><strong>Deployment Pipeline Administrator</strong> — full access to all pipelines; can open the Deployment Pipeline Configuration app.</li>
-    <li><strong>Deployment Pipeline Makers</strong> — can create and consume personal pipelines managed in the custom host.</li>
-    <li><strong>Deployment Pipeline Users</strong> — can run pipelines shared with them; read access to stage runs in their business unit.</li>
+    <li><strong>Deployment Pipeline Administrator</strong> &mdash; full access to all pipelines; can open the Deployment Pipeline Configuration app.</li>
+    <li><strong>Deployment Pipeline Makers</strong> &mdash; can create and consume personal pipelines managed in the custom host.</li>
+    <li><strong>Deployment Pipeline Users</strong> &mdash; can run pipelines shared with them; read access to stage runs in their business unit.</li>
   </ul>
 
   <h2>4. Making pipelines enterprise-grade: gates and extensibility</h2>
-  <p>Out of the box a pipeline is a straight run. Extensibility lets you insert your own stops on the track — implemented as Power Automate cloud flows in the host environment, triggered by Dataverse business events. The maker experience stays a single Deploy button no matter how sophisticated the machinery behind it.</p>
+  <p>Out of the box a pipeline is a straight run. Extensibility lets you insert your own stops on the track &mdash; implemented as Power Automate cloud flows in the host environment, triggered by Dataverse business events. The maker experience stays a single Deploy button no matter how sophisticated the machinery behind it.</p>
 
   <div class="step">
     <span class="num">1</span>
     <div class="body">
       <h3>Pre-export step</h3>
-      <p>Custom validation the moment a deployment is requested — solution checker results, naming standards, a change-record lookup. Nothing is exported from dev until your logic says go. Enable on the first stage only.</p>
+      <p>Custom validation the moment a deployment is requested &mdash; solution checker results, naming standards, a change-record lookup. Nothing is exported from dev until your logic says go. Enable on the first stage only.</p>
     </div>
   </div>
   <div class="step">
     <span class="num">2</span>
     <div class="body">
       <h3>Delegated deployment</h3>
-      <p>The deployment runs as a <strong>service principal</strong> or the stage owner rather than the requesting maker — so makers need no access at all in production. Requires approval from an authorized identity. This is the single highest-value control for securing prod.</p>
+      <p>The deployment runs as a <strong>service principal</strong> or the stage owner rather than the requesting maker &mdash; so makers need no access at all in production. Requires approval from an authorized identity. This is the single highest-value control for securing prod.</p>
     </div>
   </div>
   <div class="step">
     <span class="num">3</span>
     <div class="body">
       <h3>Pre-deployment step</h3>
-      <p>A final gate <em>after</em> approval and before the import — change-window checks, CAB sign-off, a freeze calendar, notifying a system of record.</p>
+      <p>A final gate <em>after</em> approval and before the import &mdash; change-window checks, CAB sign-off, a freeze calendar, notifying a system of record.</p>
     </div>
   </div>
 
   <p>Each step raises real-time triggers you can subscribe to in cloud flows: <code>OnDeploymentRequested</code>, <code>OnApprovalStarted</code>, <code>OnApprovalCompleted</code>, <code>OnPreDeploymentStarted</code>, <code>OnPreDeploymentCompleted</code>, <code>OnDeploymentStarted</code>, <code>OnDeploymentCompleted</code>. Your flow signals back with an unbound action (<code>UpdatePreExportStepStatus</code>, <code>UpdateApprovalStatus</code>, <code>UpdatePreDeploymentStepStatus</code>) using status <strong>20</strong> to complete or <strong>30</strong> to reject, with comments surfaced to the maker in run history.</p>
-  <p>Use Power Automate <em>trigger conditions</em> so a flow only fires for the pipeline or stage it governs — e.g. <code>@contains(triggerOutputs()?['body/OutputParameters/DeploymentStageName'], 'QA')</code>. This keeps flow runs (and request consumption) down.</p>
+  <p>Use Power Automate <em>trigger conditions</em> so a flow only fires for the pipeline or stage it governs &mdash; e.g. <code>@contains(triggerOutputs()?['body/OutputParameters/DeploymentStageName'], 'QA')</code>. This keeps flow runs (and request consumption) down.</p>
   <div class="callout warn">
     <strong>Remember:</strong> personal pipelines on the platform host can't be extended. Gates only exist on a custom host.
   </div>
 
   <h2>5. Source control: Dataverse Git integration</h2>
-  <p>Native Git integration syncs unmanaged solutions and solution objects between Dataverse development environments and a Git repository, directly from the solutions experience in <code>make.powerapps.com</code> — no CLI required for the maker.</p>
+  <p>Native Git integration syncs unmanaged solutions and solution objects between Dataverse development environments and a Git repository,   directly from the <strong>Solutions</strong> area in Power Apps, Power Automate, Copilot Studio, and Power Pages &mdash; no CLI required for the maker.</p>
   <ul>
     <li><strong>Dev environments only.</strong> Git integration is designed for development. Test and production still receive built managed artifacts, deployed by pipelines.</li>
+      <li><strong>Managed Environments required.</strong> Git integration is a Managed Environments feature: connected development (and target) environments must be managed, regardless of environment type. That's stricter than pipelines alone, where developer environments needn't be managed, so budget the licensing.</li>
     <li><strong>Human-readable file format.</strong> Solution objects are stored so changes are diffable, and objects are stored once and shared across solutions in the same repo/folder rather than duplicated.</li>
-    <li><strong>Short-lived dev environments.</strong> Because source control holds the truth, you can rehydrate a dev environment from a branch on demand and tear it down after — less sprawl, less storage, fewer stale environments.</li>
+    <li><strong>Short-lived dev environments.</strong> Because source control holds the truth, you can rehydrate a dev environment from a branch on demand and tear it down after &mdash; less sprawl, less storage, fewer stale environments.</li>
     <li><strong>Fusion teams.</strong> Makers and pro devs work in separate environments and converge through the repository.</li>
     <li><strong>Recovery.</strong> Restore to a previous state after an unintended change.</li>
   </ul>
 
   <div class="callout">
-    <strong>Provider support (rechecked August 2026):</strong> native Dataverse Git integration works with <strong>Azure DevOps Git repositories only</strong>. The setup documentation still lists an Azure DevOps subscription and project as a hard prerequisite, and there is no GitHub option in the <em>Connect to Git</em> flow. <strong>GitHub</strong> as a native Git provider has been discussed publicly, but as of this review it appears in <strong>no Microsoft Learn documentation and no published Power Platform release plan</strong> &mdash; so there is no citable ship date. Treat it as unshipped, and do not architect around it until Microsoft Learn documents it. GitHub users reach the same outcome today through <code>pac</code> CLI export/unpack inside a GitHub Actions workflow.
+    <strong>Provider support (rechecked November 2026):</strong> native Dataverse Git integration now supports <strong>Azure DevOps</strong> Git repositories and, in <strong>preview</strong>, <strong>GitHub</strong>. The <em>Connect to Git</em> pane offers both providers. The GitHub path uses a GitHub App whose private key is stored in Azure Key Vault (same Microsoft Entra tenant as the environment), is set up from the preview maker portals (for example <code>make.preview.powerapps.com</code>), and, like any preview feature, isn't meant for production use. Until it reaches general availability, GitHub teams that need a production-supported path can still reach the same outcome through <code>pac</code> CLI export/unpack inside a GitHub Actions workflow.
   </div>
 
   <h3>The code-first caveat worth knowing</h3>
-  <p>If a developer deploys a PCF control or plug-in <em>directly</em> into an unmanaged solution in a maker environment and then commits, only the <strong>built</strong> artifact (the DLL, the bundled JS) lands in source control — so you end up with the binary and the source both in the repo, able to drift apart. The recommended pattern is to build code-first components in a proper build process, produce an unmanaged solution, and import <em>that</em> into the maker environment. Source code stays the single source of truth.</p>
+  <p>If a developer deploys a PCF control or plug-in <em>directly</em> into an unmanaged solution in a maker environment and then commits, only the <strong>built</strong> artifact (the DLL, the bundled JS) lands in source control &mdash; so you end up with the binary and the source both in the repo, able to drift apart. The recommended pattern is to build code-first components in a proper build process, produce an unmanaged solution, and import <em>that</em> into the maker environment. Source code stays the single source of truth.</p>
 
   <h2>6. Where GitHub fits</h2>
-  <p><strong>GitHub Actions for Microsoft Power Platform</strong> is a first-party action set on the GitHub Marketplace that removes the need for custom scripts. Actions fall into four categories — <em>helper</em>, <em>quality check</em>, <em>solution</em>, and <em>environment management</em> — and cover:</p>
+  <p><strong>GitHub Actions for Microsoft Power Platform</strong> is a first-party action set on the GitHub Marketplace that removes the need for custom scripts. Actions fall into four categories &mdash; <em>helper</em>, <em>quality check</em>, <em>solution</em>, and <em>environment management</em> &mdash; and cover:</p>
   <ul>
     <li>Export/import and pack/unpack of solutions between environments and source control.</li>
     <li>Deployment to downstream environments.</li>
     <li>Provisioning and de-provisioning environments (including spinning up ephemeral build environments).</li>
     <li>Static analysis via <strong>Power Apps solution checker</strong> as a PR quality gate.</li>
   </ul>
-  <p>Authentication is via <strong>service principal + client secret</strong> (supports MFA) or username/password (does not). Actions run on Windows or Linux runners, require a Dataverse environment with a database, and carry no extra license cost beyond your GitHub plan.</p>
+  <p>Authentication is via <strong>service principal + client secret</strong> (supports MFA) or username/password (does not). For secretless sign-in, Microsoft Learn also documents <strong>GitHub OIDC with Microsoft Entra federated identity credentials</strong>, so no client secret is stored in the repository. Actions run on Windows or Linux runners, require a Dataverse environment with a database, and carry no extra license cost beyond your GitHub plan.</p>
 
-  <h3>Pipelines vs. GitHub Actions — an honest split</h3>
+  <h3>Pipelines vs. GitHub Actions &mdash; an honest split</h3>
   <table>
     <thead><tr><th>Need</th><th>Reach for</th><th>Why</th></tr></thead>
     <tbody>
@@ -486,7 +487,7 @@ footer.foot a:hover { text-decoration: underline; }
       <tr><td>Pull requests, branch policies, code review of changes</td><td>GitHub (or Azure Repos)</td><td>Git is where review, history, and branch protection live.</td></tr>
       <tr><td>Building PCF controls, plug-ins, custom code</td><td>GitHub Actions</td><td>Compile, test, and package before the solution is ever imported.</td></tr>
       <tr><td>Solution checker / static analysis as a merge gate</td><td>GitHub Actions</td><td>Fails the PR, not the deployment.</td></tr>
-      <tr><td>Deploying across <em>tenants</em></td><td>GitHub Actions / Azure DevOps</td><td>Pipelines cannot cross tenant boundaries — Microsoft explicitly points here.</td></tr>
+      <tr><td>Deploying across <em>tenants</em></td><td>GitHub Actions / Azure DevOps</td><td>Pipelines cannot cross tenant boundaries &mdash; Microsoft explicitly points here.</td></tr>
       <tr><td>Orchestrating multiple solutions or non-Power-Platform assets together</td><td>GitHub Actions</td><td>Pipelines deploy one solution per run.</td></tr>
       <tr><td>Granular diffs of what changed</td><td>Git</td><td>Pipelines show layer/XML diffs in the target; Git shows line-level history.</td></tr>
       <tr><td>Environment provisioning / teardown automation</td><td>GitHub Actions</td><td>Environment management actions handle create/delete/reset.</td></tr>
@@ -495,7 +496,7 @@ footer.foot a:hover { text-decoration: underline; }
   <p>Microsoft's own guidance is unambiguous: <em>use pipelines for core deployment, and extend them to integrate with other CI/CD tools where needed</em>. Doing so usually makes the workload inside GitHub or Azure DevOps smaller and cheaper to maintain, not larger.</p>
 
   <h2>7. A reference pattern that scales</h2>
-  <p>Microsoft's enterprise ALM reference architecture combines Dataverse Git integration, a custom pipelines host, and repo-side governance. Distilled:</p>
+  <p>Microsoft's enterprise ALM reference architecture combines Dataverse Git integration, pipelines in Power Platform, and repo-side governance. Distilled:</p>
   <div class="card">
     <h3>Development</h3>
     <ul>
@@ -508,7 +509,7 @@ footer.foot a:hover { text-decoration: underline; }
   <div class="card">
     <h3>Test &amp; UAT</h3>
     <ul>
-      <li>Promote from <code>main</code> into Test using a custom pipelines host with the <em>Source Control</em> deployment type — deploying from the repo, not from a maker's environment.</li>
+      <li>Sync <code>main</code> back into the primary development environment, then promote from there into Test with pipelines in Power Platform, so what is tested is exactly what was merged.</li>
       <li>Technical validation and smoke testing in Test; promote to UAT with pipelines and cut a release branch.</li>
       <li>Generate release notes from work items and distribute for business validation.</li>
     </ul>
@@ -522,7 +523,7 @@ footer.foot a:hover { text-decoration: underline; }
     </ul>
   </div>
 
-  <h2>8. A maturity ladder — pick your rung, then climb</h2>
+  <h2>8. A maturity ladder &mdash; pick your rung, then climb</h2>
   <table>
     <thead><tr><th></th><th>Level</th><th>What it looks like</th><th>Move up when…</th></tr></thead>
     <tbody>
@@ -531,7 +532,7 @@ footer.foot a:hover { text-decoration: underline; }
       <tr><td><strong>2</strong></td><td>Governed pipelines</td><td>Custom host, shared multi-stage pipelines, managed targets, admin-owned.</td><td>Production needs segregation of duties.</td></tr>
       <tr><td><strong>3</strong></td><td>Gated pipelines</td><td>Delegated deployment via service principal, approval flows, pre-deployment gates, run analytics.</td><td>You need history, review, and rollback beyond the host's artifacts.</td></tr>
       <tr><td><strong>4</strong></td><td>Source-controlled</td><td>Dataverse Git integration, branch-per-stream, PR review, short-lived dev environments.</td><td>You have pro-code components or cross-tenant/multi-solution releases.</td></tr>
-      <tr><td><strong>5</strong></td><td>Full CI/CD</td><td>GitHub Actions builds and quality gates feeding pipelines for governed promotion; release notes and work-item traceability automated.</td><td>—</td></tr>
+      <tr><td><strong>5</strong></td><td>Full CI/CD</td><td>GitHub Actions builds and quality gates feeding pipelines for governed promotion; release notes and work-item traceability automated.</td><td>&mdash;</td></tr>
     </tbody>
   </table>
   <div class="callout">
@@ -543,15 +544,15 @@ footer.foot a:hover { text-decoration: underline; }
     <ul>
       <li><strong>Default environment as the pipelines host.</strong> Supported, not recommended. Stand up a dedicated host.</li>
       <li><strong>Host doubling as a dev environment.</strong> Not supported.</li>
-      <li><strong>Publisher prefix left as <code>new_</code>.</strong> Fix it before the first table exists — it's effectively permanent.</li>
+      <li><strong>Publisher prefix left as <code>new_</code>.</strong> Fix it before the first table exists &mdash; it's effectively permanent.</li>
       <li><strong>Hard-coded connections.</strong> Use connection references and environment variables or every deployment needs manual post-processing.</li>
       <li><strong>Unmanaged solutions in production.</strong> Always deploy managed downstream; unmanaged belongs in dev and source control only.</li>
-      <li><strong>Unpublished customizations.</strong> Pipelines don't publish before export — publish as you save.</li>
+      <li><strong>Unpublished customizations.</strong> Pipelines don't publish before export &mdash; publish as you save.</li>
       <li><strong>Cross-geo assumptions.</strong> Host and environments must share a geography unless cross-geo solution deployments are enabled on the host.</li>
       <li><strong>Rollback disabled.</strong> Turn on redeploying previous versions <em>before</em> you need it, or you're editing <code>solution.xml</code> by hand at 2am.</li>
       <li><strong>One dev environment per solution.</strong> Pipelines assume a single dev environment per solution; multi-dev parallelism needs Git integration and branches.</li>
       <li><strong>Binaries and source both in the repo.</strong> Build code-first components properly and import the resulting solution.</li>
-      <li><strong>No retention policy.</strong> Every deployment stores artifacts in the host — configure bulk delete jobs.</li>
+      <li><strong>No retention policy.</strong> Every deployment stores artifacts in the host &mdash; configure bulk delete jobs.</li>
     </ul>
   </div>
 
@@ -581,7 +582,13 @@ footer.foot a:hover { text-decoration: underline; }
       <span class="u">github.com/microsoft/powerplatform-actions</span></p>
     <p class="ref"><a href="https://learn.microsoft.com/power-platform/alm/git-integration/connecting-to-git" target="_blank" rel="noopener">Dataverse Git integration setup (prerequisites and provider support)</a>
       <span class="u">learn.microsoft.com/power-platform/alm/git-integration/connecting-to-git</span></p>
-    <p class="ref"><a href="https://learn.microsoft.com/power-platform/developer/cli/reference/pipeline" target="_blank" rel="noopener">pac pipeline — Power Platform CLI command group</a>
+    <p class="ref"><a href="https://learn.microsoft.com/power-platform/alm/git-integration/connecting-to-github" target="_blank" rel="noopener">Connect Dataverse Git integration to GitHub (preview)</a>
+      <span class="u">learn.microsoft.com/power-platform/alm/git-integration/connecting-to-github</span></p>
+    <p class="ref"><a href="https://learn.microsoft.com/power-platform/alm/admin-deployment-hub" target="_blank" rel="noopener">Admin deployment page, including Managed Environments enforcement for pipelines</a>
+      <span class="u">learn.microsoft.com/power-platform/alm/admin-deployment-hub</span></p>
+    <p class="ref"><a href="https://learn.microsoft.com/power-platform/alm/tutorials/github-actions-oidc-fic" target="_blank" rel="noopener">Tutorial: OIDC / federated identity credential authentication with GitHub Actions</a>
+      <span class="u">learn.microsoft.com/power-platform/alm/tutorials/github-actions-oidc-fic</span></p>
+    <p class="ref"><a href="https://learn.microsoft.com/power-platform/developer/cli/reference/pipeline" target="_blank" rel="noopener">pac pipeline &mdash; Power Platform CLI command group</a>
       <span class="u">learn.microsoft.com/power-platform/developer/cli/reference/pipeline</span></p>
     <p class="ref"><a href="https://aka.ms/powa" target="_blank" rel="noopener">Microsoft Power Platform Well-Architected</a>
       <span class="u">aka.ms/powa</span></p>
@@ -598,7 +605,7 @@ footer.foot a:hover { text-decoration: underline; }
   </div>
 
   <footer class="foot">
-    Compiled from public Microsoft documentation and release plans, July 2026. This is guidance, not a contract — features described as preview or planned may change or ship on different dates. Confirm current product behavior, licensing terms, and process against the official documentation before making architectural commitments. &middot; <a href="index.html">All resources</a>
+    Compiled from public Microsoft documentation and release plans, July 2026; re-verified November 2026. This is guidance, not a contract &mdash; features described as preview or planned may change or ship on different dates. Confirm current product behavior, licensing terms, and process against the official documentation before making architectural commitments. &middot; <a href="index.html">All resources</a>
   </footer>
 </div>
 <!-- TOGGLE:START - generated by build_pages.py. Do not edit by hand. -->

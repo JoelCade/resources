@@ -387,7 +387,7 @@ footer.foot {
   <header class="masthead">
     <p class="eyebrow">Microsoft Copilot Studio &middot; Diagnostic Guide</p>
     <h1>Why Is a Non-Autonomous Agent Consuming Copilot Credits?</h1>
-    <p class="sub">A structured walkthrough for diagnosing credit consumption on an agent that is used only by Microsoft 365 Copilot licensed employees. Compiled from public Microsoft documentation &middot; August 2026.</p>
+    <p class="sub">A structured walkthrough for diagnosing credit consumption on an agent that is used only by Microsoft 365 Copilot licensed employees. Compiled from public Microsoft documentation &middot; August 2026, re-verified November 2026.</p>
   </header>
 
   <div class="callout">
@@ -432,7 +432,7 @@ footer.foot {
       <tr><td>Agent action</td><td class="num-cell">5 credits</td><td class="cost-lo">No charge (except computer use)</td></tr>
       <tr><td>Tenant graph grounding</td><td class="num-cell">10 credits</td><td class="cost-lo">No charge</td></tr>
       <tr><td>Agent flow actions, per 100 actions</td><td class="num-cell">13 credits</td><td class="cost-lo">No charge (agent-invoked trigger only)</td></tr>
-      <tr><td>Text and generative AI tools (basic / standard / premium)</td><td class="num-cell">1 / 15 / 100 credits</td><td class="cost-lo">No charge</td></tr>
+      <tr><td>Text and generative AI tools (basic / standard / premium)</td><td class="num-cell">1 / 15 credits per 10 responses; premium 10 credits per 1,000 tokens</td><td class="cost-lo">No charge</td></tr>
       <tr><td>Content processing tools, per page</td><td class="num-cell">8 credits</td><td class="cost-lo">No charge</td></tr>
     </tbody>
   </table>
@@ -450,7 +450,7 @@ footer.foot {
       <tr><th style="width:4%">#</th><th style="width:42%">Question</th><th style="width:32%">If the answer is</th><th style="width:22%">Go to</th></tr>
     </thead>
     <tbody>
-      <tr><td class="num-cell">1</td><td>Which channels is this agent published to?</td><td>Anything other than Teams or Microsoft 365 Copilot</td><td class="rc-id"><a href="#rc1">RC-1</a></td></tr>
+      <tr><td class="num-cell">1</td><td>Which channels is this agent published to?</td><td>Anything other than Teams, SharePoint, or Microsoft 365 Copilot</td><td class="rc-id"><a href="#rc1">RC-1</a></td></tr>
       <tr><td class="num-cell">2</td><td>What is the agent's authentication setting?</td><td>"No authentication" or manual / custom</td><td class="rc-id"><a href="#rc2">RC-2</a></td></tr>
       <tr><td class="num-cell">3</td><td>Is every user in the audience Microsoft 365 Copilot licensed?</td><td>No, or "not sure"</td><td class="rc-id"><a href="#rc3">RC-3</a></td></tr>
       <tr><td class="num-cell">4</td><td>Do any agent flows use a trigger other than "When an agent calls the flow"?</td><td>Yes</td><td class="rc-id"><a href="#rc4">RC-4</a></td></tr>
@@ -485,7 +485,7 @@ footer.foot {
       </tr>
       <tr id="rc4">
         <td class="rc-id">RC-4</td>
-        <td><strong>Agent flow trigger mismatch.</strong> The inclusion covers <em>only</em> the <strong>"When an agent calls the flow"</strong> trigger. Scheduled, Dataverse row-created, HTTP request, and every other trigger bills at the standard rate regardless of who the user is.</td>
+        <td><strong>Agent flow trigger mismatch.</strong> The inclusion covers <em>only</em> the <strong>"When an agent calls the flow"</strong> trigger, and only while a licensed, authenticated user is interacting with the agent; runs started by the agent acting autonomously are billed. Scheduled, Dataverse row-created, HTTP request, and every other trigger bills at the standard rate regardless of who the user is.</td>
         <td>The "Agent flow actions" line is non-zero in the PPAC consumption grid.</td>
         <td>PPAC &gt; Licensing &gt; Copilot Studio &gt; Environments &gt; select the environment &gt; <strong>Copilot credit consumption details</strong>. Re-plumb the flow to be agent-invoked, or move the work to a <strong>Power Automate cloud flow</strong>, which uses Power Automate licensing and consumes no Copilot Credits at all.</td>
       </tr>
@@ -493,7 +493,7 @@ footer.foot {
         <td class="rc-id">RC-5</td>
         <td><strong>Session initialization and proactive greeting.</strong> Microsoft states that if the agent is triggered to be <em>ready</em> for a conversation, it consumes credits as a classic answer, whether or not a greeting is sent and whether or not the user ever replies.</td>
         <td>High billed volume against a low engaged-conversation count.</td>
-        <td>Compare billed credits with engaged conversations on the Analytics page. Remove auto-greet on page load and stop auto-instantiating the agent when an app or portal loads. This is the abandoned-session tax.</td>
+        <td>Compare billed credits with engaged conversations on the agent's Monitor page. Remove auto-greet on page load and stop auto-instantiating the agent when an app or portal loads. This is the abandoned-session tax.</td>
       </tr>
       <tr id="rc6">
         <td class="rc-id">RC-6</td>
@@ -521,7 +521,7 @@ footer.foot {
       </tr>
       <tr id="rc10">
         <td class="rc-id">RC-10</td>
-        <td><strong>Bring your own model.</strong> Azure AI Foundry and other customer-supplied models are billed separately and sit outside the Copilot Credits rate table entirely.</td>
+        <td><strong>Bring your own model.</strong> Microsoft Foundry (formerly Azure AI Foundry) and other customer-supplied models are billed separately and sit outside the Copilot Credits rate table entirely.</td>
         <td>Azure consumption appears alongside credit consumption.</td>
         <td>Check the model configuration on the agent. Separate meter, separate budget line, expected behavior.</td>
       </tr>
@@ -559,7 +559,7 @@ footer.foot {
     <div class="num">2</div>
     <div class="body">
       <h3>Isolate the agent in Copilot Studio analytics</h3>
-      <p>Open the agent, go to <strong>Analytics</strong>, and read the <strong>Billing trend</strong> and <strong>Cost distribution</strong> charts. Cost distribution tells you the category of the burn, which maps directly onto the root cause table:</p>
+      <p>Open the agent, go to <strong>Monitor</strong>, select <strong>See billing</strong>, and read the <strong>Billing trend</strong> and <strong>Cost distribution</strong> charts. Cost distribution tells you the category of the burn, which maps directly onto the root cause table:</p>
       <ul>
         <li>Classic answers high, engaged conversations low, points to <a href="#rc5">RC-5</a></li>
         <li>Agent flow actions non-zero, points to <a href="#rc4">RC-4</a></li>
@@ -590,8 +590,8 @@ footer.foot {
     <div class="num">5</div>
     <div class="body">
       <h3>Stand up a standing view so the next investigation is faster</h3>
-      <p>Most of the time in one of these investigations goes into assembling a picture that nobody kept. <strong><a href="https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot" target="_blank" rel="noopener">Consumption Central for Microsoft Copilot</a></strong> is a Microsoft-built, open-source Power BI template that consolidates credit consumption and cost across <strong>Cowork / Work IQ, Copilot Studio, GitHub Copilot and Azure AI Foundry</strong> &mdash; fifteen pages covering consumption, cost, optimization and forecast per product, plus a combined overview.</p>
-      <p>No product is required and one is enough: load whatever you have and the rest of the pages simply come up empty. There are three setup paths &mdash; Local CSV (about ten minutes), Fabric (an afternoon, refreshes weekly on its own), or Viva Direct for Cowork data with no file exports. A synthetic sample dataset ships with each path, so you can see the report populated before exporting a single row. The only two inputs worth thinking about are where your data lives and what a credit costs you; list price is $0.01 and you change it only if your agreement differs.</p>
+      <p>Most of the time in one of these investigations goes into assembling a picture that nobody kept. <strong><a href="https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot" target="_blank" rel="noopener">Consumption Central for Microsoft Copilot</a></strong>       is a Microsoft-built, open-source app and Power BI report that consolidates credit consumption and cost across <strong>Cowork / Work IQ, Copilot Studio, GitHub Copilot and Azure AI Foundry</strong> &mdash; consumption, cost, savings and forecast, with the same numbers in the app and the report.</p>
+      <p>No product is required and one is enough: load whatever you have and the rest simply comes up empty. The recommended path is an installer that sets everything up and refreshes daily, either into a Fabric workspace or, without Fabric, from a SharePoint folder; a manual path lets you deploy the app and load exports yourself, with the Power BI report (Local CSV, Fabric, or Viva Direct) as an option. Synthetic sample data ships with the repo, so you can see it populated before exporting a single row. The list price of a credit is $0.01; change it only if your agreement differs.</p>
       <p>Treat it as the trend and forecast layer, not the source of truth &mdash; PPAC remains authoritative for the current month. Note that it is community-supported through GitHub issues rather than Microsoft support channels, several underlying exports are in preview, and the identifiable variant of the Viva Insights export processes personal data, so clear that variant with your privacy office or works council first.</p>
     </div>
   </div>
@@ -612,7 +612,7 @@ footer.foot {
     <div class="card">
       <span class="pill hot">Outside the inclusion</span>
       <ul>
-        <li>Bring-your-own-model consumption, billed separately by Azure AI Foundry</li>
+        <li>Bring-your-own-model consumption, billed separately by Microsoft Foundry</li>
         <li>Any unauthenticated or customer-facing traffic</li>
         <li>Microsoft Copilot harness build, test, and evaluation activity</li>
       </ul>
@@ -625,8 +625,8 @@ footer.foot {
   <p>PPAC &gt; Licensing &gt; Copilot Studio &gt; <strong>Manage Agents</strong> lets you set a monthly consumption limit on an individual agent. This is the single most effective control, because it contains a misconfigured agent before tenant-level enforcement affects everything else.</p>
 
   <h3>Understand enforcement before you meet it</h3>
-  <p>Tenant enforcement triggers at <strong>125% of prepaid capacity</strong> and it <em>disables custom agents</em>. In-flight conversations complete, then users see "There is a billing issue" or "This agent is currently unavailable. It has reached its usage limit." Administrators receive an email and a notification in PPAC.</p>
-  <p>Agent flow enforcement is separate and behaves differently: when prepaid capacity is exhausted it blocks new agent flow runs while leaving the agent functional for classic answers, generative answers, and agent actions. Runs already in progress complete normally.</p>
+  <p>Tenant enforcement triggers at <strong>125% of prepaid capacity</strong>   and it <em>blocks the environment's agents</em>, which stop responding even mid-conversation. Most users then see "This agent is currently unavailable. It has reached its usage limit. Please try again later." Users signed in with a Microsoft 365 Copilot license might not be blocked, and environments that bill overage to pay-as-you-go are not blocked. Administrators receive an email and a notification in PPAC.</p>
+    <p>Agent flow enforcement is separate and behaves differently: when the environment has no Copilot Credits available it blocks new agent flow runs while leaving the agent functional for classic answers, generative answers, and agent actions. Runs already in progress complete normally.</p>
 
   <h3>Allocate capacity per environment</h3>
   <p>Environments with an explicit allocation are shielded when the shared tenant pool goes into overage. Environments with no allocation draw from the shared pool and are the first to be enforced. Capacity does not roll over: credits reset on the first of the month, not on the license anniversary.</p>
@@ -651,7 +651,7 @@ footer.foot {
 
   <div class="card">
     <h3>"Can we just turn credits off?"</h3>
-    <p>No, and it is not desirable anyway. At 125% of capacity agents are disabled outright, which is a production outage rather than a cost saving. Use per-agent caps for control and pay-as-you-go for resilience.</p>
+    <p>No, and it is not desirable anyway. At 125% of capacity agents are blocked outright, which is a production outage rather than a cost saving. Use per-agent caps for control and pay-as-you-go for resilience.</p>
   </div>
 
   <div class="card">
@@ -696,16 +696,16 @@ footer.foot {
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management" target="_blank" rel="noopener">Billing rates and management, including the four inclusion footnotes (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/faq-billing-licensing" target="_blank" rel="noopener">FAQ for Copilot Studio billing and licensing (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/faq-billing-licensing</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/enforcement-policy-credits" target="_blank" rel="noopener">Enforcement policy for agents consuming Copilot Credits (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/enforcement-policy-credits</span></div>
-    <div class="ref"><a href="https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-messages-capacity" target="_blank" rel="noopener">Manage Copilot Studio credits and capacity in PPAC (Learn)</a><br><span class="u">https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-messages-capacity</span></div>
+    <div class="ref"><a href="https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity" target="_blank" rel="noopener">Manage Copilot Studio credits and capacity in PPAC (Learn)</a><br><span class="u">https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/analytics-consumption" target="_blank" rel="noopener">View an agent's billing consumption and cost distribution (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/analytics-consumption</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing" target="_blank" rel="noopener">Licensing for agents powered by the standard harness (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview" target="_blank" rel="noopener">Billing for agents powered by the Microsoft Copilot harness (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/flows-overview" target="_blank" rel="noopener">Agent flows overview, including triggers (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/flows-overview</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/computer-use" target="_blank" rel="noopener">Computer use in Copilot Studio (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/computer-use</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/configuration-end-user-authentication" target="_blank" rel="noopener">Configure user authentication in Copilot Studio (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/configuration-end-user-authentication</span></div>
-    <div class="ref"><a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations" target="_blank" rel="noopener">Licensing and cost considerations for Copilot extensibility (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-365/copilot/extensibility/cost-considerations</span></div>
+    <div class="ref"><a href="https://learn.microsoft.com/plugins/cost-considerations" target="_blank" rel="noopener">Licensing and cost considerations for Copilot extensibility (Learn)</a><br><span class="u">https://learn.microsoft.com/plugins/cost-considerations</span></div>
     <div class="ref"><a href="https://microsoft.github.io/copilot-studio-estimator/" target="_blank" rel="noopener">Copilot Studio agent usage estimator, the tool</a><br><span class="u">https://microsoft.github.io/copilot-studio-estimator/</span></div>
-    <div class="ref"><a href="https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot" target="_blank" rel="noopener">Consumption Central for Microsoft Copilot &mdash; Power BI template (GitHub)</a><br><span class="u">https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot</span></div>
+    <div class="ref"><a href="https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot" target="_blank" rel="noopener">Consumption Central for Microsoft Copilot &mdash; app and Power BI report (GitHub)</a><br><span class="u">https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot</span></div>
     <div class="ref"><a href="https://go.microsoft.com/fwlink/?linkid=2368800" target="_blank" rel="noopener">Copilot Credit Guide (PDF)</a><br><span class="u">https://go.microsoft.com/fwlink/?linkid=2368800</span></div>
     <div class="ref"><a href="https://go.microsoft.com/fwlink/?linkid=2320995" target="_blank" rel="noopener">Microsoft Copilot Studio Licensing Guide (PDF)</a><br><span class="u">https://go.microsoft.com/fwlink/?linkid=2320995</span></div>
   </div>
@@ -722,7 +722,7 @@ footer.foot {
   </div>
 
   <footer class="foot">
-    Compiled from Microsoft Learn public documentation (verified August 2026). Copilot Credit rates, inclusion conditions, fair use limits, enforcement thresholds, and channel behavior change frequently, and Microsoft explicitly reserves the right to update the fair use limits behind the Microsoft 365 Copilot inclusion. Always confirm current terms against the Copilot Credit Guide, the Copilot Studio Licensing Guide, and your organization's agreement before making purchasing or architectural decisions. This page is guidance, not a contract.
+    Compiled from Microsoft Learn public documentation (verified August 2026, re-verified November 2026). Copilot Credit rates, inclusion conditions, fair use limits, enforcement thresholds, and channel behavior change frequently, and Microsoft explicitly reserves the right to update the fair use limits behind the Microsoft 365 Copilot inclusion. Always confirm current terms against the Copilot Credit Guide, the Copilot Studio Licensing Guide, and your organization's agreement before making purchasing or architectural decisions. This page is guidance, not a contract.
   </footer>
 </div>
 <!-- TOGGLE:START - generated by build_pages.py. Do not edit by hand. -->

@@ -300,7 +300,7 @@ footer.foot a:hover { text-decoration: underline; }
   <header class="masthead">
     <p class="eyebrow">Copilot Studio &middot; Knowledge &amp; Retrieval</p>
     <h1>When Built-In Knowledge Sources Are Not Enough</h1>
-    <p class="sub">Why grounded agents answer inconsistently, how to tell a configuration problem from an architecture problem, and the signals that mean it is time to move to a purpose-built Azure AI Search index. &middot; August 2026</p>
+    <p class="sub">Why grounded agents answer inconsistently, how to tell a configuration problem from an architecture problem, and the signals that mean it is time to move to a purpose-built Azure AI Search index. &middot; August 2026; re-verified November 2026</p>
   </header>
 
   <div class="callout">
@@ -505,18 +505,18 @@ footer.foot a:hover { text-decoration: underline; }
 
   <h2>7. How it connects, and what you take on</h2>
 
-  <p>In Copilot Studio, an Azure AI Search index is reached through Azure OpenAI On Your Data, configured on a generative answers node under the <strong>Classic data</strong> option. Two consequences are worth deciding on deliberately rather than discovering later.</p>
+  <p>In Copilot Studio there are now two supported ways to put an Azure AI Search index behind an agent, and which one applies depends on the harness the agent was built on. On the <strong>standard harness</strong>, add the index as a knowledge source (<strong>Add knowledge</strong> &gt; <strong>Featured</strong> &gt; <strong>Azure AI Search</strong>) through a formal data connection. Copilot Studio supports vector indexes built with integrated vectorization, the semantic ranker, and indexes behind a virtual network private endpoint, with one vector index per connection. On the <strong>Microsoft Copilot harness</strong>, Azure AI Search is not supported as a knowledge source; attach a <strong>Foundry IQ</strong> knowledge base as a tool instead, or call a search action from the Azure AI Search connector. Two consequences are worth deciding on deliberately rather than discovering later.</p>
 
   <div class="grid2">
     <div class="card">
       <span class="pill warn">Plan for this</span>
-      <h3>Preview status</h3>
-      <p>The Azure OpenAI connection for generative answers is preview functionality. Confirm current status before committing a production timeline to it, and design so the knowledge layer can be re-pointed if the integration path changes.</p>
+      <h3>Retired integration path</h3>
+      <p>The older route, Azure OpenAI On Your Data configured on a generative answers node under the <strong>Classic data</strong> option, retired on October 14, 2026 and is no longer supported. Do not design new work on it. Existing agents that use it need a deliberate move to a direct Azure AI Search knowledge source or to Foundry IQ; the migration is not automatic.</p>
     </div>
     <div class="card">
       <span class="pill warn">Plan for this</span>
-      <h3>Orchestration constraint</h3>
-      <p>Classic data sources are not available to generative orchestration. They live inside a topic-level generative answers node. If the agent relies on generative orchestration today, this is a design decision, not a detail.</p>
+      <h3>Harness constraint</h3>
+      <p>Agents cannot be moved from the Microsoft Copilot harness back to the standard harness, and the upgrade from standard (preview) creates a copy that does not bring knowledge sources with it, so an Azure AI Search knowledge source has to be rebuilt as Foundry IQ or a connector tool. Decide the harness and the retrieval path together; this is a design decision, not a detail.</p>
     </div>
   </div>
 
@@ -528,6 +528,7 @@ footer.foot a:hover { text-decoration: underline; }
     <li><strong>Security trimming.</strong> Permission behavior must be designed into the index rather than inherited from the source system. Decide early whether the index carries access control or whether the corpus is uniformly accessible to the agent's audience.</li>
     <li><strong>Cost.</strong> A search tier, embedding and chat model deployments, document processing where needed, and the operational time to run it.</li>
     <li><strong>Evaluation.</strong> The upside of measurable relevance is that someone now has to measure it.</li>
+    <li><strong>Citations.</strong> Copilot Studio takes the citation link from a URL field in the index (<code>metadata_storage_path</code> when present), so the index schema decides what users can click through to, and users still need access to the target.</li>
   </ul>
 
   <div class="callout">
@@ -592,53 +593,61 @@ footer.foot a:hover { text-decoration: underline; }
 
   <div class="card">
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio">Knowledge sources summary &mdash; Microsoft Copilot Studio</a>
-      <span class="u">https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio</span>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio">Knowledge sources summary &mdash; Microsoft Copilot Studio</a>
+      <span class="u">https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas">Quotas and limits &mdash; Microsoft Copilot Studio</a>
-      <span class="u">https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas</span>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/requirements-quotas">Quotas and limits &mdash; Microsoft Copilot Studio</a>
+      <span class="u">https://learn.microsoft.com/microsoft-copilot-studio/requirements-quotas</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data">Unstructured data as a knowledge source &mdash; Microsoft Copilot Studio</a>
-      <span class="u">https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data</span>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/knowledge-unstructured-data">Unstructured data as a knowledge source &mdash; Microsoft Copilot Studio</a>
+      <span class="u">https://learn.microsoft.com/microsoft-copilot-studio/knowledge-unstructured-data</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-generative-answers-azure-openai">Connect your data to Azure OpenAI for generative answers &mdash; Microsoft Copilot Studio</a>
-      <span class="u">https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-generative-answers-azure-openai</span>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/knowledge-azure-ai-search">Add Azure AI Search as a knowledge source &mdash; Microsoft Copilot Studio</a>
+      <span class="u">https://learn.microsoft.com/microsoft-copilot-studio/knowledge-azure-ai-search</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview">Retrieval-augmented generation in Azure AI Search</a>
-      <span class="u">https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview</span>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/foundry-iq-connect">Connect to Foundry IQ from an agent (Microsoft Copilot harness) &mdash; Microsoft Copilot Studio</a>
+      <span class="u">https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/foundry-iq-connect</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents">Chunk large documents for RAG and vector search in Azure AI Search</a>
-      <span class="u">https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents</span>
+      <a href="https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview">Retrieval-augmented generation in Azure AI Search</a>
+      <span class="u">https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-integrated-vectorization">Integrated vectorization in Azure AI Search</a>
-      <span class="u">https://learn.microsoft.com/en-us/azure/search/vector-search-integrated-vectorization</span>
+      <a href="https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents">Chunk large documents for RAG and vector search in Azure AI Search</a>
+      <span class="u">https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/azure/search/semantic-search-overview">Semantic ranking in Azure AI Search</a>
-      <span class="u">https://learn.microsoft.com/en-us/azure/search/semantic-search-overview</span>
+      <a href="https://learn.microsoft.com/azure/search/vector-search-integrated-vectorization">Integrated vectorization in Azure AI Search</a>
+      <span class="u">https://learn.microsoft.com/azure/search/vector-search-integrated-vectorization</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview">Hybrid search in Azure AI Search</a>
-      <span class="u">https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview</span>
+      <a href="https://learn.microsoft.com/azure/search/semantic-search-overview">Semantic ranking in Azure AI Search</a>
+      <span class="u">https://learn.microsoft.com/azure/search/semantic-search-overview</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-document-intelligence-layout">Chunk and vectorize with the Document Layout skill</a>
-      <span class="u">https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-document-intelligence-layout</span>
+      <a href="https://learn.microsoft.com/azure/search/hybrid-search-overview">Hybrid search in Azure AI Search</a>
+      <span class="u">https://learn.microsoft.com/azure/search/hybrid-search-overview</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/use-your-data">Azure OpenAI On Your Data</a>
-      <span class="u">https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/use-your-data</span>
+      <a href="https://learn.microsoft.com/azure/search/cognitive-search-skill-document-intelligence-layout">Chunk and vectorize with the Document Layout skill</a>
+      <span class="u">https://learn.microsoft.com/azure/search/cognitive-search-skill-document-intelligence-layout</span>
+    </div>
+    <div class="ref">
+      <a href="https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq">What is Foundry IQ? &mdash; Microsoft Foundry</a>
+      <span class="u">https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq</span>
+    </div>
+    <div class="ref">
+      <a href="https://learn.microsoft.com/azure/foundry-classic/openai/concepts/use-your-data">Azure OpenAI On Your Data (retired October 14, 2026; retained for migration guidance)</a>
+      <span class="u">https://learn.microsoft.com/azure/foundry-classic/openai/concepts/use-your-data</span>
     </div>
   </div>
 
   <footer class="foot">
-    <p>This page is general guidance, not a contract. Product capabilities, limits, and preview status change frequently &mdash; confirm current behavior against the linked Microsoft Learn documentation before making a design or purchasing decision. Some functionality referenced here is in preview at the time of writing and is not intended for production use.</p>
+    <p>This page is general guidance, not a contract. Product capabilities, limits, and preview status change frequently &mdash; confirm current behavior against the linked Microsoft Learn documentation before making a design or purchasing decision. Verified August 2026 and re-verified November 2026; some functionality referenced here is in preview and is not intended for production use.</p>
     <p><a href="index.html">&larr; All resources</a></p>
   </footer>
 </div>

@@ -329,11 +329,11 @@ footer.foot a:hover { text-decoration: underline; }
   <header class="masthead">
     <p class="eyebrow">Microsoft Copilot Studio &middot; UKG Pro</p>
     <h1>Connecting Copilot Studio to UKG</h1>
-    <p class="sub">A field guide to authenticating a Copilot Studio agent against UKG Pro Workforce Management and UKG Pro HCM. Covers the certified connector landscape and its gaps, the two different authentication models, the malformed-request errors that look like credential failures but are not, and how to hand a token from an agent flow back to the agent. &middot; August 2026</p>
+    <p class="sub">A field guide to authenticating a Copilot Studio agent against UKG Pro Workforce Management and UKG Pro HCM. Covers the certified connector landscape and its gaps, the two different authentication models, the malformed-request errors that look like credential failures but are not, and how to hand a token from an agent flow back to the agent. &middot; Re-verified November 2026</p>
   </header>
 
   <div class="callout">
-    <strong>The one thing to remember:</strong> there is no Microsoft-certified <em>authentication</em> connector for UKG. You perform the token call yourself as an HTTP action, and the overwhelming majority of first-attempt failures are request-shape problems, not credential problems. UKG Pro Workforce Management wants a <strong>URL-encoded form body</strong>, and UKG Pro HCM wants <strong>Basic authentication plus a customer API key header</strong>. Get those two facts right and most of the pain disappears.
+    <strong>The one thing to remember:</strong> UKG now publishes a certified <em>authentication</em> connector for Pro WFM, but it covers only the classic password grant, so many teams still perform the token call themselves as an HTTP action. Either way, the overwhelming majority of first-attempt failures are request-shape problems, not credential problems. UKG Pro Workforce Management wants a <strong>URL-encoded form body</strong>, and UKG Pro HCM wants <strong>Basic authentication plus a customer API key header</strong>. Get those two facts right and most of the pain disappears.
   </div>
 
   <h2>First, know which UKG you are talking to</h2>
@@ -375,24 +375,25 @@ footer.foot a:hover { text-decoration: underline; }
 
   <h2>The certified connector landscape, and the gap in it</h2>
 
-  <p>UKG publishes several certified connectors for Power Platform. They are genuinely useful for the data calls. What none of them do is hand you an authentication step, which is exactly the piece most teams assume will be there.</p>
+  <p>UKG publishes several certified connectors for Power Platform. They are genuinely useful for the data calls. The newest, UKG PRO WFM Authentication, now covers the Pro WFM token step, but it is deliberately narrow. HCM has no separate token step, because its connector authenticates on the connection itself.</p>
 
   <div class="grid2">
     <div class="card">
       <span class="pill">Available</span>
       <h3>Certified data connectors</h3>
       <ul>
+        <li><strong>UKG PRO WFM Authentication</strong> &mdash; a single Get an OAuth access token action returning <code>access_token</code>, <code>refresh_token</code>, and <code>expires_in</code></li>
         <li><strong>UKG Pro WFM Employee</strong> &mdash; employee-scoped actions including accrual balance retrieval</li>
         <li><strong>UKG Pro WFM Timekeeping</strong></li>
         <li><strong>UKG Pro WFM People</strong></li>
-        <li><strong>UKG Pro HCM</strong></li>
+        <li><strong>UKG Pro HCM</strong> &mdash; authenticates on the connection with a user name, User API Key, and <code>US-Customer-Api-Key</code></li>
       </ul>
-      <p>Published by UKG, classified Premium, and at the time of writing carrying Preview status. Connection is configured with the Pro WFM vanity URL as a secure string.</p>
+      <p>Published by UKG, classified Premium, and at the time of writing carrying Preview status. The Pro WFM connectors are configured with the Pro WFM vanity URL; the HCM connector uses your UKG Pro base service URL.</p>
     </div>
     <div class="card">
-      <span class="pill warnpill">Not available</span>
-      <h3>A certified authentication connector</h3>
-      <p>There is no first-party or UKG-published connector whose job is to obtain the token. You have two supported ways to close that gap:</p>
+      <span class="pill warnpill">The gap</span>
+      <h3>Authentication the connector cannot express</h3>
+      <p>The WFM Authentication connector accepts only a user name, password, client ID, and client secret. It has no field for <code>auth_chain</code> or an <code>appkey</code> header, and it does not cover the UKG Authentication flows described below. When your tenant needs any of those, you have two supported ways to close the gap:</p>
       <ul>
         <li>A raw <strong>HTTP action</strong> in a cloud flow or agent flow, which is the fastest path and the one worth starting with</li>
         <li>A <strong>custom connector</strong> you build and own, which is better once several flows need the same call</li>
@@ -409,6 +410,10 @@ footer.foot a:hover { text-decoration: underline; }
   <p>The token endpoint follows this shape, where the host is your tenant vanity URL:</p>
 
 <pre><code>POST https://{tenant}.{region}.mykronos.com/api/authentication/access_token</code></pre>
+
+  <div class="callout warn">
+    <strong>Confirm which UKG sign-in platform your tenant uses first.</strong> Tenants configured for UKG Authentication (also documented as UKG AuthN) show a Client Management page under Administration &gt; Application Setup &gt; Common Setup. Those tenants request tokens from a UKG-hosted <code>/oauth/token</code> endpoint with a <strong>JSON</strong> body, and they also support a client credentials grant for system-to-system calls that needs no named service account. Everything below in Path A applies to the classic <code>/api/authentication/access_token</code> endpoint.
+  </div>
 
   <h3>The body must be a URL-encoded form, not JSON</h3>
 
@@ -528,7 +533,7 @@ grant_type=password&amp;username=SERVICE_ACCOUNT&amp;password=ENCODED_SECRET&amp
     <span class="arrow">&rarr;</span>
     <div class="node">
       <span class="n-title">Agent flow</span>
-      <span class="n-desc">HTTP token call, then Parse JSON, then the certified UKG data action</span>
+      <span class="n-desc">Token call (HTTP action or the WFM Authentication connector), then Parse JSON, then the certified UKG data action</span>
     </div>
     <span class="arrow">&rarr;</span>
     <div class="node">
@@ -554,7 +559,7 @@ grant_type=password&amp;username=SERVICE_ACCOUNT&amp;password=ENCODED_SECRET&amp
   "required": ["access_token"]
 }</code></pre>
 
-  <p>Generate the schema for the data response from a real payload rather than writing it by hand. Reference the token downstream from the Parse JSON output, and pass it as a bearer value on the subsequent call.</p>
+  <p>Generate the schema for the data response from a real payload rather than writing it by hand. Reference the token downstream from the Parse JSON output, and pass it as a bearer value on the subsequent call. If you use the WFM Authentication connector instead, its outputs are already typed and you can skip the token schema.</p>
 
   <h2>Hardening it for production</h2>
 
@@ -596,8 +601,8 @@ grant_type=password&amp;username=SERVICE_ACCOUNT&amp;password=ENCODED_SECRET&amp
   <div class="step">
     <div class="num">3</div>
     <div class="step-body">
-      <h3>Rebuild it as an HTTP action in an agent flow</h3>
-      <p>Move the secrets into environment variables backed by Key Vault as you go, rather than promising to do it later.</p>
+      <h3>Rebuild it in an agent flow</h3>
+      <p>Use the WFM Authentication connector if its four fields cover your tenant, otherwise an HTTP action. Move the secrets into environment variables backed by Key Vault as you go, rather than promising to do it later.</p>
     </div>
   </div>
   <div class="step">
@@ -622,32 +627,44 @@ grant_type=password&amp;username=SERVICE_ACCOUNT&amp;password=ENCODED_SECRET&amp
   <div class="card">
     <h3>Reference materials</h3>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/connectors/ukgprowfmemployee/" target="_blank" rel="noopener">Microsoft Learn &mdash; UKG Pro WFM Employee connector reference, including connection parameters and throttling limits</a><br />
-      <span class="u">learn.microsoft.com/en-us/connectors/ukgprowfmemployee/</span>
+      <a href="https://learn.microsoft.com/connectors/prowfmauthentication/" target="_blank" rel="noopener">Microsoft Learn &mdash; UKG PRO WFM Authentication connector reference, including the Get an OAuth access token action</a><br />
+      <span class="u">learn.microsoft.com/connectors/prowfmauthentication/</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/connectors/ukgprohcm/" target="_blank" rel="noopener">Microsoft Learn &mdash; UKG Pro HCM connector reference</a><br />
-      <span class="u">learn.microsoft.com/en-us/connectors/ukgprohcm/</span>
+      <a href="https://learn.microsoft.com/connectors/ukgprowfmemployee/" target="_blank" rel="noopener">Microsoft Learn &mdash; UKG Pro WFM Employee connector reference, including connection parameters and throttling limits</a><br />
+      <span class="u">learn.microsoft.com/connectors/ukgprowfmemployee/</span>
+    </div>
+    <div class="ref">
+      <a href="https://learn.microsoft.com/connectors/ukgprohcm/" target="_blank" rel="noopener">Microsoft Learn &mdash; UKG Pro HCM connector reference</a><br />
+      <span class="u">learn.microsoft.com/connectors/ukgprohcm/</span>
     </div>
     <div class="ref">
       <a href="https://developer.ukg.com/wfm/reference" target="_blank" rel="noopener">UKG Developer Hub &mdash; Pro Workforce Management API reference, including the authentication endpoint</a><br />
       <span class="u">developer.ukg.com/wfm/reference</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent" target="_blank" rel="noopener">Microsoft Learn &mdash; Adding tools to a custom agent in Copilot Studio</a><br />
-      <span class="u">learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent</span>
+      <a href="https://developer.ukg.com/wfm/docs/authentication-and-security-doc" target="_blank" rel="noopener">UKG Developer Hub &mdash; Pro WFM authentication and security, the classic token endpoint and form body</a><br />
+      <span class="u">developer.ukg.com/wfm/docs/authentication-and-security-doc</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/power-automate/flow-types" target="_blank" rel="noopener">Microsoft Learn &mdash; Power Automate flow types, including agent flows</a><br />
-      <span class="u">learn.microsoft.com/en-us/power-automate/flow-types</span>
+      <a href="https://developer.ukg.com/wfm/docs/ukg-authentication-doc" target="_blank" rel="noopener">UKG Developer Hub &mdash; UKG Authentication application flows, including client credentials</a><br />
+      <span class="u">developer.ukg.com/wfm/docs/ukg-authentication-doc</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables-azure-key-vault-secrets" target="_blank" rel="noopener">Microsoft Learn &mdash; Using environment variables for Azure Key Vault secrets</a><br />
-      <span class="u">learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables-azure-key-vault-secrets</span>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent" target="_blank" rel="noopener">Microsoft Learn &mdash; Adding tools to a custom agent in Copilot Studio</a><br />
+      <span class="u">learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/connectors/custom-connectors/" target="_blank" rel="noopener">Microsoft Learn &mdash; Custom connectors overview, for when the HTTP action should become a reusable connector</a><br />
-      <span class="u">learn.microsoft.com/en-us/connectors/custom-connectors/</span>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/flows-overview" target="_blank" rel="noopener">Microsoft Learn &mdash; Agent flows overview in Copilot Studio</a><br />
+      <span class="u">learn.microsoft.com/microsoft-copilot-studio/flows-overview</span>
+    </div>
+    <div class="ref">
+      <a href="https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables-azure-key-vault-secrets" target="_blank" rel="noopener">Microsoft Learn &mdash; Using environment variables for Azure Key Vault secrets</a><br />
+      <span class="u">learn.microsoft.com/power-apps/maker/data-platform/environmentvariables-azure-key-vault-secrets</span>
+    </div>
+    <div class="ref">
+      <a href="https://learn.microsoft.com/connectors/custom-connectors/" target="_blank" rel="noopener">Microsoft Learn &mdash; Custom connectors overview, for when the HTTP action should become a reusable connector</a><br />
+      <span class="u">learn.microsoft.com/connectors/custom-connectors/</span>
     </div>
     <div class="feature-tags">
       <span class="tag">Copilot Studio</span>
@@ -659,7 +676,7 @@ grant_type=password&amp;username=SERVICE_ACCOUNT&amp;password=ENCODED_SECRET&amp
   </div>
 
   <footer class="foot">
-    Compiled from public Microsoft and UKG documentation together with field experience, verified August 2026. The certified UKG connectors carry Preview status and their actions, limits, and regional availability change; confirm current behavior against the vendor documentation before you build. Authentication requirements vary by UKG tenant configuration, so validate the specifics with your UKG administrator. Guidance only, not a contract. Hosted on GitHub Pages &middot; <a href="https://github.com/JoelCade/resources">github.com/JoelCade/resources</a>.
+    Compiled from public Microsoft and UKG documentation together with field experience, re-verified November 2026. The certified UKG connectors carry Preview status and their actions, limits, and regional availability change; confirm current behavior against the vendor documentation before you build. Authentication requirements vary by UKG tenant configuration, so validate the specifics with your UKG administrator. Guidance only, not a contract. Hosted on GitHub Pages &middot; <a href="https://github.com/JoelCade/resources">github.com/JoelCade/resources</a>.
   </footer>
 </div>
 

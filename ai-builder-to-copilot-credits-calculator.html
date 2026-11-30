@@ -462,7 +462,7 @@ footer.foot {
   <header class="masthead">
     <p class="eyebrow">Power Platform &middot; Licensing Calculator</p>
     <h1>AI Builder to Copilot Credits Sizing Calculator</h1>
-    <p class="sub">Model what an existing AI Builder workload costs once it is metered in Copilot Credits &mdash; per capability, with the real published rates. Compiled from public Microsoft documentation &middot; August 2026.</p>
+    <p class="sub">Model what an existing AI Builder workload costs once it is metered in Copilot Credits &mdash; per capability, with the real published rates. Compiled from public Microsoft documentation &middot; August 2026, re-verified November 2026.</p>
   </header>
 
   <div class="callout">
@@ -669,7 +669,7 @@ above 1.0  more expensive after the move</div>
       <tr>
         <td class="cost-flat">Modest increase</td>
         <td>Prompts on all three model tiers, text translation, advanced text analysis, custom document processing</td>
-        <td class="num-cell">1.1x to 1.6x</td>
+        <td class="num-cell">1.1x to 1.7x</td>
       </tr>
       <tr>
         <td class="cost-hi">Materially worse</td>
@@ -684,7 +684,7 @@ above 1.0  more expensive after the move</div>
   </div>
 
   <div class="callout">
-    <strong>On an entitlement basis the multiplier does not apply.</strong> Where the existing AI Builder capacity arrived seeded with licensing rather than purchased, the incremental cost today is zero and there is no denominator to divide by. Set the capacity basis to <em>seeded with licensing</em> and the calculator suppresses the multiplier and reports the Copilot Credits total as net-new spend instead. The honest framing in that case is not that a price went up, but that capacity which came included now meters &mdash; and that the seeded allocation ends on November 1, 2026 regardless.
+    <strong>On an entitlement basis the multiplier does not apply.</strong> Where the existing AI Builder capacity arrived seeded with licensing rather than purchased, the incremental cost today is zero and there is no denominator to divide by. Set the capacity basis to <em>seeded with licensing</em> and the calculator suppresses the multiplier and reports the Copilot Credits total as net-new spend instead. The honest framing in that case is not that a price went up, but that capacity which came included now meters &mdash; and that, since November 1, 2026, new and renewed licenses no longer carry a seeded allocation, so it ends at the current contract term regardless.
   </div>
 
   <h2 id="gotchas">Gotchas that change the answer</h2>
@@ -692,8 +692,8 @@ above 1.0  more expensive after the move</div>
   <div class="grid2">
     <div class="card">
       <span class="pill hot">Timing</span>
-      <h3>Seeded credits stop on November 1, 2026</h3>
-      <p>Credits that arrive seeded with Power Apps, Power Automate or Dynamics 365 licensing simply end. There is no transition grant and no replacement allocation. Purchased capacity add-ons continue to the end of their term, but they cannot be renewed or expanded after that date, so an add-on is a runway extension rather than a long-term answer.</p>
+      <h3>Seeded credits ended for new terms on November 1, 2026</h3>
+      <p>Power Platform and Dynamics 365 licenses purchased or renewed on or after November 1, 2026 no longer include seeded AI Builder credits. Licenses purchased or renewed before that date keep their seeded credits only through the end of the current contract term, then they simply end. There is no transition grant and no replacement allocation. AI Builder capacity add-ons reached end of life on the same date: active add-ons keep working until they expire, but auto-renew should be turned off and they cannot be expanded, so an add-on is a runway extension rather than a long-term answer.</p>
     </div>
     <div class="card">
       <span class="pill alt">Scope</span>
@@ -703,7 +703,7 @@ above 1.0  more expensive after the move</div>
     <div class="card">
       <span class="pill alt">Operations</span>
       <h3>Consumption reporting lags by five days or more</h3>
-      <p>Usage is computed daily but can be delayed several days. During that window the platform believes there is headroom and keeps accepting work. When the calculation catches up, overage is not billed &mdash; runs are blocked instead. This is an availability risk rather than a cost risk, and it deserves a monitoring threshold well below 100 percent of entitlement.</p>
+      <p>Usage is computed daily but can be delayed several days. During that window the platform believes there is headroom and keeps accepting work. When the calculation catches up, the overage is not billed &mdash; subsequent runs fall back to Copilot Credits if any are available, and are blocked if not. This is an availability risk rather than a cost risk, and it deserves a monitoring threshold well below 100 percent of entitlement.</p>
     </div>
     <div class="card">
       <span class="pill alt">Billing</span>
@@ -734,30 +734,30 @@ above 1.0  more expensive after the move</div>
     <li>Check whether the workload will be rebuilt as an agent, because that removes the AI Builder option entirely.</li>
     <li>Confirm contracted pricing rather than list, in both currencies &mdash; or establish that no AI Builder contract exists, which is itself the answer.</li>
     <li>Set a consumption alert well below the entitlement ceiling to absorb the reporting lag.</li>
-    <li>Decide on add-on renewal timing ahead of the November 1, 2026 boundary.</li>
+    <li>Find the contract end date for any seeded entitlement or active add-on, since that is now when the AI Builder credits stop.</li>
   </ul>
 
   <h2 id="references">Reference materials</h2>
 
   <div class="card">
     <p class="ref">
-      <a href="https://learn.microsoft.com/en-us/ai-builder/administer-licensing">AI Builder licensing and the capability rate table</a><br />
-      <span class="u">https://learn.microsoft.com/en-us/ai-builder/administer-licensing</span>
+      <a href="https://learn.microsoft.com/ai-builder/administer-licensing">AI Builder licensing and the capability rate table</a><br />
+      <span class="u">https://learn.microsoft.com/ai-builder/administer-licensing</span>
     </p>
     <p class="ref">
-      <a href="https://learn.microsoft.com/en-us/ai-builder/endofaibcredits">End of AI Builder credits &mdash; frequently asked questions</a><br />
-      <span class="u">https://learn.microsoft.com/en-us/ai-builder/endofaibcredits</span>
+      <a href="https://learn.microsoft.com/ai-builder/endofaibcredits">End of AI Builder credits &mdash; frequently asked questions</a><br />
+      <span class="u">https://learn.microsoft.com/ai-builder/endofaibcredits</span>
     </p>
     <p class="ref">
-      <a href="https://learn.microsoft.com/en-us/ai-builder/message-management">AI Builder consumption and message management</a><br />
-      <span class="u">https://learn.microsoft.com/en-us/ai-builder/message-management</span>
+      <a href="https://learn.microsoft.com/ai-builder/message-management">AI Builder consumption and message management</a><br />
+      <span class="u">https://learn.microsoft.com/ai-builder/message-management</span>
     </p>
     <p class="ref">
-      <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing">Microsoft Copilot Studio billing and licensing</a><br />
-      <span class="u">https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing</span>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing">Microsoft Copilot Studio billing and licensing</a><br />
+      <span class="u">https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing</span>
     </p>
     <p class="ref">
-      <a href="https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot" target="_blank" rel="noopener">Consumption Central for Microsoft Copilot &mdash; Power BI template for tracking actual credit consumption and cost once the workload is live (GitHub)</a><br />
+      <a href="https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot" target="_blank" rel="noopener">Consumption Central for Microsoft Copilot &mdash; app and Power BI report for tracking actual credit consumption and cost once the workload is live (GitHub)</a><br />
       <span class="u">https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot</span>
     </p>
     <div class="feature-tags">
@@ -770,7 +770,7 @@ above 1.0  more expensive after the move</div>
   </div>
 
   <footer class="foot">
-    Hosted on GitHub Pages &middot; <a href="https://github.com/JoelCade/resources">github.com/JoelCade/resources</a>. Rates and pricing compiled from public Microsoft documentation and are subject to change; this is guidance, not a contract. Confirm current rates and contracted pricing before committing to a number.
+    Hosted on GitHub Pages &middot; <a href="https://github.com/JoelCade/resources">github.com/JoelCade/resources</a>. Rates and pricing compiled from public Microsoft documentation (verified August 2026, re-verified November 2026) and are subject to change; this is guidance, not a contract. Confirm current rates and contracted pricing before committing to a number.
   </footer>
 </div>
 
@@ -941,8 +941,8 @@ above 1.0  more expensive after the move</div>
       basisNoteEl.innerHTML =
         "<strong>Entitlement basis.</strong> The AI Builder capacity here came seeded with licensing, so there is no paid baseline. " +
         "The multiplier is suppressed because it would divide by a cost the customer does not currently pay, and the Copilot Credits " +
-        "total is reported as net-new spend rather than an increase. The seeded allocation ends on November 1, 2026 with no " +
-        "replacement, so this figure is what the workload costs once that happens.";
+        "total is reported as net-new spend rather than an increase. Seeded allocations end at the contract term in place on November 1, 2026, " +
+                "with no replacement, so this figure is what the workload costs once that happens.";
     }
 
     const runwayEl = document.getElementById("kpiRunway");
@@ -980,7 +980,7 @@ above 1.0  more expensive after the move</div>
       L.push("Monthly total after: " + money(last.totCcCost) + " (" + num(last.totCc) + " Copilot Credits)");
       L.push("Net-new monthly spend: " + money(last.delta) + " | Annual: " + money(last.delta * 12));
       L.push("Multiplier: not applicable on an entitlement baseline (no paid cost today).");
-      L.push("Seeded credits end November 1, 2026 with no replacement allocation.");
+      L.push("Seeded credits end at the contract term in place on November 1, 2026, with no replacement allocation.");
     } else {
       L.push("Monthly total today: " + money(last.totAibCost) + " (" + num(last.totAib) + " AI Builder credits)");
       L.push("Monthly total after: " + money(last.totCcCost) + " (" + num(last.totCc) + " Copilot Credits)");
@@ -992,7 +992,7 @@ above 1.0  more expensive after the move</div>
       L.push("Runway on remaining balance: about " + (last.balance / last.totAib).toFixed(1) + " months");
     }
     L.push("");
-    L.push("Rates from public Microsoft documentation, August 2026. Guidance only, not a contract.");
+    L.push("Rates from public Microsoft documentation, verified November 2026. Guidance only, not a contract.");
     return L.join("\n");
   }
 

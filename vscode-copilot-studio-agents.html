@@ -302,30 +302,31 @@ footer.foot {
   <header class="masthead">
     <p class="eyebrow">Microsoft Copilot Studio · Enablement Reference</p>
     <h1>Editing &amp; Publishing Copilot Studio Agents with VS Code</h1>
-    <p class="sub">A practical, code-first workflow for authoring Microsoft Copilot Studio agents in Visual Studio Code — pull, edit, source-control, and publish. Prepared as an enablement reference · July 2026.</p>
+    <p class="sub">A practical, code-first workflow for authoring Microsoft Copilot Studio agents in Visual Studio Code &mdash; clone, edit, source-control, and publish. Prepared as an enablement reference · July 2026, re-verified November 2026.</p>
   </header>
 
   <div class="callout">
-    <strong>The one thing to remember:</strong> The Copilot Studio web maker is best for prototyping and visual editing; Visual Studio Code shines once an agent matures — bringing <strong>source control, diffs, bulk edits, and CI/CD</strong> to the agent definition. The two are complementary, not either/or.
+    <strong>The one thing to remember:</strong> The Copilot Studio web maker is best for prototyping and visual editing; Visual Studio Code shines once an agent matures &mdash; bringing <strong>source control, diffs, bulk edits, and CI/CD</strong> to the agent definition. The two are complementary, not either/or.
   </div>
 
   <h2>1. Why author agents in VS Code?</h2>
   <p>The browser-based maker experience is fast and visual, but a code-first workflow unlocks capabilities the browser can't match:</p>
   <ul>
-    <li><strong>Source control</strong> — commit agent definitions to Git, review changes in pull requests, and roll back cleanly.</li>
-    <li><strong>Bulk edits</strong> — find-and-replace across topics, instructions, and prompts in seconds.</li>
-    <li><strong>Diff &amp; review</strong> — see exactly what changed between versions.</li>
-    <li><strong>Team collaboration</strong> — multiple makers working against the same agent with real merge history.</li>
-    <li><strong>CI/CD</strong> — promote agents across Dev → Test → Prod with pipelines instead of manual export/import.</li>
+    <li><strong>Source control</strong> &mdash; commit agent definitions to Git, review changes in pull requests, and roll back cleanly.</li>
+    <li><strong>Bulk edits</strong> &mdash; find-and-replace across topics, instructions, and prompts in seconds.</li>
+    <li><strong>Diff &amp; review</strong> &mdash; see exactly what changed between versions.</li>
+    <li><strong>Team collaboration</strong> &mdash; multiple makers working against the same agent with real merge history.</li>
+    <li><strong>CI/CD</strong> &mdash; promote agents across Dev → Test → Prod with pipelines instead of manual export/import.</li>
   </ul>
 
   <h2>2. What you'll need</h2>
   <table>
     <thead><tr><th>Requirement</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td><strong>Visual Studio Code</strong></td><td>Latest stable build.</td></tr>
-      <tr><td><strong>Power Platform Tools extension</strong></td><td>Install from the VS Code Marketplace.</td></tr>
-      <tr><td><strong>Power Platform CLI (<code>pac</code>)</strong></td><td>Bundled with the extension, or installed standalone.</td></tr>
+      <tr><td><strong>Visual Studio Code</strong></td><td>Version 1.80 or later; latest stable build recommended.</td></tr>
+      <tr><td><strong>Copilot Studio extension</strong></td><td>Generally available. Search the Marketplace for <strong>"Copilot Studio"</strong> (publisher: Microsoft). Clones agents, adds YAML IntelliSense and validation, and syncs changes with the environment.</td></tr>
+      <tr><td><strong>Power Platform Tools extension</strong></td><td>Install from the VS Code Marketplace. Provides the <code>pac</code> CLI inside VS Code.</td></tr>
+      <tr><td><strong>Power Platform CLI (<code>pac</code>)</strong></td><td>Bundled with the Power Platform Tools extension, or installed standalone (Windows MSI or .NET tool).</td></tr>
       <tr><td><strong>A Copilot Studio environment</strong></td><td>With maker permissions on the target agent.</td></tr>
       <tr><td><strong>Git</strong></td><td>To realize the source-control benefits above.</td></tr>
     </tbody>
@@ -336,9 +337,9 @@ footer.foot {
   <div class="step">
     <div class="num">1</div>
     <div class="body">
-      <h3>Install the extension</h3>
-      <p>Open VS Code → <strong>Extensions</strong> (<code>Ctrl+Shift+X</code>), search for <strong>"Power Platform Tools"</strong>, and install it. Confirm the bundled CLI is available:</p>
-      <pre><code>pac --version</code></pre>
+      <h3>Install the extensions</h3>
+      <p>Open VS Code → <strong>Extensions</strong> (<code>Ctrl+Shift+X</code>), search for <strong>"Copilot Studio"</strong> and <strong>"Power Platform Tools"</strong>, and install both (verify the publisher is Microsoft). Select the Copilot Studio icon in the activity bar and sign in to see your environments and agents. Then confirm the bundled CLI is available; running <code>pac</code> on its own prints the installed version:</p>
+      <pre><code>pac</code></pre>
     </div>
   </div>
 
@@ -358,41 +359,48 @@ pac auth select --index 1</code></pre>
     <div class="num">3</div>
     <div class="body">
       <h3>Bring the agent local</h3>
-      <p>Copilot Studio agents live inside a Power Platform <strong>solution</strong>. Export the solution and unpack it into source files you can edit and place under version control:</p>
+      <p>There are two routes. For day-to-day editing, <strong>clone the agent directly</strong>: select it in the Copilot Studio extension's Agents pane and clone it, or use <code>pac copilot clone</code>. Either way you get a local workspace with the sync metadata that later pull and push operations rely on:</p>
       <pre><code># See which agents exist in the environment
 pac copilot list
 
-# Export and unpack the solution that contains the agent
+# Clone one agent into a local sync workspace
+pac copilot clone --bot &lt;agent-id-or-schema-name&gt; --environment https://yourorg.crm.dynamics.com --output-dir ./agents</code></pre>
+      <p>Copilot Studio agents also live inside a Power Platform <strong>solution</strong>. For solution-based ALM, export the solution and unpack it into source files you can edit and place under version control:</p>
+      <pre><code># Export and unpack the solution that contains the agent
 pac solution export --path ./myagent/MyAgentSolution.zip --name MyAgentSolution
 pac solution unpack --zipfile ./myagent/MyAgentSolution.zip --folder ./myagent-src</code></pre>
-      <div class="callout"><strong>Tip:</strong> Commit the freshly unpacked agent to Git <em>before</em> editing. That clean baseline is what every future diff compares against.</div>
+      <div class="callout"><strong>Tip:</strong> Commit the freshly cloned or unpacked agent to Git <em>before</em> editing. That clean baseline is what every future diff compares against.</div>
     </div>
   </div>
 
   <h2>4. Edit the agent</h2>
-  <p>Once unpacked, the agent is just text — so all of VS Code's editing power applies (multi-file search, snippets, extensions, Git diffing). Inside the source you can modify:</p>
+  <p>Once cloned or unpacked, the agent is just text &mdash; so all of VS Code's editing power applies (multi-file search, snippets, extensions, Git diffing), and the Copilot Studio extension adds IntelliSense and flags invalid YAML in the <strong>Problems</strong> pane. Inside the source you can modify:</p>
   <div class="grid2">
     <div class="card">
       <h3>Conversation &amp; behavior</h3>
       <ul>
-        <li><strong>Topics &amp; conversation flows</strong> — authored in YAML.</li>
-        <li><strong>Agent instructions / system prompts</strong> — the natural-language behavior guiding generative answers.</li>
+        <li><strong>Topics &amp; conversation flows</strong> &mdash; authored in YAML.</li>
+        <li><strong>Agent instructions / system prompts</strong> &mdash; the natural-language behavior guiding generative answers.</li>
       </ul>
     </div>
     <div class="card">
       <h3>Data &amp; capabilities</h3>
       <ul>
-        <li><strong>Knowledge sources &amp; connections</strong> — references to the data the agent draws on.</li>
-        <li><strong>Actions &amp; tools</strong> — connectors and flows the agent can invoke.</li>
+        <li><strong>Knowledge sources &amp; connections</strong> &mdash; references to the data the agent draws on.</li>
+        <li><strong>Actions &amp; tools</strong> &mdash; connectors and flows the agent can invoke.</li>
       </ul>
     </div>
   </div>
 
   <h2>5. Publish your changes</h2>
-  <p>Repack the source into a solution, import it back into the environment, then publish:</p>
+  <p><strong>From a cloned workspace,</strong> get the latest server state, then push your changes back (in the extension, these are <strong>Get</strong> and <strong>Apply</strong>). If the same item changed on the server in the meantime, push stops and asks you to pull first:</p>
+  <pre><code>pac copilot pull --project-dir ./agents/&lt;agent-folder&gt;
+pac copilot push --project-dir ./agents/&lt;agent-folder&gt;</code></pre>
+  <p>Push (or Apply) changes the agent in that environment immediately, but it does <strong>not</strong> publish it. <code>pac copilot pack</code> turns the same workspace into a solution .zip when you need to deploy it elsewhere.</p>
+  <p><strong>From an unpacked solution,</strong> repack the source into a solution and import it back into the environment:</p>
   <pre><code>pac solution pack --zipfile ./myagent/MyAgentSolution.zip --folder ./myagent-src
 pac solution import --path ./myagent/MyAgentSolution.zip</code></pre>
-  <p>Then open the agent in Copilot Studio (web) and select <strong>Publish</strong> to push the changes live to your channels — or automate publishing as part of a pipeline.</p>
+  <p>Either way, finish by publishing: open the agent in Copilot Studio (web) and select <strong>Publish</strong> to push the changes live to your channels, or automate it with <code>pac copilot publish --bot &lt;agent-id-or-schema-name&gt;</code> as part of a pipeline.</p>
 
   <h2>6. Recommended workflow</h2>
   <div class="card">
@@ -408,14 +416,14 @@ pac solution import --path ./myagent/MyAgentSolution.zip</code></pre>
 
   <h2>7. Good practices</h2>
   <ul>
-    <li><strong>One solution per agent</strong> where practical — keeps import/export clean.</li>
+    <li><strong>One solution per agent</strong> where practical &mdash; keeps import/export clean.</li>
     <li><strong>Use managed solutions</strong> downstream (Test/Prod); unmanaged in Dev.</li>
-    <li><strong>Never hard-code secrets</strong> — use environment variables and connection references.</li>
-    <li><strong>Automate with pipelines</strong> — Power Platform Pipelines, or Azure DevOps / GitHub Actions driving the <code>pac</code> CLI.</li>
-    <li><strong>Test after every import</strong> — validate topics and generative responses before you publish.</li>
+    <li><strong>Never hard-code secrets</strong> &mdash; use environment variables and connection references.</li>
+    <li><strong>Automate with pipelines</strong> &mdash; Power Platform Pipelines, or Azure DevOps / GitHub Actions driving the <code>pac</code> CLI.</li>
+    <li><strong>Test after every import</strong> &mdash; validate topics and generative responses before you publish.</li>
   </ul>
   <div class="callout warn">
-    <strong>A note on scope:</strong> Code-first authoring for Copilot Studio is evolving quickly. The <code>pac solution</code> export/unpack path above is the reliable, generally-available method today; some preview capabilities add more direct agent pull/push commands. Always confirm the current command surface against the Microsoft Learn references below before standing up a pipeline.
+    <strong>A note on scope:</strong> Code-first authoring for Copilot Studio is evolving quickly. There are now two documented paths: the generally available <strong>Copilot Studio extension for VS Code</strong> and the <code>pac copilot clone</code> / <code>pull</code> / <code>push</code> / <code>pack</code> commands sync an agent directly with an environment, while the <code>pac solution</code> export/unpack path carries agents through solution-based ALM. Because a direct push changes the agent immediately, point it at Dev and keep solutions and pipelines for promotion to Test and Prod. Microsoft Learn currently documents the extension for agents on the standard harness, so confirm support before relying on it for Microsoft Copilot harness agents. Always confirm the current command surface against the Microsoft Learn references below before standing up a pipeline.
   </div>
 
   <h2>8. Handy <code>pac</code> commands</h2>
@@ -425,6 +433,10 @@ pac solution import --path ./myagent/MyAgentSolution.zip</code></pre>
       <tr><td><code>pac auth create</code></td><td>Create an authentication profile.</td></tr>
       <tr><td><code>pac auth list</code> / <code>select</code></td><td>Manage / switch environments.</td></tr>
       <tr><td><code>pac copilot list</code></td><td>List agents in the environment.</td></tr>
+      <tr><td><code>pac copilot clone</code></td><td>Clone an agent into a local sync workspace.</td></tr>
+      <tr><td><code>pac copilot pull</code> / <code>push</code></td><td>Merge server changes into the workspace / send local changes back.</td></tr>
+      <tr><td><code>pac copilot pack</code></td><td>Package a workspace into a solution (.zip).</td></tr>
+      <tr><td><code>pac copilot publish</code></td><td>Publish an agent.</td></tr>
       <tr><td><code>pac solution export</code></td><td>Export a solution (.zip).</td></tr>
       <tr><td><code>pac solution unpack</code> / <code>pack</code></td><td>Convert between .zip and source files.</td></tr>
       <tr><td><code>pac solution import</code></td><td>Import a solution into an environment.</td></tr>
@@ -433,16 +445,18 @@ pac solution import --path ./myagent/MyAgentSolution.zip</code></pre>
 
   <h2>Public reference materials</h2>
   <div class="card">
-    <div class="ref"><a href="https://learn.microsoft.com/power-platform/developer/cli/introduction" target="_blank" rel="noopener">Microsoft Power Platform CLI — overview &amp; install (Learn)</a><br><span class="u">https://learn.microsoft.com/power-platform/developer/cli/introduction</span></div>
+    <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/visual-studio-code-extension-overview" target="_blank" rel="noopener">Copilot Studio extension for Visual Studio Code &mdash; overview (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/visual-studio-code-extension-overview</span></div>
+    <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/visual-studio-code-extension-synchronization" target="_blank" rel="noopener">Synchronize your changes &mdash; Copilot Studio extension (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/visual-studio-code-extension-synchronization</span></div>
+    <div class="ref"><a href="https://learn.microsoft.com/power-platform/developer/cli/introduction" target="_blank" rel="noopener">Microsoft Power Platform CLI &mdash; overview &amp; install (Learn)</a><br><span class="u">https://learn.microsoft.com/power-platform/developer/cli/introduction</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/power-platform/developer/cli/reference/copilot" target="_blank" rel="noopener">pac copilot command reference (Learn)</a><br><span class="u">https://learn.microsoft.com/power-platform/developer/cli/reference/copilot</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/power-platform/developer/cli/reference/solution" target="_blank" rel="noopener">pac solution command reference (Learn)</a><br><span class="u">https://learn.microsoft.com/power-platform/developer/cli/reference/solution</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-first-bot" target="_blank" rel="noopener">Create and edit agents in Copilot Studio (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/authoring-first-bot</span></div>
-    <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-export-import-bots" target="_blank" rel="noopener">Export and import agents with solutions (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/authoring-export-import-bots</span></div>
+    <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-solutions-import-export" target="_blank" rel="noopener">Export and import agents using solutions (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/authoring-solutions-import-export</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/power-platform/alm/set-up-pipelines" target="_blank" rel="noopener">Pipelines in Power Platform (ALM) (Learn)</a><br><span class="u">https://learn.microsoft.com/power-platform/alm/set-up-pipelines</span></div>
   </div>
 
   <footer class="foot">
-    Compiled from Microsoft Learn public documentation (verified July 2026). The Copilot Studio code-first authoring surface and <code>pac</code> CLI commands change frequently — always confirm current command syntax and capabilities against the official references above before building automation. This overview is guidance, not a contract.
+    Compiled from Microsoft Learn public documentation (verified July 2026; re-verified November 2026). The Copilot Studio code-first authoring surface and <code>pac</code> CLI commands change frequently &mdash; always confirm current command syntax and capabilities against the official references above before building automation. This overview is guidance, not a contract.
   </footer>
 </div>
 

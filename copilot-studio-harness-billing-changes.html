@@ -316,11 +316,11 @@ nav.toc a:hover { text-decoration: underline; }
   <header class="masthead">
     <p class="eyebrow">Microsoft Copilot Studio &middot; Licensing &amp; Billing</p>
     <h1>What Changed in Copilot Studio Billing</h1>
-    <p class="sub">The Microsoft Copilot harness became generally available on August 3, 2026 and brought a second billing model with it. What changed, what did not, and the decisions that now sit in front of every agent you build. &middot; August 2026</p>
+    <p class="sub">The Microsoft Copilot harness became generally available on August 3, 2026 and brought a second billing model with it. What changed, what did not, and the decisions that now sit in front of every agent you build. &middot; August 2026, re-verified November 2026</p>
   </header>
 
   <div class="callout">
-    <strong>The one thing to remember:</strong> Copilot Studio now has two billing models, and <strong>the harness you choose decides which one applies</strong>. Agents on the Microsoft Copilot harness bill on usage, start consuming credits the moment you begin building rather than when you publish, and carry <strong>no Microsoft 365 Copilot license inclusion</strong>. Everything you already know about Copilot Studio billing still holds &mdash; but only for the standard and Copilot chat harnesses.
+    <strong>The one thing to remember:</strong> Copilot Studio now has two billing models, and <strong>the harness you choose decides which one applies</strong>. Agents on the Microsoft Copilot harness bill on usage, start consuming credits the moment you begin building rather than when you publish, and carry <strong>no Microsoft 365 Copilot license inclusion</strong>. Everything you already know about Copilot Studio billing still holds &mdash; but only for the standard harness and Copilot Chat agents.
   </div>
 
   <nav class="toc">
@@ -344,7 +344,7 @@ nav.toc a:hover { text-decoration: underline; }
   <p>That story is intact. What changed is that it is <strong>no longer the only story</strong>. Copilot Studio is now a multi-harness platform. A <em>harness</em> is the runtime sitting between what you author and the model that reasons &mdash; it decides when to call the model, what context to send it, how to interpret the response, and which tools to invoke. There are three, you pick one when the agent is created, and that choice sets the billing model for the life of the agent.</p>
 
   <div class="callout warn">
-    <strong>Watch for the old name.</strong> This harness launched as the GitHub Copilot harness and has since been renamed the Microsoft Copilot harness. It never required GitHub Copilot: there are no GitHub Copilot licenses to buy and no GitHub configuration involved. If someone in the room uses the old name and assumes a separate purchase, correct it early.
+    <strong>Watch for the old name.</strong> This harness launched as the GitHub Copilot harness and was renamed the Microsoft Copilot harness in November 2026; some admin screens, such as the Harness column in the Power Platform admin center agent inventory, may still show <em>GitHub Copilot</em>. It never required GitHub Copilot: there are no GitHub Copilot licenses to buy and no GitHub configuration involved. If someone in the room uses the old name and assumes a separate purchase, correct it early.
   </div>
 
   <h2 id="harnesses">Three harnesses, two billing models</h2>
@@ -360,9 +360,9 @@ nav.toc a:hover { text-decoration: underline; }
         <td>Copilot Credits on the published <strong>per-event rate card</strong>. Microsoft 365 Copilot license inclusion applies.</td>
       </tr>
       <tr>
-        <td><strong>Copilot chat</strong></td>
-        <td>Extending Microsoft 365 Copilot Chat with your organization's knowledge. Publishes to internal teams.</td>
-        <td>Consumption-based, or included in the Microsoft 365 Copilot user subscription license.</td>
+        <td><strong>Customer Conversation</strong></td>
+        <td>Customer-facing agents that answer questions and resolve issues over voice and chat, with escalation to a human representative. Added October 2026.</td>
+        <td>Usage-based Copilot Credits at runtime, driven by text versus voice, duration, model, and conversation volume.</td>
       </tr>
       <tr>
         <td><strong>Microsoft Copilot</strong></td>
@@ -372,10 +372,12 @@ nav.toc a:hover { text-decoration: underline; }
     </tbody>
   </table>
 
+  <p>Copilot Chat agents, which extend Microsoft 365 Copilot Chat with your organization's knowledge, are no longer listed as one of the three harnesses in the November 2026 licensing guides, although the admin center inventory may still label them <em>Copilot Chat</em>. Their billing is unchanged: included with the Microsoft 365 Copilot user subscription license within fair-use limits, otherwise consumption-based.</p>
+
   <p>The practical consequence is that <strong>"how much does a Copilot Studio agent cost" is no longer answerable without first asking which harness it runs on</strong>. Agents are labeled in the Copilot Studio agent inventory, so this is a question anyone can answer for their own estate in a couple of minutes.</p>
 
   <div class="callout warn">
-    <strong>There is no migration between harnesses.</strong> An agent created on one harness cannot be transferred to another. Capabilities are optimized per harness and are not portable, so moving an agent means rebuilding it. Treat harness selection as a near-irreversible design decision rather than a setting you can revisit later.
+    <strong>There is no in-place migration between harnesses.</strong> An agent created on one harness cannot be switched to another. The one exception is an upgrade (in preview) from the standard harness to the Microsoft Copilot harness, which creates a <em>copy</em> of the agent on the new harness, consumes credits, and does not carry over knowledge sources, Power Fx expressions, or child agents. There is no path back to the standard harness. Treat harness selection as a near-irreversible design decision rather than a setting you can revisit later.
   </div>
 
   <h2 id="assumptions">Four assumptions that break</h2>
@@ -458,21 +460,22 @@ nav.toc a:hover { text-decoration: underline; }
     <div class="card">
       <h3><span class="pill ok">Unchanged</span></h3>
       <ul>
-        <li>Standard and Copilot chat harness billing is <strong>exactly as it was</strong>.</li>
+        <li>Standard harness and Copilot Chat agent billing is <strong>exactly as it was</strong>.</li>
         <li>Existing agents keep running. Nothing is switched off.</li>
         <li>New agents can still be created on the standard harness.</li>
         <li>Microsoft 365 Copilot license inclusion continues for eligible employee-facing standard harness scenarios.</li>
         <li>Copilot Credits remain the common currency across the platform.</li>
-        <li>Purchasing vehicles are unchanged: prepaid packs, pay-as-you-go, and prepurchase plans.</li>
+        <li>The same purchasing vehicles fund every harness: prepaid packs, pay-as-you-go, prepurchase plans, and the AI Flex Plan.</li>
       </ul>
     </div>
     <div class="card">
       <h3><span class="pill warn">New, and opt-in</span></h3>
       <ul>
-        <li>A third harness exists, selected per agent at creation.</li>
+        <li>The Microsoft Copilot harness exists, selected per agent at creation.</li>
         <li>That harness bills on usage with no license inclusion.</li>
         <li>Build-time activity meters on that harness.</li>
         <li>Enforcement on that harness also blocks authoring.</li>
+        <li>Since October 2026, a Customer Conversation harness for customer-facing voice and chat also bills on usage at runtime.</li>
       </ul>
       <p style="margin-top:12px;"><strong>There is no requirement to move anything.</strong> The standard harness remains available precisely so teams can keep the economics they already have. Frame this as a capability and cost trade you opt into, never as a migration mandate.</p>
     </div>
@@ -490,11 +493,11 @@ nav.toc a:hover { text-decoration: underline; }
       <tr>
         <td><strong>Trigger</strong></td>
         <td>Tenant reaches 125% of prepaid capacity.</td>
-        <td>Environment has no credits allocated or has consumed its allocation.</td>
+        <td>Environment allocation is used up and usage cannot continue through tenant capacity or a pay-as-you-go billing plan.</td>
       </tr>
       <tr>
         <td><strong>Effect on end users</strong></td>
-        <td>Custom agents are disabled. In-flight conversations finish; subsequent attempts are rejected.</td>
+        <td>The environment's agents are blocked and stop responding, including mid-conversation. Environments that bill overage to pay-as-you-go are not blocked.</td>
         <td>Agents stop responding to requests.</td>
       </tr>
       <tr>
@@ -513,7 +516,7 @@ nav.toc a:hover { text-decoration: underline; }
     </tbody>
   </table>
 
-  <p>Worth noting separately: <strong>agent flow enforcement behaves differently again</strong>. When prepaid capacity is fully consumed, new agent flow runs are blocked rather than the parent agent being disabled. Runs already in progress complete, the agent continues to serve non-flow interactions, and enforcement resets monthly when credits renew. Power Automate cloud flows are not affected at all &mdash; they bill on Power Automate licensing and sit outside Copilot Studio enforcement entirely.</p>
+  <p>Worth noting separately: <strong>agent flow enforcement behaves differently again</strong>. When the environment has no Copilot Credits available, new agent flow runs are blocked rather than the parent agent being disabled. Runs already in progress complete, the agent continues to serve non-flow interactions, and enforcement resets monthly when credits renew. Power Automate cloud flows are not affected at all &mdash; they bill on Power Automate licensing and sit outside Copilot Studio enforcement entirely.</p>
 
   <h2 id="decide">How to decide, and what to do now</h2>
 
@@ -522,7 +525,7 @@ nav.toc a:hover { text-decoration: underline; }
   <div class="step">
     <span class="num">1</span>
     <div class="step-body">
-      <p>Customizing Microsoft 365 Copilot itself, so employees get grounded answers without leaving their everyday tools? <strong>Copilot chat harness.</strong></p>
+      <p>Customizing Microsoft 365 Copilot itself, so employees get grounded answers without leaving their everyday tools? <strong>A Copilot Chat agent.</strong> Customer-facing support over voice or chat with human escalation? <strong>Customer Conversation harness</strong>, which bills on usage.</p>
     </div>
   </div>
   <div class="step">
@@ -579,7 +582,7 @@ nav.toc a:hover { text-decoration: underline; }
   </div>
 
   <footer class="foot">
-    Compiled from public Microsoft Learn documentation, the Microsoft Copilot Studio Licensing Guide, and the Copilot Credits Guide, verified August 2026. The Microsoft Copilot harness became generally available on August 3, 2026. Its usage-based pricing is not expressed as a per-event rate card, and the credit bands shown here are rough planning estimates published by Microsoft rather than commitments, so build-phase and runtime consumption should be modeled against your own workload. Copilot Credit rates, license inclusion conditions, enforcement thresholds, prepaid pack sizes, and pay-as-you-go meters change frequently &mdash; always confirm current figures against the Copilot Credits Guide, the Copilot Studio Licensing Guide, and your organization's agreement before making purchasing or architectural decisions. This page is guidance, not a contract. Curated by Joel Cade &middot; hosted on GitHub Pages &middot; <a href="https://github.com/JoelCade/resources">github.com/JoelCade/resources</a>.
+    Compiled from public Microsoft Learn documentation, the Microsoft Copilot Studio Licensing Guide, and the Copilot Credits Guide, verified August 2026 and re-verified November 2026. The Microsoft Copilot harness became generally available on August 3, 2026. Its usage-based pricing is not expressed as a per-event rate card, and the credit bands shown here are rough planning estimates published by Microsoft rather than commitments, so build-phase and runtime consumption should be modeled against your own workload. Copilot Credit rates, license inclusion conditions, enforcement thresholds, prepaid pack sizes, and pay-as-you-go meters change frequently &mdash; always confirm current figures against the Copilot Credits Guide, the Copilot Studio Licensing Guide, and your organization's agreement before making purchasing or architectural decisions. This page is guidance, not a contract. Curated by Joel Cade &middot; hosted on GitHub Pages &middot; <a href="https://github.com/JoelCade/resources">github.com/JoelCade/resources</a>.
   </footer>
 </div>
 

@@ -300,7 +300,7 @@ footer.foot a:hover { text-decoration: underline; }
   <header class="masthead">
     <p class="eyebrow">Copilot Studio &middot; Microsoft Foundry &middot; Architecture</p>
     <h1>Copilot Studio and Microsoft Foundry: How the Two Halves Fit Together</h1>
-    <p class="sub">The five supported seams between the low-code agent platform and the pro-code AI platform, what each one is actually for, and how to choose between them without rebuilding your agent. &middot; August 2026</p>
+    <p class="sub">The five supported seams between the low-code agent platform and the pro-code AI platform, what each one is actually for, and how to choose between them without rebuilding your agent. &middot; August 2026; re-verified November 2026</p>
   </header>
 
   <div class="callout">
@@ -375,7 +375,9 @@ footer.foot a:hover { text-decoration: underline; }
 
   <h2>The five seams</h2>
 
-  <p>These are the documented, supported integration points as of August 2026. They are listed roughly in order of how invasive they are, from "change a dropdown" to "instrument your whole estate."</p>
+  <p>These are the documented, supported integration points as of August 2026, re-checked against Microsoft Learn in November 2026. They are listed roughly in order of how invasive they are, from "change a dropdown" to "instrument your whole estate."</p>
+
+  <p><strong>Check the harness first.</strong> Copilot Studio agents now run on either the standard harness or the Microsoft Copilot harness, chosen at creation, and the seams are not identical on both. Seam 1 lives in prompt tools, which the Microsoft Copilot harness replaces with Skills, so it is a standard-harness seam. Seam 2 requires an agent on the Microsoft Copilot harness. Connected Foundry and A2A agents (seams 3 and 4) are supported on both.</p>
 
   <div class="step">
     <span class="num">1</span>
@@ -384,7 +386,7 @@ footer.foot a:hover { text-decoration: underline; }
       <p>Also called <em>bring your own model</em>. The <strong>Azure AI Foundry models for prompts</strong> feature lets a prompt inside Copilot Studio &mdash; and also inside Power Apps and Power Automate &mdash; run against a model you choose from the Foundry model catalog rather than the platform default. Microsoft cites frontier OpenAI models, Llama, DeepSeek, and more than 1,800 models in the catalog.</p>
       <p><strong>Use it when</strong> the default model is the specific thing failing you: you need a reasoning model for a hard extraction task, a small cheap model for a high-volume classification step, an open-weight model for a licensing or sovereignty reason, or a domain-specific model that simply knows the vocabulary better.</p>
       <p><strong>Do not use it</strong> as a first move when an agent gives poor answers. Most poor answers are a retrieval or instruction problem, not a model problem, and swapping the model hides the real defect.</p>
-      <div class="feature-tags"><span class="tag">Lowest effort</span><span class="tag">No Azure plumbing for the maker</span><span class="tag">Prompt-scoped</span></div>
+      <div class="feature-tags"><span class="tag">Lowest effort</span><span class="tag">No Azure plumbing for the maker</span><span class="tag">Prompt-scoped</span><span class="tag">Standard harness</span></div>
     </div>
   </div>
 
@@ -394,8 +396,8 @@ footer.foot a:hover { text-decoration: underline; }
       <h3>Foundry IQ knowledge bases as a tool</h3>
       <p>A Foundry IQ <strong>knowledge base</strong> bundles one or more enterprise data sources with retrieval and relevance settings into a single reusable asset built in Foundry. Copilot Studio connects to it as a <strong>tool</strong> on the agent's Build tab, authenticating with an API key, a client certificate, a service principal, or integrated Microsoft Entra ID. Retrieval then happens in Foundry and the returned items are handed back for the agent to compose its answer &mdash; visible as a distinct retrieval step in the activity trace.</p>
       <p><strong>Use it when</strong> grounding quality is the ceiling: built-in knowledge sources answer inconsistently, the corpus needs chunking or relevance tuning you cannot express in Copilot Studio, or several agents must share one governed, centrally maintained retrieval asset instead of each configuring their own sources.</p>
-      <p><strong>Practical constraints:</strong> an agent can hold only one Foundry IQ connection, and tuning belongs in the knowledge base itself, not in Copilot Studio. If results are wrong, fix the knowledge base with its owner rather than adding instructions to compensate.</p>
-      <div class="feature-tags"><span class="tag">Shared retrieval asset</span><span class="tag">One connection per agent</span><span class="tag">Tune in Foundry</span></div>
+      <p><strong>Practical constraints:</strong> the agent must be built on the Microsoft Copilot harness, an agent can hold only one Foundry IQ connection, and tuning belongs in the knowledge base itself, not in Copilot Studio. If results are wrong, fix the knowledge base with its owner rather than adding instructions to compensate. Foundry IQ is also Microsoft's documented migration target for Azure OpenAI On Your Data, which retired on October 14, 2026.</p>
+      <div class="feature-tags"><span class="tag">Shared retrieval asset</span><span class="tag">One connection per agent</span><span class="tag">Tune in Foundry</span><span class="tag">Microsoft Copilot harness</span></div>
     </div>
   </div>
 
@@ -405,8 +407,8 @@ footer.foot a:hover { text-decoration: underline; }
       <h3>A Foundry agent as a connected agent <span class="pill warn">Preview</span></h3>
       <p>An agent built in Foundry Agent Service can be attached to a Copilot Studio agent as a <strong>connected agent</strong>. From the Agents page you choose <em>Add an agent</em>, then <em>Connect to an external agent</em>, then Microsoft Foundry. The connection needs the <strong>Foundry project endpoint URL</strong>, and the connected agent needs the <strong>agent ID</strong> plus a name and description. The parent agent uses that description to decide when to delegate, so the description is functional configuration, not documentation.</p>
       <p><strong>Use it when</strong> real engineering work already exists in Foundry &mdash; custom code, a specialist reasoning loop, an SDK-based pipeline &mdash; and the requirement is to make it reachable from Microsoft 365 and Teams without porting it. Copilot Studio supplies the channel, the identity, and the orchestration; Foundry keeps the logic.</p>
-      <p><strong>Known constraint:</strong> the target agent must have been created in the current Foundry portal. Connecting to an agent created in the previous portal fails with a <code>404 &mdash; Version not found</code> error, which is a portal-generation problem rather than a permissions problem and is easy to misdiagnose.</p>
-      <div class="feature-tags"><span class="tag">Delegation</span><span class="tag">Description drives routing</span><span class="tag">New portal only</span></div>
+      <p><strong>Known constraints:</strong> the target agent must have been created in the current Foundry portal. Connecting to an agent created in the previous portal fails with a <code>404 &mdash; Version not found</code> error, which is a portal-generation problem rather than a permissions problem and is easy to misdiagnose. The Foundry agent must also have its <strong>Activity protocol endpoint</strong> enabled. New Foundry agents expose only the Responses and A2A endpoints by default, the Activity endpoint can currently be enabled only through the REST API or Python SDK, and the Foundry portal still won't list it afterward. Without it, the first call fails with an HTTP 400 "endpoint does not support activity" error.</p>
+      <div class="feature-tags"><span class="tag">Delegation</span><span class="tag">Description drives routing</span><span class="tag">New portal only</span><span class="tag">Enable Activity endpoint</span></div>
     </div>
   </div>
 
@@ -424,8 +426,8 @@ footer.foot a:hover { text-decoration: underline; }
   <div class="step">
     <span class="num">5</span>
     <div class="body">
-      <h3>Registering agents in Foundry for observability and evaluation <span class="pill warn">Preview</span></h3>
-      <p>The traffic can also flow the other way. Foundry supports registering <strong>external agents</strong> so their traces ingest into Application Insights and surface in the Foundry portal alongside natively hosted agents, typically within a few minutes. That gives you evaluation runs and tracing across agents that were not built in Foundry.</p>
+      <h3>Registering agents in Foundry for observability and evaluation</h3>
+      <p>The traffic can also flow the other way. Foundry supports registering <strong>external agents</strong> so their traces ingest into Application Insights and surface in the Foundry portal alongside natively hosted agents, typically within a few minutes. That gives you evaluation runs and tracing across agents that were not built in Foundry. Foundry stores only registration metadata; it doesn't host, proxy, or invoke the agent. Microsoft now positions external agents as the recommended integration for evaluation and observability going forward, with the older Control Plane custom-agent route deprecated on May 7, 2027.</p>
       <p><strong>Use it when</strong> the estate has grown past what per-agent analytics can answer: you need one place to compare quality across agents, to trace a multi-agent request end to end, or to run repeatable evaluations as part of a release gate rather than eyeballing test conversations.</p>
       <p>This is the seam most often skipped and most often regretted. It is also the one that turns a collection of individual agents into something an operations team can actually run.</p>
       <div class="feature-tags"><span class="tag">Tracing</span><span class="tag">Evaluation</span><span class="tag">Estate-level view</span></div>
@@ -522,6 +524,8 @@ footer.foot a:hover { text-decoration: underline; }
 
   <p>What makes this shape durable is that the seams are narrow. The channel, the identity model, and the approval flow are unchanged if the model choice changes. The knowledge base can be retuned without redeploying the agent. The connected agent can be rewritten in Foundry without the Copilot Studio side knowing. Each seam is a contract, and each contract can be renegotiated on its own.</p>
 
+  <p><strong>Harness caveat:</strong> since seams 1 and 2 now sit on different harnesses, a single agent can't use both. In practice, either keep the topics and the Foundry-model prompt on a standard-harness agent and reach the governed corpus another way, or build on the Microsoft Copilot harness, attach the Foundry IQ knowledge base, and move the deterministic paths into workflows.</p>
+
   <h2>Five mistakes worth avoiding</h2>
 
   <div class="card">
@@ -552,17 +556,17 @@ footer.foot a:hover { text-decoration: underline; }
   <h2>Reference materials</h2>
 
   <div class="card">
-    <p class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/bring-your-own-model-prompts" target="_blank" rel="noopener">Bring your own model for your prompts</a> &mdash; the Azure AI Foundry models for prompts feature in Copilot Studio, Power Apps, and Power Automate.
+    <p class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/bring-your-own-model-prompts" target="_blank" rel="noopener">Bring your own model for your prompts</a> &mdash; the Azure AI Foundry models for prompts feature in Copilot Studio (standard harness), Power Apps, and Power Automate.
       <span class="u">learn.microsoft.com/microsoft-copilot-studio/bring-your-own-model-prompts</span></p>
     <p class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/foundry-iq-connect" target="_blank" rel="noopener">Connect to Foundry IQ from an agent</a> &mdash; attaching a Foundry knowledge base as a tool, authentication options, and testing retrieval in the activity trace.
       <span class="u">learn.microsoft.com/microsoft-copilot-studio/agents-experience/foundry-iq-connect</span></p>
-    <p class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/add-agent-foundry-agent" target="_blank" rel="noopener">Connect to a Microsoft Foundry agent (preview)</a> &mdash; project endpoint, agent ID, and the portal-generation constraint.
+    <p class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/add-agent-foundry-agent" target="_blank" rel="noopener">Connect to a Microsoft Foundry agent (preview)</a> &mdash; project endpoint, agent ID, the Activity endpoint prerequisite, and the portal-generation constraint.
       <span class="u">learn.microsoft.com/microsoft-copilot-studio/add-agent-foundry-agent</span></p>
     <p class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent" target="_blank" rel="noopener">Connect an agent available over the Agent2Agent (A2A) protocol</a> &mdash; endpoint configuration and the production exposure guidance.
       <span class="u">learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent</span></p>
     <p class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-other-agents" target="_blank" rel="noopener">Connected agents overview</a> &mdash; how delegation works and how to test it.
       <span class="u">learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-other-agents</span></p>
-    <p class="ref"><a href="https://learn.microsoft.com/azure/foundry/agents/how-to/register-external-agent" target="_blank" rel="noopener">Register external agents for observability and evaluation (preview)</a> &mdash; trace ingestion into Application Insights and verification in the Foundry portal.
+    <p class="ref"><a href="https://learn.microsoft.com/azure/foundry/agents/how-to/register-external-agent" target="_blank" rel="noopener">Register external agents for observability and evaluation</a> &mdash; trace ingestion into Application Insights and verification in the Foundry portal.
       <span class="u">learn.microsoft.com/azure/foundry/agents/how-to/register-external-agent</span></p>
     <p class="ref"><a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank" rel="noopener">Observability in generative AI</a> &mdash; the evaluation lifecycle and core observability capabilities.
       <span class="u">learn.microsoft.com/azure/foundry/concepts/observability</span></p>
@@ -570,7 +574,7 @@ footer.foot a:hover { text-decoration: underline; }
       <span class="u">learn.microsoft.com/azure/foundry/agents/overview</span></p>
     <p class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-components-to-agent" target="_blank" rel="noopener">Add tools and resources from an MCP server to your agent</a> &mdash; the shared tool plane on the Copilot Studio side.
       <span class="u">learn.microsoft.com/microsoft-copilot-studio/mcp-add-components-to-agent</span></p>
-    <p class="ref"><a href="https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol" target="_blank" rel="noopener">Model Context Protocol tools in Foundry Agent Service</a> &mdash; the same tool plane on the Foundry side.
+    <p class="ref"><a href="https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol" target="_blank" rel="noopener">Connect agents to MCP server endpoints (Foundry Agent Service)</a> &mdash; the same tool plane on the Foundry side.
       <span class="u">learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol</span></p>
   </div>
 
@@ -583,7 +587,7 @@ footer.foot a:hover { text-decoration: underline; }
   </ul>
 
   <footer class="foot">
-    Written by Joel Cade · hosted on GitHub Pages &middot; <a href="https://github.com/JoelCade/resources">github.com/JoelCade/resources</a>. Grounded in public Microsoft documentation verified August 2026. Several capabilities described here are in preview and are evolving; this is guidance, not a contract. Confirm current product behavior, availability, and licensing terms in the linked documentation before making a design or purchasing decision.
+    Written by Joel Cade · hosted on GitHub Pages &middot; <a href="https://github.com/JoelCade/resources">github.com/JoelCade/resources</a>. Grounded in public Microsoft documentation verified August 2026 and re-verified November 2026. Several capabilities described here are in preview and are evolving; this is guidance, not a contract. Confirm current product behavior, availability, and licensing terms in the linked documentation before making a design or purchasing decision.
   </footer>
 </div>
 

@@ -302,7 +302,7 @@ footer.foot {
   <header class="masthead">
     <p class="eyebrow">Microsoft Copilot Studio · Enablement Reference</p>
     <h1>Modern Copilot Studio: The New Orchestrator On-Ramp</h1>
-    <p class="sub">A builder's guide to the new agent-and-workflow paradigm in Copilot Studio &mdash; what changed, what to build, and how to bring classic agents forward. Understand it, see it, upgrade it. · Updated August 2026.</p>
+    <p class="sub">A builder's guide to the new agent-and-workflow paradigm in Copilot Studio &mdash; what changed, what to build, and how to bring classic agents forward. Understand it, see it, upgrade it. · Updated August 2026; re-verified November 2026.</p>
   </header>
 
   <div class="callout">
@@ -312,7 +312,7 @@ footer.foot {
   <div class="callout warn">
     <strong>It now has a name: the Microsoft Copilot harness.</strong> What this page calls "the new Copilot Studio experience" became <strong>generally available on August 3, 2026</strong> as the <strong>Microsoft Copilot harness</strong>, one of three harnesses in Copilot Studio. Two things follow that were not true when this guide was first written, and both change how you should approach it.
     <ul>
-      <li><strong>You choose a harness when you create the agent, and you cannot change it later.</strong> An agent created on one harness cannot be transferred to another. The "re-architect, don't port" advice below is no longer just good practice &mdash; it is the only available path.</li>
+      <li><strong>You choose a harness when you create the agent, and you cannot change it later.</strong> An agent created on one harness cannot be transferred to another. Copilot Studio can now create an <em>upgraded copy</em> of a standard-harness agent on the Microsoft Copilot harness (preview), but that copy leaves knowledge sources, Power Fx, and child agents behind. The "re-architect, don't port" advice below is no longer just good practice &mdash; it is the only path that actually works.</li>
       <li><strong>This harness bills from the moment you start building.</strong> On the standard harness, cost begins at publish. Here, natural-language authoring, previewing and testing, and generating agent evaluations all consume Copilot Credits &mdash; including on an agent that never ships. Usage is billed regardless of Microsoft 365 Copilot licensing.</li>
     </ul>
     Budget the build phase before you start experimenting. See <a href="copilot-credit-usage-estimation.html#mch-build">estimating the build for Microsoft Copilot harness agents</a>.
@@ -325,35 +325,36 @@ footer.foot {
     <tbody>
       <tr><td><strong>Microsoft Copilot</strong><br>(this page)</td><td>Reasoning-heavy, multi-step business processes that can't be fully mapped up front</td><td>Usage-based Copilot Credits, from build time onward</td></tr>
       <tr><td><strong>Standard</strong></td><td>Rule-based agents, structured conversations, agent flows</td><td>Rate card, or included in a Microsoft 365 Copilot license</td></tr>
-      <tr><td><strong>Copilot chat</strong></td><td>Extending Microsoft 365 Copilot Chat with enterprise knowledge</td><td>Consumption, or included in a Microsoft 365 Copilot license</td></tr>
+      <tr><td><strong>Customer Conversation</strong></td><td>Customer-facing agents over website chat or a phone number, with escalation to a human representative</td><td>Usage-based Copilot Credits</td></tr>
     </tbody>
   </table>
-  <p>The standard and Copilot chat harnesses are unchanged by this launch. Existing agents keep running, new agents can still be created on them, and license inclusion continues &mdash; so this is an opt-in capability and cost trade, not a migration mandate.</p>
+  <p>Microsoft Learn now lists the <strong>Customer Conversation</strong> harness as the third option, in place of the Copilot chat harness described at launch. The standard harness is unchanged by this launch. Existing agents keep running, new agents can still be created on it, and license inclusion continues &mdash; so this is an opt-in capability and cost trade, not a migration mandate.</p>
 
   <h3>What else is confirmed at general availability</h3>
   <ul>
     <li><strong>Orchestration is not configurable here.</strong> On the standard harness, orchestration behavior is a setting you choose. On this harness the enhanced reasoning runtime is used for every agent, with no opt-out.</li>
     <li><strong>Native Office file authoring.</strong> It creates and edits Word, Excel, PowerPoint, and PDF files directly, and reasons over their contents.</li>
     <li><strong>Every task runs in a secure sandbox</strong> governed by Copilot Studio.</li>
-    <li><strong>Four tabs, not a topic tree.</strong> <em>Build</em> (identity, knowledge, tools, skills, model), <em>Preview</em> (interactive test), <em>Evaluate</em> (test sets for quality), <em>Monitor</em> (tasks, files accessed, activity).</li>
-    <li><strong>You describe the agent in natural language</strong> and the platform generates the underlying configuration &mdash; there is no explicit topic-and-branch authoring to fall back on.</li>
+    <li><strong>Four tabs, not a topic tree.</strong>     <em>Build</em> (identity, knowledge, tools, skills, model, memory), <em>Preview</em> (interactive test), <em>Evaluate</em> (test sets for quality), <em>Monitor</em> (production health, outcomes, reactions, sessions, and credit usage).</li>
+        <li><strong>You describe the agent in natural language</strong> (still labeled preview on Learn) and the platform generates the underlying configuration &mdash; there is no explicit topic-and-branch authoring to fall back on. Deterministic steps belong in workflows, and hooks (preview) run them at fixed points in the agent's lifecycle.</li>
+        <li><strong>Not everything from the standard harness is here.</strong> Azure AI Search as a knowledge source, prompt tools (replaced by Skills), manual authentication, custom entities, and the SharePoint, WhatsApp, and Dynamics 365 Contact Center channels are not supported; computer use is planned. Check the feature comparison on Learn before you commit.</li>
     <li><strong>Credit consumption is visible per agent</strong> on its Monitor page, and across an environment or tenant under <em>Licensing &gt; Copilot Studio</em> in the Power Platform admin center.</li>
   </ul>
 
   <h2>Why this matters</h2>
-  <p>The new Copilot Studio experience — and the orchestration stack underneath it — is a genuine shift in how you design agents and automation. It's a new paradigm on two fronts: <strong>agents</strong> are far more adaptive and sophisticated, and <strong>workflows</strong> let you build automated processes on a visual canvas with much more control over which steps are handled by AI. That's a lot of new capability, and it changes the questions you ask: What actually changed? What do I build, and where? And what happens to my existing classic agents?</p>
-  <p>There are three resources built to answer exactly those questions — a deck, a mini-site, and a plugin. This page explains how to use each one, and folds in the core concepts from the Technical Deep Dive so you can get oriented before you open any of them.</p>
+  <p>The new Copilot Studio experience &mdash; and the orchestration stack underneath it &mdash; is a genuine shift in how you design agents and automation. It's a new paradigm on two fronts: <strong>agents</strong> are far more adaptive and sophisticated, and <strong>workflows</strong> let you build automated processes on a visual canvas with much more control over which steps are handled by AI. That's a lot of new capability, and it changes the questions you ask: What actually changed? What do I build, and where? And what happens to my existing classic agents?</p>
+  <p>There are three resources built to answer exactly those questions &mdash; a deck, a mini-site, and a plugin. This page explains how to use each one, and folds in the core concepts from the Technical Deep Dive so you can get oriented before you open any of them.</p>
 
   <div class="grid2">
     <div class="card">
       <span class="pill">Agents</span>
       <h3>Mostly adaptive</h3>
-      <p>Reason over context and decide the next step at runtime, where the path can't be mapped up front — and call deterministic steps when part of the work is fixed.</p>
+      <p>Reason over context and decide the next step at runtime, where the path can't be mapped up front &mdash; and call deterministic steps when part of the work is fixed.</p>
     </div>
     <div class="card">
       <span class="pill">Workflows</span>
       <h3>Mostly deterministic</h3>
-      <p>Run a defined sequence the same way every time, where the process is predictable and repeatable — and call agents when part of the work needs reasoning.</p>
+      <p>Run a defined sequence the same way every time, where the process is predictable and repeatable &mdash; and call agents when part of the work needs reasoning.</p>
     </div>
   </div>
   <p>They are <strong>not</strong> an either-or choice. Enterprise solutions combine both; the real question is which part of a process should carry the load deterministically and which should reason adaptively, and how the two work together.</p>
@@ -362,36 +363,36 @@ footer.foot {
   <div class="step">
     <div class="num">1</div>
     <div class="body">
-      <h3>Understand it — the Technical Deep Dive deck</h3>
+      <h3>Understand it &mdash; the Technical Deep Dive deck</h3>
       <p><strong>Use it when</strong> you need to learn, or explain, <em>what</em> changed and <em>why</em>. It's built for agent and workflow builders and architects, and it works as a <strong>decision framework</strong> more than a feature tour: where to build what (agent vs. workflow, and which pieces belong where), how to build modern agents and workflows, how to upgrade from classic without just porting the old design, and an honest read on what's improved and what isn't supported yet.</p>
     </div>
   </div>
   <div class="step">
     <div class="num">2</div>
     <div class="body">
-      <h3>See it — the technical guide mini-site and samples</h3>
-      <p><strong>Use it when</strong> you're ready to move from "I get the slide" to "show me it running." Read the building blocks, run the scenario transcripts, then download the solution and deploy it into your own Power Platform environment. It's a real, deployable sample — not screenshots with a story.</p>
+      <h3>See it &mdash; the technical guide mini-site and samples</h3>
+      <p><strong>Use it when</strong> you're ready to move from "I get the slide" to "show me it running." Read the building blocks, run the scenario transcripts, then download the solution and deploy it into your own Power Platform environment. It's a real, deployable sample &mdash; not screenshots with a story.</p>
     </div>
   </div>
   <div class="step">
     <div class="num">3</div>
     <div class="body">
-      <h3>Upgrade it — the Copilot Studio plugin</h3>
+      <h3>Upgrade it &mdash; the Copilot Studio plugin</h3>
       <p><strong>Use it when</strong> you have a classic agent and want a head start on a modern version. Install the plugin for AI coding agents, point it at your agent, and it pulls the classic agent, analyzes its structure, proposes a modern architecture, and builds an upgraded agent you can test.</p>
     </div>
   </div>
 
   <h2>1. Understand it: the concepts behind the deck</h2>
-  <p>The deck reframes the move from <em>classic orchestration</em> to <em>modern agents</em>. Classic builds a plan, then runs it. The new orchestrator keeps deciding from the latest state — a continuous <strong>Thought → Action → Observation</strong> loop rather than a fixed plan-then-execute. In Microsoft's testing, the new orchestrator showed roughly <strong>20% higher evaluation accuracy with about 50% fewer tokens</strong>.</p>
+  <p>The deck reframes the move from <em>classic orchestration</em> to <em>modern agents</em>. Classic builds a plan, then runs it. The new orchestrator keeps deciding from the latest state &mdash; a continuous <strong>Thought → Action → Observation</strong> loop rather than a fixed plan-then-execute. In Microsoft's testing, the new orchestrator showed roughly <strong>20% higher evaluation accuracy with about 50% fewer tokens</strong>.</p>
 
   <h3>What modern agents do that classic couldn't</h3>
   <table>
     <thead><tr><th>Capability</th><th>What changed</th></tr></thead>
     <tbody>
       <tr><td><strong>Asking fewer, smarter questions</strong></td><td>Instead of a rigid prompt for every tool input in a fixed order, modern agents infer what's already known, ask only what's missing, and can bundle or reorder questions.</td></tr>
-      <tr><td><strong>Handling detours</strong></td><td>A side question or mid-task change no longer terminates the plan — the agent answers, then picks the task back up.</td></tr>
+      <tr><td><strong>Handling detours</strong></td><td>A side question or mid-task change no longer terminates the plan &mdash; the agent answers, then picks the task back up.</td></tr>
       <tr><td><strong>Orchestrating over tools</strong></td><td>Better tool selection, chaining one tool's output into the next, and running independent tools in parallel.</td></tr>
-      <tr><td><strong>Following instructions</strong></td><td>Instruction-first, not built bottom-up from tool descriptions. Write reusable skills in markdown — or import existing GitHub Copilot / Claude Code skills — and expect them to work.</td></tr>
+      <tr><td><strong>Following instructions</strong></td><td>Instruction-first, not built bottom-up from tool descriptions. Write reusable skills in markdown &mdash; or import existing GitHub Copilot / Claude Code skills &mdash; and expect them to work.</td></tr>
       <tr><td><strong>Recovering from errors</strong></td><td>Where classic stops and surfaces an error, a modern agent may retry intelligently or take an alternative path to still finish.</td></tr>
       <tr><td><strong>Flowing across turns</strong></td><td>Questions, tool calls, and responses interleave fluidly instead of the rigid plan-then-execute pattern.</td></tr>
     </tbody>
@@ -402,7 +403,7 @@ footer.foot {
   <div class="grid2">
     <div class="card">
       <h3>Instructions</h3>
-      <p>Role, tone, what not to say, and how the agent drives the conversation. What's true in <em>every</em> conversation. Keep them lean — everything here loads on every turn.</p>
+      <p>Role, tone, what not to say, and how the agent drives the conversation. What's true in <em>every</em> conversation. Keep them lean &mdash; everything here loads on every turn.</p>
     </div>
     <div class="card">
       <h3>Knowledge</h3>
@@ -410,7 +411,7 @@ footer.foot {
     </div>
     <div class="card">
       <h3>Tools / MCP servers</h3>
-      <p>Live lookups, APIs, and CRUD operations — how the agent acts on systems.</p>
+      <p>Live lookups, APIs, and CRUD operations &mdash; how the agent acts on systems.</p>
     </div>
     <div class="card">
       <h3>Memory</h3>
@@ -418,7 +419,7 @@ footer.foot {
     </div>
     <div class="card">
       <h3>Code interpreter</h3>
-      <p>A full Python runtime in an isolated container for data manipulation, file analysis, and generation — on by default, no single-file limit, charts render everywhere.</p>
+      <p>A full Python runtime in an isolated container for data manipulation, file analysis, and generation &mdash; on by default, no single-file limit, charts render everywhere.</p>
     </div>
     <div class="card">
       <h3>Skills &amp; connected agents</h3>
@@ -427,9 +428,9 @@ footer.foot {
   </div>
 
   <h3>Skills: instructions on demand</h3>
-  <p>A Skill is just instructions and resources, loaded on demand — keep it scenario-specific, name it precisely, and test that it fires. The metadata (name + description) sits in context and drives routing; the full content loads only when a scenario matches.</p>
+  <p>A Skill is just instructions and resources, loaded on demand &mdash; keep it scenario-specific, name it precisely, and test that it fires. The metadata (name + description) sits in context and drives routing; the full content loads only when a scenario matches.</p>
   <div class="callout warn">
-    <strong>What to avoid with Skills:</strong> vague descriptions (weak routing signals make a Skill mis-fire or never trigger), mega-skills (broad do-everything scope blurs intent), fact dumps (a Skill guides — it doesn't replace a Knowledge source), and unreviewed Skills (treat AI or community Skills as untrusted code and review them first).
+    <strong>What to avoid with Skills:</strong> vague descriptions (weak routing signals make a Skill mis-fire or never trigger), mega-skills (broad do-everything scope blurs intent), fact dumps (a Skill guides &mdash; it doesn't replace a Knowledge source), and unreviewed Skills (treat AI or community Skills as untrusted code and review them first).
   </div>
 
   <h2>2. See it: the mini-site and a real sample</h2>
@@ -437,17 +438,18 @@ footer.foot {
   <div class="grid2">
     <div class="card">
       <h3>Self-Serve Card Reissue</h3>
-      <p>An agent handles a member request end to end — gating a real write action behind an identity check and handing back a generated file.</p>
+      <p>An agent handles a member request end to end &mdash; gating a real write action behind an identity check and handing back a generated file.</p>
     </div>
     <div class="card">
       <h3>Block Party Trade-Up</h3>
       <p>The flagship: a parent agent coordinates specialist agents to untangle a messy, multi-part request and settle it with a downloadable document.</p>
     </div>
   </div>
-  <p>The value is seeing <em>where each responsibility lives</em>: specialist reasoning in connected agents, actions in tools, repeatable procedures in Skills, and exact math in code. Read the building blocks, run the scenario transcripts, then download and deploy the solution into your own Power Platform environment.</p>
+  <p>The value is seeing <em>where each responsibility lives</em>: specialist reasoning in connected agents, actions in tools, repeatable procedures in Skills, and exact math in code. Read the building blocks, run the scenario transcripts, then download and deploy the solution into your own Power Platform environment. The downloadable BlastBox Omega sample now lives in the <a href="https://microsoft.github.io/copilot-studio-gallery/solutions/blastbox-omega/" target="_blank" rel="noopener">Copilot Studio Gallery</a> (four agents, two workflows, four MCP servers, and five skills in one package); the mini-site links to it.</p>
 
   <h2>3. Upgrade it: the migration plugin</h2>
   <p>Install the Copilot Studio plugin for AI coding agents, then send <code>/migrate</code> with the agent's environment, tenant, and Copilot Studio URL plus any constraints. It clones the classic agent locally, inspects it, computes a target architecture using Microsoft's own best practices, and generates an upgraded agent you can fine-tune rather than rebuild from scratch.</p>
+  <p>There is now also a built-in option: on the Copilot Studio home page, ask Copilot Studio to upgrade a standard-harness agent (preview). It creates an <em>(Upgraded)</em> copy on the Microsoft Copilot harness, carries over instructions, tools, and suggested prompts, can rebuild topics as skills or workflows, and reports what was migrated, what needs attention, and what was skipped. It does not migrate knowledge sources, Power Fx, or child agents, and the upgrade itself consumes Copilot Credits.</p>
   <div class="card">
     <p style="margin-top:0;"><strong>Starter prompt</strong> (use a capable AI model):</p>
     <pre><code>/mcs-assistant:migrate Upgrade this agent to modern orchestration:
@@ -455,25 +457,25 @@ https://copilotstudio.microsoft.com/environments/&lt;ENV_ID&gt;/bots/&lt;BOT_ID&
 from tenant &lt;TENANT_ID&gt;</code></pre>
   </div>
   <div class="callout warn">
-    <strong>The key word is <em>propose</em>.</strong> It's a fast assistant, not a "make my architecture correct" button. Don't turn every topic into a Skill and every variable into memory just because they existed — that's archaeology with YAML. Treat the output as a first draft: run it, inspect it, compare against your old evals, and decide if it's good enough.
+    <strong>The key word is <em>propose</em>.</strong> It's a fast assistant, not a "make my architecture correct" button. Don't turn every topic into a Skill and every variable into memory just because they existed &mdash; that's archaeology with YAML. Treat the output as a first draft: run it, inspect it, compare against your old evals, and decide if it's good enough.
   </div>
 
   <h3>Migrate capabilities, not components</h3>
-  <p>The migration mental model is <strong>re-architect, don't port</strong> &mdash; and since agents cannot be transferred between harnesses, this is the only route available. Ask what tasks the agent must accomplish, then map each responsibility to a loop-native component:</p>
+  <p>The migration mental model is <strong>re-architect, don't port</strong> &mdash; agents cannot be transferred between harnesses, and even the built-in upgrade produces a new copy to refine rather than a finished conversion. Ask what tasks the agent must accomplish, then map each responsibility to a loop-native component:</p>
   <table>
     <thead><tr><th>Classic construct</th><th>Modern target(s)</th></tr></thead>
     <tbody>
       <tr><td>Topics (conversational paths)</td><td>Instructions for flow; a <strong>Skill</strong> for a reusable procedure; a <strong>Tool</strong> when the topic mainly performs one action or lookup.</td></tr>
       <tr><td>Variables (stored state)</td><td>Short-lived context in the loop; <strong>memory</strong> for user context; Dataverse for durable task context; code interpreter if the value is derived.</td></tr>
       <tr><td>Power Fx (deterministic logic)</td><td>Explicit code in a tool or skill helper file.</td></tr>
-      <tr><td>Adaptive Cards</td><td>Active work underway on a rich-UI framework (see gaps below).</td></tr>
+      <tr><td>Adaptive Cards</td><td>No equivalent yet; keep agents that rely on Adaptive Cards for core interactions on the standard harness for now (see gaps below).</td></tr>
       <tr><td>Agent flows</td><td><strong>Workflows</strong> with native AI actions and agent hand-offs.</td></tr>
     </tbody>
   </table>
-  <p>A simple loop works well: <strong>understand</strong> the use case and its evals → <strong>inventory</strong> the existing agent → <strong>refactor</strong> tasks (not components) into loop-native blocks → <strong>evaluate</strong> old vs. new on the core journeys, and repeat until evals pass. The migration is done when the agent can perform its core tasks — not when every old artifact has been mechanically copied.</p>
+  <p>A simple loop works well: <strong>understand</strong> the use case and its evals → <strong>inventory</strong> the existing agent → <strong>refactor</strong> tasks (not components) into loop-native blocks → <strong>evaluate</strong> old vs. new on the core journeys, and repeat until evals pass. The migration is done when the agent can perform its core tasks &mdash; not when every old artifact has been mechanically copied.</p>
 
   <h2>Agents vs. workflows: choosing the foundation</h2>
-  <p>Yesterday the choice was binary — a fully autonomous agent that decides everything, or classic automation on rails. Today there's a controllable middle: workflows keep the deterministic reliability of agent flows and bring in agent-node reasoning (or human review) only where judgment is needed.</p>
+  <p>Yesterday the choice was binary &mdash; a fully autonomous agent that decides everything, or classic automation on rails. Today there's a controllable middle: workflows keep the deterministic reliability of agent flows and bring in agent-node reasoning (or human review) only where judgment is needed.</p>
   <table>
     <thead><tr><th>Question</th><th>Agent-first</th><th>Goal-first (workflow)</th></tr></thead>
     <tbody>
@@ -488,28 +490,32 @@ from tenant &lt;TENANT_ID&gt;</code></pre>
   <h2>An honest read: gaps and workarounds</h2>
   <p>Most classic authoring and conversation logic maps cleanly onto instructions, skills, and tools. A few cases need a workaround or are on the roadmap:</p>
   <ul>
-    <li><strong>UI components</strong> — rich cards and structured input capture (the classic Adaptive Cards role) are the main true gap today; a suitable framework is being identified.</li>
-    <li><strong>System / environment variables</strong> — no direct equivalent; instruct the agent to call a tool that fetches user context before it responds.</li>
-    <li><strong>Message intercept hooks</strong> — no general intercept point yet (classic "On message received" / "On AI response generated"); hooks are planned.</li>
-    <li><strong>Grounded-knowledge-only mode</strong> — by design not offered; modern agents have the autonomy to decide when to generate versus ask.</li>
-    <li><strong>Builder analytics</strong> — work underway to enable both the classic dashboards and the new experience.</li>
+    <li><strong>UI components</strong> &mdash; still open. Rich cards and structured input capture (the classic Adaptive Cards role) remain the primary gap, with no current replacement listed on Learn. If an agent depends on them for core interactions, keep it on the standard harness until a migration path exists.</li>
+    <li><strong>System / environment variables</strong> &mdash; still no direct equivalent; instruct the agent to call a tool that fetches user context before it responds, or use a session-start hook (preview) to add that context up front.</li>
+    <li><strong>Message intercept hooks</strong> &mdash; partly closed. Hooks (preview) now run a workflow at session start, on each user prompt before the agent processes it, before and after tool calls, after a tool failure, and on errors. Learn's migration guidance still lists no replacement for transforming the agent's response before it's sent (the classic "On AI response generated" role).</li>
+    <li><strong>Grounded-knowledge-only mode</strong> &mdash; by design not offered; modern agents have the autonomy to decide when to generate versus ask.</li>
+    <li><strong>Builder analytics</strong> &mdash; largely addressed. The Monitor tab now covers production health, outcomes, reactions, sessions, run history, and credit usage.</li>
   </ul>
 
   <h2>Public reference materials</h2>
   <div class="card">
-    <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview" target="_blank" rel="noopener">Choose a harness &mdash; standard, Copilot chat, Microsoft Copilot (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview</span></div>
+    <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview" target="_blank" rel="noopener">Harnesses in Copilot Studio &mdash; Microsoft Copilot, Customer Conversation, standard (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview</span></div>
+    <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/guidance/migrate-harness" target="_blank" rel="noopener">Migrate an agent to the Microsoft Copilot harness &mdash; gaps and component mapping (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/guidance/migrate-harness</span></div>
+    <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/upgrade-to-microsoft-copilot-from-standard-harness" target="_blank" rel="noopener">Upgrade agents to the Microsoft Copilot harness (preview) (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/upgrade-to-microsoft-copilot-from-standard-harness</span></div>
+    <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/hooks-overview" target="_blank" rel="noopener">Hooks for agents powered by the Microsoft Copilot harness (preview) (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/hooks-overview</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview" target="_blank" rel="noopener">Agents powered by the Microsoft Copilot harness &mdash; overview (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview" target="_blank" rel="noopener">Billing for agents powered by the Microsoft Copilot harness (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/enforcement-policy-credits" target="_blank" rel="noopener">Enforcement policy for agents consuming Copilot Credits (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/enforcement-policy-credits</span></div>
-    <div class="ref"><a href="https://aka.ms/CopilotStudioDeepDiveDeck" target="_blank" rel="noopener">Copilot Studio — Technical Deep Dive deck</a><br><span class="u">https://aka.ms/CopilotStudioDeepDiveDeck</span></div>
-    <div class="ref"><a href="https://aka.ms/MCSTechGuide" target="_blank" rel="noopener">Copilot Studio technical guide mini-site (BlastBox Omega sample &amp; scenarios)</a><br><span class="u">https://aka.ms/MCSTechGuide</span></div>
+    <div class="ref"><a href="https://aka.ms/CopilotStudioDeepDiveDeck" target="_blank" rel="noopener">Copilot Studio &mdash; Technical Deep Dive deck</a><br><span class="u">https://aka.ms/CopilotStudioDeepDiveDeck</span></div>
+    <div class="ref"><a href="https://aka.ms/MCSTechGuide" target="_blank" rel="noopener">Copilot Studio technical guide mini-site (BlastBox Omega scenarios)</a><br><span class="u">https://aka.ms/MCSTechGuide</span></div>
+    <div class="ref"><a href="https://microsoft.github.io/copilot-studio-gallery/solutions/blastbox-omega/" target="_blank" rel="noopener">BlastBox Omega sample in the Copilot Studio Gallery</a><br><span class="u">https://microsoft.github.io/copilot-studio-gallery/solutions/blastbox-omega/</span></div>
     <div class="ref"><a href="https://github.com/microsoft/copilot-studio-plugin" target="_blank" rel="noopener">Copilot Studio plugin for AI coding agents (GitHub)</a><br><span class="u">https://github.com/microsoft/copilot-studio-plugin</span></div>
-    <div class="ref"><a href="https://microsoft.github.io/mcscatblog/posts/new-orchestrator-resources/" target="_blank" rel="noopener">CAT blog — "New orchestrator resources: deck, mini-site, plugin"</a><br><span class="u">https://microsoft.github.io/mcscatblog/posts/new-orchestrator-resources/</span></div>
+    <div class="ref"><a href="https://microsoft.github.io/mcscatblog/posts/new-orchestrator-resources/" target="_blank" rel="noopener">CAT blog &mdash; "New orchestrator resources: deck, mini-site, plugin"</a><br><span class="u">https://microsoft.github.io/mcscatblog/posts/new-orchestrator-resources/</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/" target="_blank" rel="noopener">Microsoft Copilot Studio documentation (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/</span></div>
   </div>
 
   <footer class="foot">
-    Compiled from the public Microsoft Copilot Acceleration Team (CAT) blog post "New orchestrator resources" and the public Copilot Studio Technical Deep Dive deck (verified July 2026), updated against Microsoft Learn following the Microsoft Copilot harness general availability on August 3, 2026. Modern Copilot Studio &mdash; the new orchestrator, workflows, and the migration plugin &mdash; is evolving quickly; some capabilities noted above are in active development or planned, and the gaps listed here were accurate at the time of writing and are actively being closed. Because this harness meters usage from build time onward, confirm the current billing terms alongside the feature set before designing production agents. This overview is guidance, not a contract.
+    Compiled from the public Microsoft Copilot Acceleration Team (CAT) blog post "New orchestrator resources" and the public Copilot Studio Technical Deep Dive deck (verified July 2026), updated against Microsoft Learn following the Microsoft Copilot harness general availability on August 3, 2026, and re-verified against Microsoft Learn in November 2026. Modern Copilot Studio &mdash; the new orchestrator, workflows, and the migration plugin &mdash; is evolving quickly; some capabilities noted above are in preview or planned, and the gaps listed here reflect Microsoft Learn as of November 2026 and are actively being closed. Because this harness meters usage from build time onward, confirm the current billing terms alongside the feature set before designing production agents. This overview is guidance, not a contract.
   </footer>
 </div>
 

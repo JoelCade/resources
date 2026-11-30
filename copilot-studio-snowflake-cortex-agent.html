@@ -329,7 +329,7 @@ footer.foot a:hover { text-decoration: underline; }
   <header class="masthead">
     <p class="eyebrow">Microsoft Copilot Studio &middot; Snowflake Cortex</p>
     <h1>Connecting Copilot Studio to Snowflake Cortex Agents</h1>
-    <p class="sub">How to let a Copilot Studio agent answer questions from Snowflake data by calling a Cortex Agent through the Snowflake connector, configured as a tool rather than a scripted topic. Covers the Entra External OAuth setup, the stored procedure bridge, and the production hardening the quickstart leaves out. &middot; August 2026</p>
+    <p class="sub">How to let a Copilot Studio agent answer questions from Snowflake data by calling a Cortex Agent through the Snowflake connector, configured as a tool rather than a scripted topic. Covers the Entra External OAuth setup, the stored procedure bridge, and the production hardening the quickstart leaves out. &middot; Re-verified November 2026</p>
   </header>
 
   <div class="callout">
@@ -371,7 +371,7 @@ footer.foot a:hover { text-decoration: underline; }
 
   <h3>Why a tool and not a topic</h3>
 
-  <p>Snowflake's quickstart demonstrates this using a Copilot Studio <strong>topic</strong> with a trigger phrase such as "use cortex agent", followed by a question node. That works, but it forces the user to learn a magic phrase and then answer a second prompt before anything happens. It also sits outside the agent's own reasoning.</p>
+  <p>Snowflake's quickstart demonstrates this using a Copilot Studio <strong>topic</strong> with a trigger phrase such as "use cortex agent", followed by a question node and an agent flow that runs the connector action. That works, but it forces the user to learn a magic phrase and then answer a second prompt before anything happens. It also sits outside the agent's own reasoning.</p>
 
   <p>Configuring the same connector call as a <strong>tool</strong> is the better pattern. The agent reads the tool's description, decides on its own when a question belongs to Snowflake, passes the user's question straight through, and folds the result into its answer. No trigger phrase, no extra turn, and the tool composes naturally with everything else the agent can do. Snowflake's own guide notes that tools work with a similar flow.</p>
 
@@ -519,10 +519,11 @@ GRANT ROLE ANALYST TO USER AAD_SP_USER;</code></pre>
 
   <p>The connector executes SQL. Cortex Agents are invoked over a REST endpoint. The stored procedure is the bridge between those two facts: it accepts a question as a string, posts it to the agent's <code>:run</code> endpoint using Snowflake's internal request helper, parses the streamed response, and returns plain text.</p>
 
-  <p>First grant the role what it needs. Cortex access is granted through Snowflake database roles:</p>
+  <p>First grant the role what it needs. Cortex access is granted through Snowflake database roles, and the role also needs <code>USAGE</code> on the agent object itself:</p>
 
   <pre><code>GRANT USAGE ON DATABASE SALES_INTELLIGENCE TO ROLE ANALYST;
 GRANT USAGE ON SCHEMA SALES_INTELLIGENCE.DATA TO ROLE ANALYST;
+GRANT USAGE ON AGENT SALES_INTELLIGENCE.DATA.SALES_INTELLIGENCE_AGENT TO ROLE ANALYST;
 GRANT DATABASE ROLE SNOWFLAKE.CORTEX_AGENT_USER TO ROLE ANALYST;
 GRANT DATABASE ROLE SNOWFLAKE.CORTEX_ANALYST_USER TO ROLE ANALYST;
 GRANT USAGE ON CORTEX SEARCH SERVICE SALES_CONVERSATION_SEARCH TO ROLE ANALYST;
@@ -538,7 +539,7 @@ GRANT USAGE ON WAREHOUSE SALES_INTELLIGENCE_WH TO ROLE ANALYST;</code></pre>
   <pre><code>CREATE OR REPLACE PROCEDURE call_cortex_agent_proc(query STRING)
 RETURNS STRING
 LANGUAGE PYTHON
-RUNTIME_VERSION = '3.9'
+RUNTIME_VERSION = '3.12'
 PACKAGES = ('snowflake-snowpark-python')
 HANDLER = 'call_agent'
 EXECUTE AS CALLER
@@ -583,10 +584,10 @@ def call_agent(query: str):
 $$;</code></pre>
 
   <div class="callout">
-    <strong>One deliberate change from the published sample.</strong> Snowflake's version returns on the <em>first</em> text chunk it sees, which is a latency trick that can truncate the answer mid-sentence. The version above accumulates the full response before returning. If you need speed more than completeness, revert it, but do so knowingly.
+    <strong>Two deliberate changes from the published sample.</strong> Snowflake's version returns on the <em>first</em> text chunk it sees, which is a latency trick that can truncate the answer mid-sentence. The version above accumulates the full response before returning. If you need speed more than completeness, revert it, but do so knowingly. The sample also still specifies the Python 3.9 runtime, which Snowflake decommissioned on 30 April 2026, so new procedures can no longer be created with it; the version above uses 3.12.
   </div>
 
-  <p>Test the procedure in a worksheet before going near Copilot Studio:</p>
+  <p>If the procedure is owned by a different role, also grant <code>USAGE</code> on it to <code>ANALYST</code>. Test the procedure in a worksheet before going near Copilot Studio:</p>
 
   <pre><code>CALL sales_intelligence.data.call_cortex_agent_proc('What is the SecureBank deal worth?');</code></pre>
 
@@ -660,28 +661,36 @@ $$;</code></pre>
       <span class="u">www.snowflake.com/en/developers/guides/getting-started-with-microsoft-copilot-studio-and-cortex-agents/</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/connectors/snowflakev2/" target="_blank" rel="noopener">Microsoft Learn &mdash; Snowflake connector reference, including the full OAuth configuration steps and action list</a><br />
-      <span class="u">learn.microsoft.com/en-us/connectors/snowflakev2/</span>
+      <a href="https://learn.microsoft.com/connectors/snowflakev2/" target="_blank" rel="noopener">Microsoft Learn &mdash; Snowflake connector reference, including the full OAuth configuration steps and action list</a><br />
+      <span class="u">learn.microsoft.com/connectors/snowflakev2/</span>
     </div>
     <div class="ref">
       <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents" target="_blank" rel="noopener">Snowflake Docs &mdash; Cortex Agents overview and cost considerations</a><br />
       <span class="u">docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents</span>
     </div>
     <div class="ref">
+      <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup" target="_blank" rel="noopener">Snowflake Docs &mdash; Cortex Agents access control, including the database roles and agent privileges a caller needs</a><br />
+      <span class="u">docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup</span>
+    </div>
+    <div class="ref">
+      <a href="https://docs.snowflake.com/en/developer-guide/python-runtime-support-policy" target="_blank" rel="noopener">Snowflake Docs &mdash; Python runtime support policy and decommission dates</a><br />
+      <span class="u">docs.snowflake.com/en/developer-guide/python-runtime-support-policy</span>
+    </div>
+    <div class="ref">
       <a href="https://docs.snowflake.com/en/user-guide/oauth-azure" target="_blank" rel="noopener">Snowflake Docs &mdash; External OAuth with Microsoft Entra ID</a><br />
       <span class="u">docs.snowflake.com/en/user-guide/oauth-azure</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-plugin-actions" target="_blank" rel="noopener">Microsoft Learn &mdash; Adding connector actions as agent tools in Copilot Studio</a><br />
-      <span class="u">learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-plugin-actions</span>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent" target="_blank" rel="noopener">Microsoft Learn &mdash; Adding connector actions as agent tools in Copilot Studio</a><br />
+      <span class="u">learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-real-time-connectors" target="_blank" rel="noopener">Microsoft Learn &mdash; Snowflake as a real-time knowledge source, the alternative to this pattern</a><br />
-      <span class="u">learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-real-time-connectors</span>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/knowledge-real-time-connectors" target="_blank" rel="noopener">Microsoft Learn &mdash; Snowflake as a real-time knowledge source, the alternative to this pattern</a><br />
+      <span class="u">learn.microsoft.com/microsoft-copilot-studio/knowledge-real-time-connectors</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention" target="_blank" rel="noopener">Microsoft Learn &mdash; Data loss prevention policies in Power Platform</a><br />
-      <span class="u">learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention</span>
+      <a href="https://learn.microsoft.com/power-platform/admin/wp-data-loss-prevention" target="_blank" rel="noopener">Microsoft Learn &mdash; Data loss prevention policies in Power Platform</a><br />
+      <span class="u">learn.microsoft.com/power-platform/admin/wp-data-loss-prevention</span>
     </div>
     <div class="feature-tags">
       <span class="tag">Copilot Studio</span>
@@ -692,7 +701,7 @@ $$;</code></pre>
   </div>
 
   <footer class="foot">
-    Compiled from public Microsoft and Snowflake documentation, verified August 2026. Product capabilities in this area are evolving, and some referenced features are in preview; confirm current behavior, licensing terms, and regional availability against the vendor documentation before you build. Guidance only, not a contract. Hosted on GitHub Pages &middot; <a href="https://github.com/JoelCade/resources">github.com/JoelCade/resources</a>.
+    Compiled from public Microsoft and Snowflake documentation, re-verified November 2026. Product capabilities in this area are evolving, and some referenced features are in preview; confirm current behavior, licensing terms, and regional availability against the vendor documentation before you build. Guidance only, not a contract. Hosted on GitHub Pages &middot; <a href="https://github.com/JoelCade/resources">github.com/JoelCade/resources</a>.
   </footer>
 </div>
 

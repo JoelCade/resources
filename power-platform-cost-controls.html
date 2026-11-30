@@ -272,7 +272,7 @@ footer.foot {
   <header class="masthead">
     <p class="eyebrow">Microsoft Power Platform &middot; Cost &amp; Billing Reference</p>
     <h1>Power Platform Cost Controls &amp; Billing Policies</h1>
-    <p class="sub">How Power Platform and Copilot Studio consumption bills to Azure, and where the guardrails that stop a runaway agent actually live. &middot; July 2026</p>
+    <p class="sub">How Power Platform and Copilot Studio consumption bills to Azure, and where the guardrails that stop a runaway agent actually live. &middot; July 2026, re-verified November 2026</p>
   </header>
 
   <div class="callout">
@@ -322,11 +322,11 @@ footer.foot {
   <p>Three layers, from coarse to fine. Most organizations only discover the third one after an unpleasant invoice.</p>
   <ol>
     <li><strong>Environment allocation</strong> &mdash; assign prepaid credits per environment under <em>Licensing &rarr; Copilot Studio &rarr; Manage capacity</em>.</li>
-    <li><strong>Overage behavior</strong> &mdash; when an environment&rsquo;s allocation reaches zero, choose whether to draw from remaining tenant capacity or bill the overage to a linked pay-as-you-go plan.</li>
+    <li><strong>Overage behavior</strong> &mdash; when an environment&rsquo;s allocation reaches zero, choose whether to draw from remaining tenant capacity or bill the overage to a linked pay-as-you-go plan. Drawing from the tenant is the default for environments with no allocation configured; with neither option on, the environment can use only its own allocation.</li>
     <li><strong>Per-agent monthly limits</strong> &mdash; under <em>Licensing &rarr; Copilot Studio &rarr; Manage Agents</em>, cap an individual agent whether the environment is prepaid or pay-as-you-go.</li>
   </ol>
   <div class="callout">
-    <strong>This is the answer to &ldquo;how do we stop one runaway agent running up the bill?&rdquo;</strong> Per-agent limits come with two guardrails: <strong>notifications</strong> to environment and tenant administrators as an agent approaches its limit, and an optional <strong>hard stop</strong> that switches the agent off when it reaches one. That is a far better instrument than blunt environment-level controls.
+    <strong>This is the answer to &ldquo;how do we stop one runaway agent running up the bill?&rdquo;</strong> Per-agent limits come with two guardrails: <strong>notifications</strong> to environment and tenant administrators as an agent approaches its limit, and an optional <strong>hard stop</strong> that switches the agent off when it reaches one. That is a far better instrument than blunt environment-level controls. Two caveats: limits are not applied instantly, so an agent can keep responding for a while after reaching its limit (leave some margin), and an agent&rsquo;s limit does not stop the agent flows it calls, which are checked against environment capacity separately.
   </div>
 
   <h2>6. Prepaid and pay-as-you-go together</h2>
@@ -334,7 +334,7 @@ footer.foot {
   <table>
     <thead><tr><th>Configuration</th><th>What happens when you run out</th></tr></thead>
     <tbody>
-      <tr><td><strong>Prepaid only</strong></td><td>Enforcement bites. Makers are blocked from creating and editing agents, running agents can deactivate, and new agent flow runs are blocked while the parent agent continues serving other interactions.</td></tr>
+      <tr><td><strong>Prepaid only</strong></td><td>Enforcement bites once the tenant reaches 125% of its prepaid capacity. The environment&rsquo;s agents are blocked and stop responding, even mid-conversation, and new agent flow runs are blocked while the parent agent continues serving other interactions.</td></tr>
       <tr><td><strong>Pay-as-you-go only</strong></td><td>Nothing stops. Usage simply bills to Azure &mdash; predictable continuity, less predictable cost.</td></tr>
       <tr><td><strong>Prepaid + pay-as-you-go</strong> <span class="pill">recommended</span></td><td>Prepaid capacity is consumed first and pay-as-you-go absorbs the overage. Continuity without abandoning your committed discount.</td></tr>
     </tbody>
@@ -346,13 +346,13 @@ footer.foot {
   <h2>7. Monitoring what you are spending</h2>
   <p>Under <strong>Licensing &rarr; Copilot Studio</strong> in the admin center:</p>
   <ul>
-    <li><strong>Summary</strong> &mdash; active pay-as-you-go plans with month-to-date billed consumption, and prepaid capacity purchased, assigned and consumed.</li>
-    <li><strong>Capacity tab</strong> &mdash; consumption by product, a daily trend across three months, and the top environments by usage.</li>
+    <li><strong>Summary</strong> &mdash; active pay-as-you-go plans with month-to-date billed consumption, and prepaid capacity purchased, assigned and consumed. <strong>Download report</strong> here exports consumption by environment, agent or user.</li>
+    <li><strong>Copilot Credits capacity tab</strong> &mdash; consumption by product, a daily trend across three months, and the top environments by usage.</li>
     <li><strong>Environments tab</strong> &mdash; per-environment credits drawn from prepaid versus billed to pay-as-you-go, whether the environment is in overage, and a per-agent breakdown distinguishing <strong>billed from non-billable</strong> consumption.</li>
   </ul>
   <p>Data retention runs to month-to-date, the previous two months daily, and twelve months of monthly figures &mdash; enough for budgeting and license planning, but export anything you need for longer-term analysis.</p>
 
-  <p>The admin center reports one workload at a time. To put Copilot Studio spend next to the rest of your Copilot estate, <strong><a href="https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot" target="_blank" rel="noopener">Consumption Central for Microsoft Copilot</a></strong> is a Microsoft-built, open-source Power BI template that consolidates consumption, cost, optimization and forecast across Copilot Cowork / Work IQ, Copilot Studio, GitHub Copilot and Azure AI Foundry. Load only the products you have. Treat the admin center as the source of truth for the current month and the template as the trend and forecast layer above it. Note that it is supported through GitHub issues rather than Microsoft support, and that the identified Viva Insights variant processes personal data.</p>
+  <p>The admin center reports one workload at a time. To put Copilot Studio spend next to the rest of your Copilot estate, <strong><a href="https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot" target="_blank" rel="noopener">Consumption Central for Microsoft Copilot</a></strong> is a Microsoft-built, open-source app and Power BI report that consolidates consumption, cost, optimization and forecast across Copilot Cowork / Work IQ, Copilot Studio, GitHub Copilot and Azure AI Foundry. Load only the products you have. Treat the admin center as the source of truth for the current month and the report as the trend and forecast layer above it. Note that it is supported through GitHub issues rather than Microsoft support, and that the identified Viva Insights variant processes personal data.</p>
 
   <h2>8. Turning it off</h2>
   <p>Either remove the environment from the policy, or delete the policy entirely. The environment reverts to normal behavior immediately: consumption already incurred still bills, but nothing further does. Remember to remove the orphaned Power Platform account resource in Azure afterwards.</p>
@@ -373,15 +373,15 @@ footer.foot {
   <div class="card">
     <div class="ref"><a href="https://learn.microsoft.com/power-platform/admin/pay-as-you-go-overview" target="_blank" rel="noopener">Pay-as-you-go plan overview (Learn)</a><br><span class="u">https://learn.microsoft.com/power-platform/admin/pay-as-you-go-overview</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/power-platform/admin/pay-as-you-go-set-up" target="_blank" rel="noopener">Set up pay-as-you-go (Learn)</a><br><span class="u">https://learn.microsoft.com/power-platform/admin/pay-as-you-go-set-up</span></div>
-    <div class="ref"><a href="https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-messages-capacity" target="_blank" rel="noopener">Manage Copilot Studio credits and capacity (Learn)</a><br><span class="u">https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-messages-capacity</span></div>
+    <div class="ref"><a href="https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity" target="_blank" rel="noopener">Manage Copilot Studio credits and capacity (Learn)</a><br><span class="u">https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management" target="_blank" rel="noopener">Billing rates and management (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management</span></div>
     <div class="ref"><a href="https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing" target="_blank" rel="noopener">Copilot Studio licensing (Learn)</a><br><span class="u">https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing</span></div>
     <div class="ref"><a href="https://go.microsoft.com/fwlink/?linkid=2085130" target="_blank" rel="noopener">Microsoft Power Platform Licensing Guide</a><br><span class="u">https://go.microsoft.com/fwlink/?linkid=2085130</span></div>
-    <div class="ref"><a href="https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot" target="_blank" rel="noopener">Consumption Central for Microsoft Copilot &mdash; Power BI template (GitHub)</a><br><span class="u">https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot</span></div>
+    <div class="ref"><a href="https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot" target="_blank" rel="noopener">Consumption Central for Microsoft Copilot &mdash; app and Power BI report (GitHub)</a><br><span class="u">https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot</span></div>
   </div>
 
   <footer class="foot">
-    This page is general guidance, not a contract. Billing models, meters and enforcement behavior change frequently &mdash; always confirm the current position against Microsoft Learn and the Power Platform Licensing Guide before making a purchasing decision.
+    This page is general guidance, not a contract. Billing models, meters and enforcement behavior change frequently &mdash; always confirm the current position against Microsoft Learn and the Power Platform Licensing Guide     before making a purchasing decision. Verified July 2026, re-verified November 2026.
   </footer>
 </div>
 

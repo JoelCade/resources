@@ -361,7 +361,7 @@ footer.foot {
   <header class="masthead">
     <p class="eyebrow">Microsoft Copilot Studio &middot; Business Value Reference</p>
     <h1>Measuring the Business Value of Copilot Studio Agents</h1>
-    <p class="sub">How to define value before you build, capture a baseline that survives audit, confirm which harness the agent runs on, read the numbers off the right surface, apply Microsoft's published Agent Assisted Hours formula, and build your own ROI reporting when the built-in surfaces are not enough. Compiled from public Microsoft documentation &middot; Updated August 2026.</p>
+    <p class="sub">How to define value before you build, capture a baseline that survives audit, confirm which harness the agent runs on, read the numbers off the right surface, apply Microsoft's published Agent Assisted Hours formula, and build your own ROI reporting when the built-in surfaces are not enough. Compiled from public Microsoft documentation &middot; Re-verified November 2026.</p>
   </header>
 
   <div class="callout">
@@ -545,10 +545,10 @@ toward higher-value work. It belongs in the first business case.</div>
         <td>The in-product Savings calculator is documented against this harness. Per-run and per-tool savings estimates are available here.</td>
       </tr>
       <tr>
-        <td><strong>Copilot chat harness</strong></td>
-        <td>Extending Microsoft 365 Copilot Chat with your own enterprise knowledge so employees get grounded answers without leaving their everyday experience.</td>
-        <td>Consumption-based, or included in the Microsoft 365 Copilot user subscription license.</td>
-        <td>Measure through Microsoft 365 Copilot reporting and the Copilot Dashboard rather than per-agent Copilot Studio analytics.</td>
+        <td><strong>Customer Conversation harness</strong></td>
+        <td>Customer-facing, contact-center-style agents over voice and chat. Uses specialized sub-agents, each of which can escalate to a human representative, and supports skills and memory.</td>
+        <td>Usage-based, on Copilot Credits.</td>
+        <td>Treat credit consumption as the cost denominator and resolution versus escalation as the value signal. The Savings calculator is documented only for the standard harness, so confirm which Monitor features apply before you promise them.</td>
       </tr>
     </tbody>
   </table>
@@ -567,7 +567,7 @@ toward higher-value work. It belongs in the first business case.</div>
       <tr><th style="width:22%">Tier</th><th style="width:38%">Question it answers</th><th>Capability</th></tr>
     </thead>
     <tbody>
-      <tr><td><strong>Usage and outcomes</strong><br><span class="tag">No setup</span></td><td>Is my agent being used, and is it resolving work?</td><td>Copilot Studio analytics, built in to every published agent.</td></tr>
+      <tr><td><strong>Usage and outcomes</strong><br><span class="tag">No setup</span></td><td>Is my agent being used, and is it resolving work?</td><td>Copilot Studio analytics on the agent's Monitor page (formerly Analytics), built in to every published agent.</td></tr>
       <tr><td><strong>Quality and governance</strong><br><span class="tag">Install required</span></td><td>Is my agent working correctly, and is it safe?</td><td>Copilot Agent Kit &mdash; batch tests, rubrics, compliance, cross-agent reporting.</td></tr>
       <tr><td><strong>Deep telemetry</strong><br><span class="tag">Azure resource</span></td><td>What is my agent actually doing in the business process, end to end?</td><td>Azure Application Insights &mdash; structured traces, dependencies, custom events, KQL.</td></tr>
     </tbody>
@@ -578,7 +578,7 @@ toward higher-value work. It belongs in the first business case.</div>
   </div>
 
   <h3>A starting KQL query for tier three</h3>
-  <p>Once Application Insights is connected from the agent's <strong>Settings &gt; Analytics</strong> pane, this counts sessions and messages per day for the last 30 days &mdash; the usual first question about adoption shape.</p>
+  <p>Once Application Insights is connected from the agent's <strong>Settings &gt; Advanced</strong> page (documented for standard-harness agents), this counts sessions and messages per day for the last 30 days &mdash; the usual first question about adoption shape.</p>
 
   <div class="math">requests
 | where timestamp &gt; ago(30d)
@@ -597,10 +597,10 @@ toward higher-value work. It belongs in the first business case.</div>
     </thead>
     <tbody>
       <tr><td>Total sessions</td><td>Analytics sessions in the period. One conversation can produce several sessions as the user raises new questions.</td></tr>
-      <tr><td>Engagement rate</td><td>Share of sessions that triggered a custom topic, Escalate, Fallback, or Conversational Boosting.</td></tr>
+      <tr><td>Engagement rate</td><td>Share of sessions that became engaged. With classic orchestration that means a custom topic, Escalate, Fallback, or Conversational Boosting triggered; with generative orchestration, a user-triggered plan that used a nonsystem topic, Escalate, Fallback, a knowledge source, or a tool.</td></tr>
       <tr><td>Resolution rate</td><td>Share of <em>engaged</em> sessions that reached a resolved outcome, confirmed or implied.</td></tr>
       <tr><td>Escalation rate</td><td>Share of <em>engaged</em> sessions handed off through Escalate or Transfer conversation.</td></tr>
-      <tr><td>Abandon rate</td><td>Share of <em>engaged</em> sessions that ended without resolution or escalation after 60 minutes.</td></tr>
+      <tr><td>Abandon rate</td><td>Share of <em>engaged</em> sessions that ended without resolution or escalation after 30 minutes of inactivity.</td></tr>
       <tr><td>CSAT</td><td>Average customer satisfaction score from End of Conversation survey responses, scored 1 to 5.</td></tr>
     </tbody>
   </table>
@@ -618,7 +618,7 @@ toward higher-value work. It belongs in the first business case.</div>
   </ul>
 
   <h3>Savings calculator and custom metrics</h3>
-  <p>The <strong>Savings calculator</strong> on the agent's Analytics page takes an estimated time or money saved per run or per tool and computes totals in real time against successful runs in the period. It updates retroactively when inputs change, which produces a defensible ROI tile with no data engineering at all. Separately, up to three <strong>custom metrics</strong> per agent can be defined in natural language; Copilot Studio generates a prompt that scores a sampling of sessions and renders the result as a labeled donut graph.</p>
+  <p>The <strong>Savings calculator</strong> on the agent's Monitor page (formerly Analytics) takes an estimated time or money saved per run, or per tool for conversational agents, and returns the estimated savings for the selected period along with the change from the previous period. Editing the inputs replaces the existing calculation, which produces a defensible ROI tile with no data engineering at all. Separately, up to three <strong>custom metrics</strong> (preview) per conversational agent can be defined in natural language; Copilot Studio generates binary, multiclass (up to 10 categories), or numeric scoring criteria, lets you preview them against sample sessions, then calculates the metric for applicable sessions from the preceding seven days and daily after that. Custom metrics don't support autonomous agents or agent flows.</p>
 
   <p>Two caveats. First, the Savings calculator is documented against the standard harness, so confirm the harness before you rely on it (see <a href="#harness">Check which harness the agent runs on</a>). Second, a tenant administrator can switch off money savings through the <em>Disable money saving rules</em> setting at environment level in the Power Platform admin center; makers can still calculate time savings when that is turned off, so build your narrative on hours first and convert to currency second.</p>
 
@@ -644,7 +644,7 @@ toward higher-value work. It belongs in the first business case.</div>
 
   <h3>Converting hours to money</h3>
   <div class="math">Agent Assisted Value = Agent Assisted Hours x Hourly rate</div>
-  <p>The default hourly rate is $72, based on U.S. Bureau of Labor Statistics data on employer costs for employee compensation. Override it on the Agent Assisted Value card to reflect your own fully loaded compensation &mdash; and do override it, because an unadjusted default is the first thing a finance reviewer will challenge.</p>
+  <p>The default hourly rate is $72, based on U.S. Bureau of Labor Statistics data on employer costs for employee compensation. Override it on the Agent Assisted Value card (labeled Agent assisted impact (cost) in the report) to reflect your own fully loaded compensation &mdash; and do override it, because an unadjusted default is the first thing a finance reviewer will challenge. For context, the most recent BLS release (June 2026 data, published September 2026) puts total compensation for private industry management, professional, and related occupations at $78.88 per hour worked, and for all private industry workers at $46.89.</p>
 
   <h3>Worked example</h3>
   <p>A customer-service agent handles 10,000 engaged sessions in a month. Of those, 5,000 cite at least one knowledge source, averaging two references each. The remaining 5,000 cite none and split into 3,000 resolved and 2,000 escalated or abandoned.</p>
@@ -657,7 +657,7 @@ toward higher-value work. It belongs in the first business case.</div>
   <p>The agent returns roughly 1,440 hours of representative capacity every month. The narrative that matters to a sponsor is not the dollar figure on its own but what the capacity gets reinvested in: complex cases, proactive outreach, coaching, and the judgment-heavy work that moves retention.</p>
 
   <div class="callout warn">
-    <strong>Cost sits on the other side of this ledger.</strong> Agent Assisted Value is a gross number. Net it against Copilot Credit consumption, build effort, and run cost before presenting it as ROI. Forecast the consumption side with the agent usage estimator during the business case, not after the first invoice.
+    <strong>Cost sits on the other side of this ledger.</strong> Agent Assisted Value is a gross number. Net it against Copilot Credit consumption, build effort, and run cost before presenting it as ROI. Forecast the consumption side with the Copilot Credits estimator during the business case, not after the first invoice.
   </div>
 
   <h2 id="surfaces">Where to read the numbers</h2>
@@ -668,14 +668,14 @@ toward higher-value work. It belongs in the first business case.</div>
       <tr><th style="width:30%">Surface</th><th style="width:40%">What it gives you</th><th>Use it when</th></tr>
     </thead>
     <tbody>
-      <tr><td><strong>Copilot Studio Analytics</strong></td><td>Per-agent KPIs, reactions, sentiment, themes, savings calculator, custom metrics.</td><td>Operating a single agent, weekly.</td></tr>
+      <tr><td><strong>Copilot Studio Analytics</strong><br><span class="tag">Monitor page</span></td><td>Per-agent KPIs, reactions, sentiment, themes, savings calculator, custom metrics.</td><td>Operating a single agent, weekly.</td></tr>
       <tr><td><strong>Copilot Agent Kit</strong></td><td>Agent inventory, batch tests, rubrics, Conversation Analyzer, Conversation KPIs, Agent Value, Agent Insights Hub, compliance hub.</td><td>Running quality and governance across a portfolio, or building your own reporting.</td></tr>
       <tr><td><strong>Azure Application Insights</strong></td><td>Structured traces, dependencies, custom business events, end-to-end latency, KQL.</td><td>The agent is one step inside a larger business process.</td></tr>
-      <tr><td><strong>Copilot Studio agents report</strong><br><span class="tag">Viva Insights</span></td><td>Cross-agent rollups, Agent Assisted Hours and Value cards with an override calculator, trend charts beyond the native 30-day window, conversational and autonomous side by side.</td><td>Comparing ten agents at once instead of reading ten Analytics pages.</td></tr>
+      <tr><td><strong>Copilot Studio agents report</strong><br><span class="tag">Viva Insights</span></td><td>Cross-agent rollups, Agent Assisted Hours and Value cards with an override calculator, trend charts across every agent in the tenant, conversational and autonomous side by side.</td><td>Comparing ten agents at once instead of reading ten Analytics pages.</td></tr>
       <tr><td><strong>Copilot business impact report</strong><br><span class="tag">Viva Insights</span></td><td>Joins your own outcome data (deals closed, cases resolved, on-time delivery, claims processed) against Copilot usage.</td><td>Finance asks for evidence that Copilot moved a number on the income statement.</td></tr>
-      <tr><td><strong>Copilot Dashboard</strong><br><span class="tag">Viva Insights</span></td><td>Adoption, Impact, and Value tabs; routine adoption rate by function, workplace pattern shifts, industry benchmarks.</td><td>Giving a sponsor a recurring readout on how work is changing.</td></tr>
+      <tr><td><strong>Copilot Dashboard</strong><br><span class="tag">Viva Insights</span></td><td>Readiness, Adoption, and Impact views with an Hours and Value calculator; routine adoption rate by function, workplace pattern shifts, internal and external benchmarks.</td><td>Giving a sponsor a recurring readout on how work is changing.</td></tr>
       <tr><td><strong>Viva Glint Copilot Impact Survey</strong></td><td>Four standardized items (productivity, speed, effort, quality) feeding sentiment back into the Copilot Dashboard.</td><td>Correlating sentiment with adoption to find the training gaps.</td></tr>
-      <tr><td><strong>Copilot Control System</strong></td><td>One framework spanning operational admin-center reports, strategic dashboard reports, and customizable analytics.</td><td>A stakeholder asks for a single place to see the whole story.</td></tr>
+      <tr><td><strong>Copilot controls: measurement and reporting</strong><br><span class="tag">formerly Copilot Control System</span></td><td>One framework, delivered as Copilot Analytics, spanning operational reports in the Microsoft 365 admin center, strategic reports in the Copilot Dashboard, and customizable reports in Viva Insights.</td><td>A stakeholder asks for a single place to see the whole story.</td></tr>
     </tbody>
   </table>
 
@@ -750,6 +750,7 @@ toward higher-value work. It belongs in the first business case.</div>
       <tr><th style="width:40%">Source</th><th>Retention</th></tr>
     </thead>
     <tbody>
+      <tr><td><strong>Copilot Studio Monitor page</strong></td><td>Metrics for up to 360 days; session details and transcripts for 28 days</td></tr>
       <tr><td><strong>Application Insights telemetry</strong></td><td>90 days by default, configurable up to 730 days</td></tr>
       <tr><td><strong>Conversation transcripts (Dataverse)</strong></td><td>30 days, removed by a bulk-delete system job</td></tr>
       <tr><td><strong>Reactions (thumbs and free text)</strong></td><td>28 days</td></tr>
@@ -841,7 +842,7 @@ toward higher-value work. It belongs in the first business case.</div>
       <li>Success metrics defined quantitatively, including the before-state</li>
       <li>Use case placed on the impact and effort map and funded accordingly</li>
       <li>Metric targets agreed for engagement, resolution, escalation, abandon, CSAT, and adoption</li>
-      <li>Consumption forecast produced with the agent usage estimator</li>
+      <li>Consumption forecast produced with the Copilot Credits estimator</li>
       <li>Named executive accountable for the agent portfolio</li>
       <li>Responsible AI impact assessment documented</li>
       <li>Data residency confirmed and sensitivity labels applied to knowledge sources</li>
@@ -867,7 +868,7 @@ toward higher-value work. It belongs in the first business case.</div>
     <h3>At launch and after</h3>
     <ul class="checklist">
       <li>Copilot Studio Analytics live from the first conversation</li>
-      <li>Application Insights connected from Settings &gt; Analytics</li>
+      <li>Application Insights connected from Settings &gt; Advanced</li>
       <li>Copilot Agent Kit installed for quality, governance, and custom KPI reporting</li>
       <li>Savings calculator inputs entered per run or per tool</li>
       <li>Hourly rate overridden to your fully loaded figure</li>
@@ -896,15 +897,15 @@ toward higher-value work. It belongs in the first business case.</div>
       <span class="u">https://learn.microsoft.com/microsoft-copilot-studio/guidance/agent-business-value-use-case-blueprints</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/microsoft-copilot-studio/analytics-overview">Copilot Studio analytics overview</a><br>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/analytics-overview">Monitor agent performance in Copilot Studio (analytics overview)</a><br>
       <span class="u">https://learn.microsoft.com/microsoft-copilot-studio/analytics-overview</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/microsoft-copilot-studio/analytics-improve-agent-effectiveness">Analyze conversational agents</a><br>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/analytics-improve-agent-effectiveness">Monitor conversational agent effectiveness</a><br>
       <span class="u">https://learn.microsoft.com/microsoft-copilot-studio/analytics-improve-agent-effectiveness</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/microsoft-copilot-studio/analytics-improve-agent-health">Analyze autonomous agents</a><br>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/analytics-improve-agent-health">Monitor autonomous agents</a><br>
       <span class="u">https://learn.microsoft.com/microsoft-copilot-studio/analytics-improve-agent-health</span>
     </div>
     <div class="ref">
@@ -920,11 +921,11 @@ toward higher-value work. It belongs in the first business case.</div>
       <span class="u">https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/microsoft-copilot-studio/analytics-cost-savings">Analyze time and cost savings for agents (Savings calculator)</a><br>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/analytics-cost-savings">Monitor time and cost savings for agents (Savings calculator)</a><br>
       <span class="u">https://learn.microsoft.com/microsoft-copilot-studio/analytics-cost-savings</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/microsoft-copilot-studio/analytics-custom-metrics">Custom metrics in Copilot Studio analytics</a><br>
+      <a href="https://learn.microsoft.com/microsoft-copilot-studio/analytics-custom-metrics">Custom metrics in Copilot Studio (preview)</a><br>
       <span class="u">https://learn.microsoft.com/microsoft-copilot-studio/analytics-custom-metrics</span>
     </div>
     <div class="ref">
@@ -972,11 +973,11 @@ toward higher-value work. It belongs in the first business case.</div>
       <span class="u">https://learn.microsoft.com/viva/glint/setup/copilot-impact-template</span>
     </div>
     <div class="ref">
-      <a href="https://learn.microsoft.com/microsoft-365/copilot/copilot-control-system/measurement-reporting">Copilot Control System: measurement and reporting</a><br>
-      <span class="u">https://learn.microsoft.com/microsoft-365/copilot/copilot-control-system/measurement-reporting</span>
+      <a href="https://learn.microsoft.com/copilot/implement/copilot-controls-measurement-reporting">Copilot controls: measurement and reporting</a><br>
+      <span class="u">https://learn.microsoft.com/copilot/implement/copilot-controls-measurement-reporting</span>
     </div>
     <div class="ref">
-      <a href="https://microsoft.github.io/copilot-studio-estimator/">Copilot Studio agent usage estimator</a><br>
+      <a href="https://microsoft.github.io/copilot-studio-estimator/">Copilot Credits estimator</a><br>
       <span class="u">https://microsoft.github.io/copilot-studio-estimator/</span>
     </div>
     <div class="ref">
@@ -984,14 +985,14 @@ toward higher-value work. It belongs in the first business case.</div>
       <span class="u">https://go.microsoft.com/fwlink/?linkid=2320995</span>
     </div>
     <div class="ref">
-      <a href="https://www.bls.gov/news.release/ecec.t04.htm">U.S. Bureau of Labor Statistics: employer costs for employee compensation</a><br>
+      <a href="https://www.bls.gov/news.release/ecec.t04.htm">U.S. Bureau of Labor Statistics: employer costs for employee compensation, Table 4 (June 2026 data)</a><br>
       <span class="u">https://www.bls.gov/news.release/ecec.t04.htm</span>
     </div>
   </div>
 
   <footer class="foot">
     <p>This page is guidance, not a contract. Product capabilities, default multipliers, licensing terms, and report prerequisites change over time. Confirm current behavior and terms in the official Microsoft documentation linked above before making a commitment or a business case decision.</p>
-    <p>Compiled from public Microsoft documentation, August 2026.</p>
+    <p>Compiled from public Microsoft documentation, re-verified November 2026.</p>
   </footer>
 </div>
 <!-- TOGGLE:START - generated by build_pages.py. Do not edit by hand. -->
