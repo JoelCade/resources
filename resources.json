@@ -666,6 +666,31 @@
             "Managed Environments",
             "Architecture"
           ]
+        },
+        {
+          "title": "Key Vault-Backed Secrets for Custom Connector OAuth",
+          "href": "custom-connector-key-vault-secrets.html",
+          "external": false,
+          "formats": [
+            "guide",
+            "checklist",
+            "printable"
+          ],
+          "topics": [
+            "alm",
+            "governance",
+            "architecture"
+          ],
+          "desc": "A step-by-step walkthrough for keeping a custom connector's client ID and client secret out of the connector and out of solution files: Azure Key Vault setup and role assignments, Secret-type environment variables, the <code>@environmentVariables()</code> syntax on the Security tab, promoting across environments with deployment settings, and a rotation runbook.",
+          "source": null,
+          "tags": [
+            "Custom connectors",
+            "Azure Key Vault",
+            "Environment variables",
+            "OAuth",
+            "ALM",
+            "Printable"
+          ]
         }
       ]
     },
