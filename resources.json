@@ -536,6 +536,33 @@
             "Preview",
             "Printable"
           ]
+        },
+        {
+          "title": "Code Apps vs. Managed Apps",
+          "href": "code-apps-vs-managed-apps.html",
+          "external": false,
+          "formats": [
+            "guide",
+            "printable"
+          ],
+          "topics": [
+            "architecture",
+            "governance",
+            "licensing",
+            "alm"
+          ],
+          "desc": "Power Apps code apps hosted in Power Platform compared with managed apps built in Copilot Cowork, Copilot Code or Copilot Studio and hosted on Copilot Managed Runtime. The shared architecture, the differences in admin plane, ALM, licensing and maturity, and a decision guide for choosing between them.",
+          "source": null,
+          "tags": [
+            "Code Apps",
+            "Managed Apps",
+            "Managed Runtime",
+            "Power Apps",
+            "Licensing",
+            "ALM",
+            "Comparison",
+            "Printable"
+          ]
         }
       ]
     },
