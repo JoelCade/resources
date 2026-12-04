@@ -308,7 +308,7 @@ footer.foot {
   <header class="masthead">
     <p class="eyebrow">Microsoft Power Platform &middot; Cost &amp; Billing Reference</p>
     <h1>Budget &amp; Cost Alert Options for Copilot Credits</h1>
-    <p class="sub">Every control available for capping and alerting on Copilot Credit spend, which console owns it, and which ones actually stop consumption rather than just sending an email. Compiled from public Microsoft documentation &middot; September 2026</p>
+    <p class="sub">Every control available for capping and alerting on Copilot Credit spend, which console owns it, and which ones actually stop consumption rather than just sending an email. Compiled from public Microsoft documentation &middot; September 2026, updated December 2026</p>
   </header>
 
   <div class="callout">
@@ -458,14 +458,15 @@ footer.foot {
       <li><strong>Monthly spending limit per policy</strong>, either unlimited or capped at a set number of credits</li>
       <li><strong>Per-user limits</strong>, so a single person cannot drain the whole pool</li>
       <li><strong>Group scoping</strong> to all users or to specific Entra security groups, which enables genuine departmental budgets. Individual users are supported only through security groups</li>
-      <li><strong>Alerts</strong>: choose the stakeholders and a threshold. Emails begin at the threshold and repeat weekly until the month resets or you adjust the limit</li>
-      <li><strong>Credit request workflow</strong>, so users who hit a limit can request more rather than simply being blocked</li>
+      <li><strong>Alerts</strong>: choose the stakeholders and a threshold. Emails begin at the threshold and repeat daily until the month resets or you adjust the limit. Users can also get their own threshold notifications when a per-user limit is set</li>
+      <li><strong>Credit request workflow</strong>, so users who hit a limit can request more rather than simply being blocked. Requests can be redirected to an existing approval process with a custom request policy</li>
       <li><strong>Per-policy billing method</strong>, which enables departmental chargeback</li>
+      <li><strong>Resource-based policies</strong> for Copilot Studio environments or individual agents, with a per-agent limit. This is opt-in, and once a policy covers an environment it takes precedence over the Power Platform admin center controls for it. See <a href="copilot-credits-m365-and-ppac.html">Copilot Credits across both admin centers</a></li>
       <li>The dashboard <strong>Top actions</strong> area surfaces policies and users approaching their limits</li>
       <li>Policies always consume prepaid credits first, whether from capacity packs or pre-purchase plans, before falling through to pay-as-you-go</li>
     </ul>
     <div class="callout warn">
-      Two things to plan around. Roles: <strong>AI Administrator</strong> and <strong>License Administrator</strong> can create policies and manage limits and alerts, but cannot set or change the billing method. And a policy's billing method is fixed once created, so changing it means deleting the policy and creating a new one.
+      Plan around roles. <strong>Global Administrator</strong> and <strong>Billing Administrator</strong> create policies and set or change billing methods. <strong>AI Administrator</strong> and <strong>License Administrator</strong> can edit policies and manage limits and alerts, but cannot create policies. A policy's billing method can now be changed in place without deleting the policy.
     </div>
     <p>Note that spending policies are limit-based. They do not allocate or reserve credits, which is a meaningful difference from environment capacity allocation in the Power Platform admin center. Deleting a policy removes the limit, not any capacity.</p>
   </div>

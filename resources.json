@@ -131,6 +131,30 @@
       "blurb": "Working out what something costs, who needs a license, and why credits are being consumed.",
       "resources": [
         {
+          "title": "Copilot Credits Across Both Admin Centers: Setup and Analysis",
+          "href": "copilot-credits-m365-and-ppac.html",
+          "external": false,
+          "formats": [
+            "guide",
+            "checklist",
+            "printable"
+          ],
+          "topics": [
+            "copilot-studio",
+            "licensing",
+            "governance"
+          ],
+          "desc": "One Copilot Credit pool, two consoles. Walks through which setup steps belong to the Microsoft 365 admin center and which to the Power Platform admin center, how capacity pack allocations subtract between them, when to move Copilot Studio spend to Microsoft 365 resource-based policies and how to reconcile consumption across both consoles and Azure.",
+          "source": null,
+          "tags": [
+            "Copilot Credits",
+            "M365 admin center",
+            "PPAC",
+            "Spending policies",
+            "Printable"
+          ]
+        },
+        {
           "title": "Budget &amp; Cost Alert Options for Copilot Credits",
           "href": "copilot-credit-budget-alerts.html",
           "external": false,
