@@ -300,11 +300,11 @@ footer.foot a:hover { text-decoration: underline; }
   <header class="masthead">
     <p class="eyebrow">Microsoft 365 Copilot &middot; Agent Builder Governance</p>
     <h1>Agent Builder Governance</h1>
-    <p class="sub">Sharing, user access, agent and plugin access, security templates, management rules, cost visibility, and what actually happens when an agent is copied into Copilot Studio. &middot; October 2026</p>
+    <p class="sub">Sharing, user access, agent and plugin access, security templates, management rules, cost visibility and what actually happens when an agent is copied into Copilot Studio. &middot; December 2026</p>
   </header>
 
   <div class="callout">
-    <strong>The one thing to remember:</strong> Agent Builder has two separate governance systems, not one. While an agent lives in Microsoft 365 Copilot, it is governed from the <strong>Microsoft 365 admin center</strong> (sharing rules, ownership, lifecycle rules, cost reporting). The moment someone selects <strong>Copy to Copilot Studio</strong>, the agent becomes a Copilot Studio agent stored in a Power Platform environment, and it switches to being governed from the <strong>Power Platform admin center</strong> instead &mdash; with a different sharing model, different environment rules, and no automatic carry-over of the settings it had before.
+    <strong>The one thing to remember:</strong> Agent Builder has two separate governance systems, not one. While an agent lives in Microsoft 365 Copilot, it is governed from the <strong>Microsoft 365 admin center</strong> (sharing rules, ownership, lifecycle rules, cost reporting). The moment someone selects <strong>Copy to Copilot Studio</strong>, the agent becomes a Copilot Studio agent stored in a Power Platform environment, and it switches to being governed from the <strong>Power Platform admin center</strong> instead &mdash; with a different sharing model, different environment rules and no automatic carry-over of the settings it had before.
   </div>
 
   <h2>1. Two admin centers, two lifecycles</h2>
@@ -314,12 +314,12 @@ footer.foot a:hover { text-decoration: underline; }
     <div class="card">
       <span class="pill">While in Agent Builder</span>
       <h3>Microsoft 365 admin center</h3>
-      <p>Agents created directly in Microsoft 365 Copilot&rsquo;s Agent Builder are managed under <strong>Copilot &gt; Agents</strong> and <strong>Copilot &gt; Settings &gt; Data access &gt; Agents</strong>. This covers sharing and user access, agent and plugin access, security templates, the Agent Registry, management rules, and Copilot-related cost/consumption views.</p>
+      <p>Agents created directly in Microsoft 365 Copilot&rsquo;s Agent Builder are managed under <strong>Agents &gt; All agents</strong> (the Agent Registry) and <strong>Agents &gt; Settings</strong>. This covers sharing and user access, agent and plugin access, security templates, management rules, agent feedback sharing and tags. Copilot Credit spending for Microsoft 365 experiences sits under <strong>Copilot &gt; Cost Management</strong>.</p>
     </div>
     <div class="card">
       <span class="pill">After Copy to Copilot Studio</span>
       <h3>Power Platform admin center</h3>
-      <p>Once copied, the agent is a Copilot Studio agent stored in Dataverse inside a Power Platform environment. Governance moves to environment-level controls: Managed Environment sharing limits, data loss prevention (DLP) policies, connector policies, and Copilot Studio licensing/credit pages.</p>
+      <p>Once copied, the agent is a Copilot Studio agent stored in Dataverse inside a Power Platform environment. Governance moves to environment-level controls: Managed Environment sharing limits, data loss prevention (DLP) policies, connector policies and Copilot Studio licensing/credit pages.</p>
     </div>
   </div>
 
@@ -332,21 +332,22 @@ footer.foot a:hover { text-decoration: underline; }
     <thead><tr><th>Role</th><th>Can chat</th><th>Can edit and manage</th><th>Notes</th></tr></thead>
     <tbody>
       <tr><td><strong>Can edit</strong> (owner)</td><td>Yes</td><td>Yes</td><td>Full rights to edit, share and manage. All owners are equal &mdash; any one of them can add/remove people or switch roles. Only individual users can be given this role, not security groups.</td></tr>
-      <tr><td><strong>Can chat</strong> (viewer)</td><td>Yes</td><td>No</td><td>Can interact with the agent but not modify it. Can be assigned to individuals or, via org-wide sharing, the whole tenant.</td></tr>
+      <tr><td><strong>Can chat</strong> (viewer)</td><td>Yes</td><td>No</td><td>Can interact with the agent but not modify it. Can be assigned to individuals, groups or teams in Microsoft Teams, or to the whole tenant via org-wide sharing. Adding a group always grants Can chat, never Can edit.</td></tr>
     </tbody>
   </table>
   <p>An owner can also flip an <strong>org-wide sharing for chat access</strong> toggle per agent, which publishes it into the internal Agent Store so anyone in the tenant can discover and chat with it. This toggle is what tenant-level sharing policy directly constrains.</p>
 
   <h3>Tenant-wide sharing policy (admin-level, the granular control)</h3>
-  <p>This is the lever for controlling <em>how far</em> any agent in the tenant is allowed to be shared, set once and enforced for everyone. Go to <strong>Microsoft 365 admin center &gt; Copilot &gt; Settings &gt; Data access &gt; Agents &gt; Sharing</strong>.</p>
+  <p>This is the lever for controlling <em>how far</em> any agent in the tenant is allowed to be shared, set once and enforced for everyone. Go to <strong>Microsoft 365 admin center &gt; Agents &gt; Settings &gt; Sharing</strong>. This setting applies only to agents built in Agent Builder.</p>
   <table>
     <thead><tr><th>Setting</th><th>Effect</th></tr></thead>
     <tbody>
       <tr><td><strong>All users</strong> (default)</td><td>Every owner can share their agent with anyone in the organization, including turning on org-wide sharing.</td></tr>
       <tr><td><strong>Specific users or groups</strong></td><td>Only the named users or groups can share agents at all &mdash; the practical way to restrict who is allowed to spread agents beyond their own use, without banning agent creation itself.</td></tr>
-      <tr><td><strong>No users</strong></td><td>Disables org-wide sharing entirely. The org-wide sharing toggle appears grayed out in every agent&rsquo;s Share dialog. Direct sharing with named individuals can still be used depending on tenant configuration.</td></tr>
+      <tr><td><strong>No users</strong></td><td>Disables org-wide sharing entirely.       The org-wide sharing toggle appears grayed out in every agent&rsquo;s Share dialog. Owners can still share directly with specific individuals; this setting does not block that.</td></tr>
     </tbody>
   </table>
+        <p><strong>You cannot switch off Agent Builder creation on its own.</strong> Creating agents in Agent Builder is a core Copilot capability whenever agents are enabled. The levers are who can <em>access</em> agents (<strong>Agents &gt; Settings &gt; User access</strong>: All users, No users or Specific users or groups), who can share org-wide, and admin approval for catalog publishing.</p>
   <div class="callout warn">
     <strong>This control is not retroactive.</strong> Changing the sharing policy only affects new sharing actions taken after the change. Agents that were already shared keep their existing access &mdash; you have to go back and manually update or revoke sharing on those agents individually.
   </div>
@@ -358,7 +359,7 @@ footer.foot a:hover { text-decoration: underline; }
   <p>Individually reviewing every agent does not scale once Agent Builder adoption grows. Two tools exist specifically for bulk cleanup, both in the Microsoft 365 admin center.</p>
 
   <h3>Agent management rules (bulk, conditions-based)</h3>
-  <p>Under <strong>Copilot &gt; Agents &gt; Agent management rules</strong>, admins define conditions, preview the impacted agents, then apply a governance action across all of them in one action &mdash; instead of opening agents one at a time.</p>
+  <p>Under <strong>Agents &gt; Settings &gt; Agent management rules</strong>, admins define conditions, preview the impacted agents, then apply a governance action across all of them in one action &mdash; instead of opening agents one at a time.</p>
   <div class="grid2">
     <div class="card">
       <h3>Block ownerless agents without usage</h3>
@@ -384,53 +385,72 @@ footer.foot a:hover { text-decoration: underline; }
     <thead><tr><th>Action</th><th>Effect</th></tr></thead>
     <tbody>
       <tr><td><strong>Block</strong></td><td>Agent stays in the registry but becomes inactive tenant-wide; the creator is notified; reversible at any time.</td></tr>
-      <tr><td><strong>Reassign</strong></td><td>Transfers ownership to a different user; the new owner gets full control and editing rights, the old owner loses access.</td></tr>
-      <tr><td><strong>Delete</strong></td><td>Removes the agent, its Entra ID identity, and its configuration entirely. Historical telemetry is retained for compliance. Agent Builder agents can be deleted by their owner through the registry; agents built directly in Copilot Studio require Power Platform environment admin permissions to delete.</td></tr>
+      <tr><td><strong>Assign new owner</strong></td><td>Transfers ownership of an ownerless or active Agent Builder or Copilot Studio agent to a different user; the new owner gets full edit and delete rights plus any files the previous owner uploaded, and the previous owner loses all access.</td></tr>
+      <tr><td><strong>Add or remove owner</strong></td><td>Agent Builder agents support multiple equal owners. Admins can add an owner (individuals only, not groups) or remove one, but cannot remove the last remaining owner.</td></tr>
+      <tr><td><strong>Delete</strong></td><td>A <strong>soft delete</strong>: the agent becomes unavailable to its maker and users, but its ID, metadata, channels, ownership and connections are retained for 30 days. During that window an admin can <strong>restore</strong> it (from the <strong>Deleted</strong> view) or <strong>permanently delete</strong> it; otherwise it is permanently deleted automatically when the 30 days end.</td></tr>
     </tbody>
   </table>
-  <p>All governance actions taken from the registry &mdash; block, reassign, delete &mdash; are logged in Microsoft Purview, so bulk cleanup remains auditable.</p>
+  <p>Soft-delete, restore and permanent-delete events are recorded in the audit log, and registry governance actions are logged in Microsoft Purview, so bulk cleanup remains auditable. Adding a second owner to important shared agents is the cheapest way to avoid them becoming ownerless in the first place.</p>
 
   <h2>4. Cost controls and reporting as agents spread across the org</h2>
-  <p>Agent Builder agents themselves don&rsquo;t consume Dataverse storage entitlement, but usage can consume <strong>Copilot Credits</strong> under the applicable Copilot terms. Cost depends on the workload and usage, not simply on whether an agent is shared. Cost visibility and controls live in the <strong>Power Platform admin center &gt; Licensing &gt; Copilot Studio</strong> pages, which apply to agent usage broadly (Agent Builder, Copilot Studio, and other agent-consuming workloads alike).</p>
+  <p>Agent Builder agents themselves don&rsquo;t consume Dataverse storage entitlement, but usage can consume <strong>Copilot Credits</strong>. Who pays depends on the user and the channel, not simply on whether an agent is shared:</p>
+  <ul>
+    <li><strong>Users with a Microsoft 365 Copilot license</strong> using a standard agent in Microsoft 365 channels are covered by that license.</li>
+    <li><strong>Users without that license</strong> (Copilot Chat users) consume Copilot Credits for metered agent usage, billed through a pay-as-you-go billing policy that can be set up in either the Microsoft 365 admin center or the Power Platform admin center. That consumption appears in the <strong>Copilot Credits report</strong> in the Microsoft 365 admin center, which can be filtered by user and flags users who pass 2,000 credits.</li>
+    <li><strong>Copilot Studio agents</strong>, including copies made from Agent Builder, are governed in the <strong>Power Platform admin center &gt; Licensing &gt; Copilot Studio</strong> pages.</li>
+  </ul>
+  <p>Prepaid Copilot Credit capacity packs are shared across both admin centers: capacity allocated to Power Platform environments reduces what is left for Microsoft 365 usage-based experiences managed under <strong>Copilot &gt; Cost Management</strong>, so review both.</p>
 
-  <h3>Reporting: four views of the same consumption</h3>
+  <h3>Reporting in the Power Platform admin center: four views of the same consumption</h3>
   <table>
     <thead><tr><th>View</th><th>What it shows</th></tr></thead>
     <tbody>
-      <tr><td><strong>Tenant</strong></td><td>Purchased, allocated, and consumed Copilot Credit capacity across the whole organization.</td></tr>
+      <tr><td><strong>Tenant</strong></td><td>Purchased, allocated and consumed Copilot Credit capacity across the whole organization.</td></tr>
       <tr><td><strong>Environment</strong></td><td>Prepaid versus pay-as-you-go consumption per environment, and which environments are in overage.</td></tr>
-      <tr><td><strong>Agent</strong></td><td>Month-to-date billed credits, configured consumption limits, and status, for each individual agent.</td></tr>
+      <tr><td><strong>Agent</strong></td><td>Month-to-date billed credits, configured consumption limits and status, for each individual agent.</td></tr>
       <tr><td><strong>Report</strong></td><td>Downloadable, detailed consumption data for further analysis.</td></tr>
     </tbody>
   </table>
   <div class="callout warn">
-    <strong>Costs are not attributed to individual makers or end users.</strong> Copilot Studio and Agent Builder usage is billed at the environment and agent level only. If a heavily shared agent is driving unexpected cost, that shows up as agent-level or environment-level consumption, not a per-person breakdown &mdash; permissions and per-agent limits are the levers, not user-level billing.
+    <strong>Copilot Studio costs are not attributed to individual makers or end users.</strong> Copilot Credits are charged to the environment where the agent runs, not to the people who build or run it. If a heavily shared Copilot Studio agent is driving unexpected cost, that shows up as agent-level or environment-level consumption &mdash; permissions plus environment and per-agent limits are the levers, not user-level billing. (Per-user visibility and limits exist only on the Microsoft 365 side, through the Copilot Credits report and identity-based spending policies.)
   </div>
 
   <h3>Stopping runaway spend, not just watching it</h3>
   <ul>
-    <li><strong>Per-agent consumption limits.</strong> In <strong>Licensing &gt; Copilot Studio &gt; Manage Agents</strong>, set a monthly credit cap on an individual agent so it cannot exceed a defined amount before enforcement kicks in.</li>
+    <li><strong>Contain an environment&rsquo;s prepaid draw.</strong> In <strong>Licensing &gt; Copilot Studio &gt; Manage Copilot Credits</strong>, allocate credits to the environment and clear <strong>Draw from the available capacity in my tenant</strong>; otherwise an allocation is not a boundary. The <strong>Cost controls - Draw from tenant credit pool</strong> environment group rule sets this for every environment in a group.</li>
+    <li><strong>Per-agent consumption limits.</strong> In <strong>Licensing &gt; Copilot Studio &gt; Manage Agents</strong>, set a monthly credit cap on an individual agent, with a notification threshold and an optional <strong>Stop usage</strong> switch.</li>
     <li><strong>Pay-as-you-go billing policies.</strong> Link an environment to an Azure subscription to bill overage through Azure meters, then use Azure Cost Management to set budgets and alerts on the associated Power Platform account resource.</li>
     <li><strong>Budgets and alerts warn; they do not stop usage.</strong> An Azure budget alert is a notification, not a circuit breaker. To create an actual stopping point, also configure the agent-level <strong>Stop usage</strong> limit, and assign an accountable business owner to each pay-as-you-go billing plan and environment.</li>
-    <li><strong>Overage enforcement without pay-as-you-go.</strong> If an environment runs out of prepaid capacity and has no pay-as-you-go link, agent flow actions get blocked until capacity is reallocated from elsewhere in the tenant, more credits are purchased, or pay-as-you-go is enabled.</li>
+    <li><strong>Overage enforcement without pay-as-you-go.</strong> Microsoft allows a grace margin, but when a tenant reaches 125% of its prepaid capacity the environment&rsquo;s agents are blocked and stop responding, even mid-conversation. Agent flow runs are blocked separately, so new flow runs can stop while the agent still answers questions that need no flow. The fixes are to reallocate capacity from elsewhere in the tenant, buy more credits or link a pay-as-you-go plan (with which running out of prepaid credits does not block agents).</li>
   </ul>
 
   <h2>5. What happens when an agent is copied to Copilot Studio</h2>
-  <p>The <strong>Copy to Copilot Studio</strong> feature creates a snapshot for further lifecycle management and governance. It is not a live synchronization link: later changes do not stay synchronized, and not all Agent Builder knowledge or capabilities transfer. The new home determines which rules apply.</p>
+  <p>The <strong>Copy to Copilot Studio</strong> feature creates a snapshot for further lifecycle management and governance. It is not a live synchronization link: updates to the original agent do not affect the copy, and the original stays available in Microsoft 365 Copilot. The new home determines which rules apply.</p>
+
+  <h3>What transfers and what has to be rebuilt</h3>
+  <table>
+    <thead><tr><th>Copied automatically</th><th>Not copied (and what to do)</th></tr></thead>
+    <tbody>
+      <tr><td>Name, description, instructions, suggested prompts and icon</td><td>Copilot connectors (enterprise knowledge): set them up again after the copy. Scoped Copilot connectors are not supported in Copilot Studio.</td></tr>
+      <tr><td>SharePoint files, folders and sites added as knowledge</td><td>Embedded (uploaded) files: upload them again in Copilot Studio.</td></tr>
+      <tr><td>Websites added as knowledge</td><td>Teams chats and meetings or emails as knowledge: add the Teams or Outlook Power Platform connector instead.</td></tr>
+      <tr><td>&nbsp;</td><td>Create documents, charts and code: turn on code interpreter in Copilot Studio. Image generation is not supported in Copilot Studio.</td></tr>
+    </tbody>
+  </table>
 
   <h3>Which environment does it land in?</h3>
   <div class="step">
     <span class="num">1</span>
     <div class="body">
       <h3>You choose the environment; it is not automatic</h3>
-      <p>The person copying the agent is prompted to pick the destination environment. The environment must have a Dataverse data store, be in a supported data location, and meet the required security, licensing, and environment prerequisites. The user must hold the right security role in it. There is no hidden default &mdash; whatever environment is picked in that dialog is where the agent is stored.</p>
+      <p>The person copying the agent is prompted to pick the destination environment. The environment must have a Dataverse data store and be in a supported data location, and the user must hold the right security role in it. The user also needs a Copilot Studio license or a Microsoft 365 Copilot license, with the Dataverse entitlement enabled in their Microsoft 365 license. There is no hidden default &mdash; whatever environment is picked in that dialog is where the agent is stored, and every copy operation creates a new, separate agent.</p>
     </div>
   </div>
   <div class="step">
     <span class="num">2</span>
     <div class="body">
       <h3>Environment routing changes what gets preselected</h3>
-      <p>If an admin has turned on <strong>Environment routing</strong> in the Power Platform admin center, makers are automatically directed into their own <strong>personal developer environment</strong> instead of the tenant&rsquo;s shared default environment, and that routed environment is preselected in the copy dialog. Personal developer environments are private, per-maker sandboxes, similar in spirit to an individual OneDrive &mdash; they exist so experimentation doesn&rsquo;t collide with other makers&rsquo; work or with production content sitting in the default environment.</p>
+      <p>If an admin has turned on <strong>Environment routing</strong> in the Power Platform admin center, makers are automatically directed into their own <strong>personal developer environment</strong> instead of the tenant&rsquo;s shared default environment, and that routed environment is preselected in the copy dialog. Personal developer environments are private, per-maker sandboxes, similar in spirit to an individual OneDrive &mdash; they exist so experimentation doesn&rsquo;t collide with other makers&rsquo; work or with production content sitting in the default environment. Routed environments are Managed Environments that come preconfigured to <strong>exclude sharing with security groups and allow sharing with five individuals</strong>, which is a tighter sharing posture than most copied agents had in Agent Builder.</p>
     </div>
   </div>
   <div class="step">
@@ -445,9 +465,9 @@ footer.foot a:hover { text-decoration: underline; }
   </div>
 
   <h3>Do sharing controls carry over? No &mdash; the agent inherits new rules from the destination environment</h3>
-  <p>This is the part that catches people out: the Microsoft 365 admin center sharing policy that governed the agent in Agent Builder does <strong>not</strong> travel with it into Copilot Studio. Microsoft is explicit that the sharing limit control in the Microsoft 365 admin center is a different system from the sharing limit control in the Power Platform admin center. Once the copy completes, the agent is subject to whatever the <em>destination environment</em> has configured, not what the original agent had:</p>
+  <p>This is the part that catches people out: the Microsoft 365 admin center sharing policy that governed the agent in Agent Builder does <strong>not</strong> travel with it into Copilot Studio. Microsoft is explicit that the sharing limit control in the Microsoft 365 admin center is a different system from the sharing limit control in the Power Platform admin center. Once the copy completes, the agent is subject to whatever the <em>destination environment</em> has configured, not what the original agent had (the system checks the environment&rsquo;s sharing limits as soon as it is selected):</p>
   <ul>
-    <li><strong>Managed Environment sharing limits</strong> &mdash; if the destination is a Managed Environment, admins can allow or block sharing with editors, allow or block sharing with viewers (individuals or security groups), restrict sharing to individuals only, and cap the number of viewers an agent can be shared with. These are configured per environment or applied at scale via environment groups.</li>
+    <li><strong>Managed Environment sharing limits</strong> &mdash; if the destination is a Managed Environment, admins can allow or block sharing with editors, allow or block sharing with viewers (individuals or security groups), restrict sharing to individuals only and cap the number of viewers an agent can be shared with. These are configured per environment or applied at scale via environment groups.</li>
     <li><strong>Data loss prevention (DLP) policies</strong> on the environment, which govern which connectors and data sources the copied agent can use.</li>
     <li><strong>Advanced connector policies</strong>, which govern high-privilege connectors specifically.</li>
   </ul>
@@ -463,8 +483,16 @@ footer.foot a:hover { text-decoration: underline; }
       <span class="u">learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder</span>
     </div>
     <div class="ref">
+      <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents" target="_blank" rel="noopener">Share and manage agents built in Agent Builder</a>
+      <span class="u">learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents</span>
+    </div>
+    <div class="ref">
       <a href="https://learn.microsoft.com/microsoft-365/admin/manage/agent-settings" target="_blank" rel="noopener">Agent settings in Microsoft 365 admin center</a>
       <span class="u">learn.microsoft.com/microsoft-365/admin/manage/agent-settings</span>
+    </div>
+    <div class="ref">
+      <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" target="_blank" rel="noopener">Governance and lifecycle actions for agents (block, delete, restore, owners)</a>
+      <span class="u">learn.microsoft.com/microsoft-agent-365/admin/agent-actions</span>
     </div>
     <div class="ref">
       <a href="https://learn.microsoft.com/microsoft-agent-365/builder/agent-registry" target="_blank" rel="noopener">Agent registry integration for Copilot Studio</a>
@@ -494,10 +522,14 @@ footer.foot a:hover { text-decoration: underline; }
       <a href="https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management" target="_blank" rel="noopener">Billing rates and management (Copilot Credits)</a>
       <span class="u">learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management</span>
     </div>
+    <div class="ref">
+      <a href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits" target="_blank" rel="noopener">Microsoft Copilot Credits report (Microsoft 365 admin center)</a>
+      <span class="u">learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits</span>
+    </div>
   </div>
 
   <footer class="foot">
-    Curated by Joel Cade &middot; hosted on GitHub Pages &middot; <a href="https://github.com/JoelCade/resources">github.com/JoelCade/resources</a>. All links point to public Microsoft documentation (verified October 2026). This is guidance, not a contract &mdash; confirm current terms and process against your own tenant configuration before acting on it.
+    Curated by Joel Cade &middot; hosted on GitHub Pages &middot; <a href="https://github.com/JoelCade/resources">github.com/JoelCade/resources</a>. All links point to public Microsoft documentation (verified December 2026). This is guidance, not a contract &mdash; confirm current terms and process against your own tenant configuration before acting on it.
   </footer>
 </div>
 
