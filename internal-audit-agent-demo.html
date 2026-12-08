@@ -220,6 +220,17 @@ code {
   padding: 1px 5px;
 }
 
+.video-card {
+  margin: 12px 0 8px;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--cp-shadow);
+}
+.video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0b2a4a; }
+.video-card figcaption { padding: 10px 14px; font-size: 13px; color: var(--cp-text-muted); }
+
 /* --- Demo shell --------------------------------------------------------- */
 .disclaimer {
   font-size: 13px;
@@ -410,7 +421,7 @@ tr.why-row td { background: var(--cp-highlight) !important; }
 footer.foot { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--cp-border); font-size: 12.5px; color: var(--cp-text-soft); }
 
 @media print {
-  .toolbar, .backlink, .stepper, .btn, .btn-row, .nav-row, .prompts, .slider-row input { display: none !important; }
+  .toolbar, .backlink, .stepper, .btn, .btn-row, .nav-row, .prompts, .slider-row input, .video-card video { display: none !important; }
   .step { display: block !important; page-break-before: always; }
   .step:first-of-type { page-break-before: auto; }
   .app, .card, .built, table, .callout { box-shadow: none !important; break-inside: avoid; }
@@ -438,6 +449,17 @@ footer.foot { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--c
   <p class="disclaimer"><strong>Simulated demo.</strong> Contoso Foods, its people, customers, dollar amounts and documents are fictitious, and every screen below is a mock-up that runs entirely in your browser. Nothing connects to a real tenant and nothing you click is sent anywhere. The demo reflects a working proof of concept built on Microsoft Copilot Studio and Power Platform.</p>
 
   <div class="callout"><strong>The one thing to remember:</strong> the agent does the repetitive prep work (sampling, request lists, chasing and filing evidence) while the auditor stays in control of every judgment call. Rules, templates and thresholds live in configuration the audit team owns, so the agent explains its choices and cannot go off script.</div>
+
+  <h2 id="watch">Watch the narrated walkthrough</h2>
+  <p>Short on time? This video runs through the whole demo below in about three minutes. To try it yourself, skip the video and click through the six steps.</p>
+  <figure class="video-card">
+    <video controls preload="metadata" playsinline poster="media/internal-audit-agent-demo-poster.jpg" aria-describedby="video-note">
+      <source src="media/internal-audit-agent-demo.mp4" type="video/mp4" />
+      <track kind="captions" src="media/internal-audit-agent-demo.vtt" srclang="en" label="English" default />
+      Your browser can't play this video. <a href="media/internal-audit-agent-demo.mp4">Download the MP4</a>.
+    </video>
+    <figcaption id="video-note"><span class="pill warn">AI voice</span> The narration is an AI-generated voice created from Joel Cade's own voice, with his consent. The screen recording is this page's simulation, so all data is fictitious. Captions are on by default. &middot; <a href="media/internal-audit-agent-demo.vtt">Transcript (captions file)</a></figcaption>
+  </figure>
 
   <h2>The scenario</h2>
   <p>The Contoso Foods internal audit team is preparing an operational audit of its <strong>Denver Distribution Center</strong>. Before fieldwork, an auditor has to pull samples from each population, send the site a "provided by client" (PBC) request list, then chase, check, rename and file every document the site sends back. On a typical audit that prep consumes days of manual effort spread across email, spreadsheets and shared folders.</p>
@@ -697,7 +719,7 @@ footer.foot { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--c
   </section>
 
   <footer class="foot">
-    Simulated demonstration. Contoso Foods and all people, customers, amounts and documents shown are fictitious, and no data leaves your browser. The demo illustrates a proof-of-concept pattern on Microsoft Copilot Studio and Power Platform; your implementation, configuration and costs will differ. This is guidance, not a contract. Confirm current product capabilities, licensing terms and process against official Microsoft documentation before making architectural or commercial commitments. &middot; <a href="industry-demos.html">Industry demos</a> &middot; <a href="index.html">All resources</a>
+    Simulated demonstration. Contoso Foods and all people, customers, amounts and documents shown are fictitious, and no data leaves your browser. The video narration is an AI voice created from Joel Cade's own voice. The demo illustrates a proof-of-concept pattern on Microsoft Copilot Studio and Power Platform; your implementation, configuration and costs will differ. This is guidance, not a contract. Confirm current product capabilities, licensing terms and process against official Microsoft documentation before making architectural or commercial commitments. &middot; <a href="industry-demos.html">Industry demos</a> &middot; <a href="index.html">All resources</a>
   </footer>
 </div>
 

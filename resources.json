@@ -159,13 +159,14 @@
             "copilot-studio",
             "automation"
           ],
-          "desc": "Walk through a Copilot Studio agent that prepares an operational audit for fictitious Contoso Foods: explainable sampling, templated request packages, AI-assisted evidence intake with human review and a full audit trail.",
+          "desc": "Walk through a Copilot Studio agent that prepares an operational audit for fictitious Contoso Foods: explainable sampling, templated request packages, AI-assisted evidence intake with human review and a full audit trail. Includes a three-minute narrated video walkthrough.",
           "source": null,
           "tags": [
             "Internal audit",
             "Copilot Studio",
             "Agent flows",
-            "Interactive"
+            "Interactive",
+            "Video"
           ]
         }
       ]
