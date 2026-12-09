@@ -126,52 +126,6 @@
       ]
     },
     {
-      "slug": "industry-demos",
-      "label": "Industry Demos",
-      "blurb": "Interactive, simulated walkthroughs of agent solutions for real industry scenarios, using fictitious companies and synthetic data.",
-      "resources": [
-        {
-          "title": "Industry Demos &mdash; Gallery",
-          "href": "industry-demos.html",
-          "external": false,
-          "formats": [
-            "interactive"
-          ],
-          "topics": [
-            "copilot-studio",
-            "automation"
-          ],
-          "desc": "The home for click-through industry demos: each pairs a business scenario with how the solution is built and what production takes.",
-          "source": null,
-          "tags": [
-            "Demos",
-            "Shareable"
-          ]
-        },
-        {
-          "title": "Internal Audit Agent &mdash; Interactive Demo",
-          "href": "internal-audit-agent-demo.html",
-          "external": false,
-          "formats": [
-            "interactive"
-          ],
-          "topics": [
-            "copilot-studio",
-            "automation"
-          ],
-          "desc": "Walk through a Copilot Studio agent that prepares an operational audit for fictitious Contoso Foods: explainable sampling, templated request packages, AI-assisted evidence intake with human review and a full audit trail. Includes a three-minute narrated video walkthrough.",
-          "source": null,
-          "tags": [
-            "Internal audit",
-            "Copilot Studio",
-            "Agent flows",
-            "Interactive",
-            "Video"
-          ]
-        }
-      ]
-    },
-    {
       "slug": "licensing",
       "label": "Licensing, Cost &amp; Credits",
       "blurb": "Working out what something costs, who needs a license, and why credits are being consumed.",

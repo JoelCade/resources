@@ -24,6 +24,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent
 THEME = ROOT / "theme.css"
 
+# Industry demos live in industry/ with their own homepage (industry/index.html),
+# separate from the resource library navigation.
 # Generated from _index.template.html, so it is built rather than patched.
 GENERATED_INDEX = "index.html"
 # Owns an independent token system and is not part of the resources theme.
@@ -240,8 +242,8 @@ def process(path, theme_blocks, owned, chrome):
 
 def main():
     theme_blocks, owned, chrome = load_theme()
-    targets = [p for p in sorted(ROOT.glob("*.html"))
-               if p.name not in SKIP and p.name != GENERATED_INDEX]
+    targets = [p for p in sorted([*ROOT.glob("*.html"), *ROOT.glob("industry/*.html")])
+               if p.name not in SKIP and p.relative_to(ROOT).as_posix() != GENERATED_INDEX]
 
     touched = changed = 0
     for path in targets:
