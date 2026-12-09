@@ -3,142 +3,138 @@ WEBVTT
 NOTE Narration is an AI voice created from Joel Cade's own voice. Simulated demo; all data is fictitious.
 
 1
-00:00:00.800 --> 00:00:02.640
-This is my AI voice.
-
-2
-00:00:03.540 --> 00:00:04.543
+00:00:00.800 --> 00:00:01.803
 Hi, I'm Joel Cade.
 
-3
-00:00:04.823 --> 00:00:11.233
+2
+00:00:02.083 --> 00:00:08.493
 Over the next few minutes I'll walk you through an internal audit agent built on Copilot Studio and Power Platform.
 
-4
-00:00:11.513 --> 00:00:15.860
+3
+00:00:08.773 --> 00:00:13.120
 Contoso Foods is a made-up company, and everything you'll see is a simulation.
 
-5
-00:00:16.760 --> 00:00:17.683
+4
+00:00:14.020 --> 00:00:14.943
 Here's the setup.
 
-6
-00:00:17.963 --> 00:00:23.666
+5
+00:00:15.223 --> 00:00:20.926
 The Contoso Foods audit team is getting ready for an operational audit of its Denver distribution center.
 
-7
-00:00:23.946 --> 00:00:31.713
+6
+00:00:21.206 --> 00:00:28.973
 Before fieldwork, someone has to pull samples, send the site a request list, and then chase, check, rename and file everything that comes back.
 
-8
-00:00:31.993 --> 00:00:33.459
+7
+00:00:29.253 --> 00:00:30.719
 That's days of manual work.
 
-9
-00:00:33.739 --> 00:00:35.640
+8
+00:00:30.999 --> 00:00:32.900
 Let's see how the agent handles it.
 
-10
-00:00:36.540 --> 00:00:40.562
+9
+00:00:33.800 --> 00:00:37.822
 Avery, a senior auditor, asks the agent for accounts receivable samples.
 
-11
-00:00:40.842 --> 00:00:42.573
+10
+00:00:38.102 --> 00:00:39.833
 The selection is deterministic.
 
-12
-00:00:42.853 --> 00:00:49.891
+11
+00:00:40.113 --> 00:00:47.151
 An Office Script applies the rules the audit team keeps in SharePoint, so the same population always returns the same samples.
 
-13
-00:00:50.171 --> 00:00:52.740
+12
+00:00:47.431 --> 00:00:50.000
 The model is only there to explain the result.
 
-14
-00:00:53.640 --> 00:00:55.147
+13
+00:00:50.900 --> 00:00:52.407
 Eighteen samples come back.
 
-15
-00:00:55.427 --> 00:00:59.503
+14
+00:00:52.687 --> 00:00:56.763
 If I click Why on Cedar Point Hospital, the agent shows it hit two rules:
 
-16
-00:00:59.783 --> 00:01:02.630
+15
+00:00:57.043 --> 00:00:59.890
 a high balance, and more than ninety days past due.
 
-17
-00:01:02.910 --> 00:01:07.600
+16
+00:01:00.170 --> 00:01:04.860
 Avery can drop any sample she doesn't want, and nothing is final until she approves.
 
-18
-00:01:08.500 --> 00:01:14.189
+17
+00:01:05.760 --> 00:01:11.449
 With the samples approved, the agent builds the request package from the team's own templates.
 
-19
-00:01:14.469 --> 00:01:22.457
+18
+00:01:11.729 --> 00:01:19.717
 That's the PBC request list, the test sheet, a secure upload folder with access for Maria, the site controller, and a draft email.
 
-20
-00:01:22.737 --> 00:01:25.460
+19
+00:01:19.997 --> 00:01:22.720
 Avery reviews the draft and sends it herself.
 
-21
-00:01:26.360 --> 00:01:30.676
+20
+00:01:23.620 --> 00:01:27.936
 Now Maria uploads her files, named however her scanner and laptop named them.
 
-22
-00:01:30.956 --> 00:01:38.074
+21
+00:01:28.216 --> 00:01:35.334
 The agent reads each one, matches it to a requested item, scores its confidence, and renames it to the audit naming convention.
 
-23
-00:01:38.354 --> 00:01:44.520
+22
+00:01:35.614 --> 00:01:41.780
 Anything under the threshold goes to an auditor, and a holiday party menu gets flagged as not evidence at all.
 
-24
-00:01:45.420 --> 00:01:47.464
+23
+00:01:42.680 --> 00:01:44.724
 The threshold lives in configuration.
 
-25
-00:01:47.744 --> 00:01:49.953
+24
+00:01:45.004 --> 00:01:47.213
 Raise it, and more files go to a person.
 
-26
-00:01:50.233 --> 00:01:55.260
+25
+00:01:47.493 --> 00:01:52.520
 Avery confirms the collection notes match, removes the menu, and the liaison gets notified.
 
-27
-00:01:56.160 --> 00:02:01.174
+26
+00:01:53.420 --> 00:01:58.434
 Every action, by the agent or a person, lands in an activity log with the actor and the time.
 
-28
-00:02:01.454 --> 00:02:06.360
+27
+00:01:58.714 --> 00:02:03.620
 The dashboard rolls that up, so the audit manager always knows where each work step stands.
 
-29
-00:02:07.260 --> 00:02:09.482
+28
+00:02:04.520 --> 00:02:06.742
 Guardrails keep the agent on script.
 
-30
-00:02:09.762 --> 00:02:16.861
+29
+00:02:07.022 --> 00:02:14.121
 Ask it to move the due date, and it says no, because dates live in configuration that only audit managers can edit.
 
-31
-00:02:17.141 --> 00:02:19.980
+30
+00:02:14.401 --> 00:02:17.240
 Ask for status, and you get a straight answer.
 
-32
-00:02:20.880 --> 00:02:29.509
+31
+00:02:18.140 --> 00:02:26.769
 Under the hood, it's Teams, a Copilot Studio agent, agent flows, Office Scripts, SharePoint and a Power Apps code app, all in a managed environment.
 
-33
-00:02:29.789 --> 00:02:34.628
+32
+00:02:27.049 --> 00:02:31.888
 The same pattern works for SOX requests, vendor audits and compliance attestations.
 
-34
-00:02:34.908 --> 00:02:38.114
+33
+00:02:32.168 --> 00:02:35.374
 Anything that runs on request, collect, check and file.
 
-35
-00:02:38.394 --> 00:02:39.560
+34
+00:02:35.654 --> 00:02:36.820
 Thanks for watching.
 
